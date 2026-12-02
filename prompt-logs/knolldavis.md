@@ -46,3 +46,14 @@ This is me, straight from GitHub
 **Response summary:** Set this repo's Git identity to Davis Knoll (knolldavis's GitHub email), created this prompt log, and made the first commit with AGENTS.md, .gitignore, spec.md, and this log.
 
 **Files changed:** prompt-logs/knolldavis.md (new); first commit of AGENTS.md, .gitignore, spec.md
+
+---
+
+## 2026-12-02 12:50 MST
+
+**Prompt:**
+how do i copy down the repo's github address?
+
+**Response summary:** Explained how to copy the repository address from GitHub (browser address bar, or the green Code button) and from VS Code after publishing.
+
+**Files changed:** prompt-logs/knolldavis.md
