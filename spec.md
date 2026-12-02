@@ -34,8 +34,8 @@ The app is one page that shows one screen at a time. Each screen has a clear tit
 | --- | --- | --- | --- | --- |
 | 1 | Start | App name, one-line description, gender choice (Male / Female) | Picks a gender, clicks **Next** | 2 |
 | 2 | Sore muscles | A body figure (front and back views) with tappable muscle groups. Tapped groups turn red. A list under the figure names what's selected. | Taps sore muscles (or none), clicks **Next** | 3, or Rest Day if every muscle is selected |
-| 2b | Rest Day | "Everything's sore — take a recovery day": go for an easy walk, hydrate, stretch, eat protein | Clicks **Start over** | 1 |
-| 3 | Workout details | Time available, location, difficulty (see Inputs) | Fills in all three, clicks **Generate workout** | 4 |
+| 2b | Rest Day | "Everything's sore": the app tells the user to rest, hydrate, and do some light stretching instead of working out | Clicks **Start over** | 1 |
+| 3 | Workout details | Time available (30 min already selected), location, difficulty (see Inputs) | Changes anything they want, clicks **Generate workout** | 4 |
 | 4 | Pick a workout | 3 workout options, each showing total time, number of exercises, and equipment needed | Clicks one option | 5 |
 | 5 | Exercise | One exercise at a time: image, name, sets/reps or duration (min), equipment, and "Exercise 2 of 6" | Clicks **Next** (or **Back**) | 5 again, then 6 after the last |
 | 6 | Recovery | Gentle stretches and light movements for the muscles marked sore | Clicks **Finish** | 7 |
@@ -43,7 +43,9 @@ The app is one page that shows one screen at a time. Each screen has a clear tit
 
 Persons 1, 2, and 3 own screens 1–3 (+2b), screen 4's options logic, and screens 4–7 respectively (see Team workflow).
 
-_Sketch: add a photo of our hand-drawn screen sketch here (e.g., `images/sketch.jpg`)._
+**Wireframe:** [images/wireframe.png](images/wireframe.png)
+
+![Screen wireframe](images/wireframe.png)
 
 ## Inputs
 
@@ -52,12 +54,12 @@ _Owner: Davis Knoll (knolldavis)_
 | Input | Screen | Type | Options / range | Required? | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Gender | 1 | Pick one | Male, Female | Yes | Sets which body figure is drawn. Also used by the macro calculator if we build it. |
-| Sore muscles | 2 | Tap any number | The 11 muscle groups below | No (none = full workout allowed) | All 11 selected = Rest Day screen instead of a workout. |
-| Time available | 3 | Pick one | 10, 15, 20, 30, 45, 60 min | Yes | Total workout time, including rest between sets. |
-| Location | 3 | Pick one | Home (no equipment), Gym | Yes | Home workouts use only exercises with no equipment. |
+| Sore muscles | 2 | Tap any number | The 11 muscle groups below | No (none = full workout allowed) | All 11 selected = Rest Day screen (rest, hydrate, light stretching) instead of a workout. |
+| Time available | 3 | Pick one | 10, 15, 20, 30, 45, 60 min | No (default: 30 min) | Total workout time, including rest between sets. If the user doesn't pick a time, 30 min is used. |
+| Location | 3 | Pick one | Home (no equipment), Gym | Yes (default: Home) | Home workouts use only exercises with no equipment. |
 | Difficulty | 3 | Pick one | Beginner, Intermediate, Advanced | Yes | Default: Beginner. |
 
-Using pick-lists (not typed text) for every input means the user can't enter a bad value. The **Next** and **Generate workout** buttons stay disabled until the required inputs on that screen are filled in.
+Using pick-lists (not typed text) for every input means the user can't enter a bad value. The **Next** button on screen 1 stays disabled until a gender is picked. On screen 3, time starts at 30 min and location and difficulty start at Home and Beginner, so **Generate workout** always has a complete set of inputs.
 
 **Muscle group names** (shared by the body figure and the exercise list — everyone must use these exact names):
 chest, shoulders, biceps, triceps, upper back, lower back, core, glutes, quads, hamstrings, calves
@@ -108,7 +110,7 @@ We split the work by feature, following the path a user takes through the app. E
 
 Everyone writes the validation tests for their own feature and their own contribution paragraph in the README.
 
-**How we work apart:** `index.html` stays small (the page and empty screen containers) and each person codes in their own file, so we rarely edit the same lines. Each person builds with fake data first, then we connect the pieces. Pull before starting, push after every change that passes its tests, and post "starting X" / "done with X" in the group chat. Merge conflicts: the agent explains both versions and we approve before anything changes.
+**How we work apart:** The TA confirmed separate `.js` files are OK. `index.html` stays small (the page and empty screen containers) and each person codes in their own file, so we rarely edit the same lines. Each person builds with fake data first, then we connect the pieces. Pull before starting, push after every change that passes its tests, and post "starting X" / "done with X" in the group chat. Merge conflicts: the agent explains both versions and we approve before anything changes.
 
 **Schedule** (everything due Mon Dec 7, 1:00 pm):
 

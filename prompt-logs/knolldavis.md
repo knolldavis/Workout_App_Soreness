@@ -112,3 +112,16 @@ We have TA approval and marcus and riley will be coming along soon. Give me inst
 **Response summary:** Gave Davis his next steps as Person 1 while waiting on teammates: push commits, review his spec sections, add a screen sketch, ask the TA about separate .js files, plan his validation cases, then run the design review once the whole spec is in. No code yet, per the design-first rule.
 
 **Files changed:** prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 13:33 MST
+
+**Prompt:**
+Let's keep it to male female. The muscle groups look great. Give me the wireframe of the screens to review. .js files are ok. 
+
+As for the validation tests, let's say that if all muscle groups are selected, the user is prompted to rest, hydrate and do some light stretching. If no time is selected, a 30 minute workout option will automatically be selected. I'm not clear on what you're asking about quads. rephrase.
+
+**Response summary:** Drew a wireframe of all 8 screens (images/wireframe.png) and linked it in the Screens section. Updated spec: Rest Day screen tells the user to rest, hydrate, and lightly stretch; time defaults to 30 min (location and difficulty default to Home and Beginner); noted the TA said separate .js files are OK. Kept gender to Male/Female. Rephrased the quads validation test.
+
+**Files changed:** images/wireframe.png (new), spec.md, prompt-logs/knolldavis.md
