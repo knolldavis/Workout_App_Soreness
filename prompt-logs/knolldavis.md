@@ -147,3 +147,14 @@ great. Can we get a first look at the app and see how it feels so far?
 **Response summary:** Explained that the real app can't be coded until the agent design review is done (class rule). Built a clickable mockup of all 8 screens from the wireframe instead, kept OUTSIDE this repo, using a small made-up exercise list, so the team can feel the flow and give feedback before the design review.
 
 **Files changed:** prompt-logs/knolldavis.md (mockup is not part of the repo)
+
+---
+
+## 2026-12-02 13:44 MST
+
+**Prompt:**
+so what would this design review actually look like? What do we need to do to accomplish this?
+
+**Response summary:** Explained the design review: once all spec sections are in, the agent reads spec.md (no code) and lists problems and suggestions; the team decides on each; each owner revises their own sections from their own account; decisions get recorded in a Design review section of spec.md. Gave examples of what it would likely flag in our current spec.
+
+**Files changed:** prompt-logs/knolldavis.md
