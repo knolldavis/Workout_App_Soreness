@@ -1,0 +1,48 @@
+# Prompt Log — knolldavis (Davis Knoll)
+
+Agent: Claude (claude.ai, working in this folder on my computer)
+
+---
+
+## 2026-12-02 12:23 MST
+
+**Prompt:**
+I need you to make me some step by step instructions on what to do for this final project. https://byu-cce270.readthedocs.io/en/latest/unit3/07_final_project/final_pro_class/
+
+**Response summary:** Read the final project kickoff, Part 1: Design, and Part 2: Final Project pages and wrote a step-by-step guide (team setup, design steps, build loop, required files, zip submission, presentation, rubric) as a separate doc.
+
+**Files changed:** none
+
+---
+
+## 2026-12-02 12:34 MST
+
+**Prompt:**
+can i connect you to my github and you take care of some of this?
+
+**Response summary:** Explained two ways to connect (local project folder, or GitHub account) and recommended the local folder so commits come from my own computer and account. Listed what the agent can do and what the team must do itself.
+
+**Files changed:** none
+
+---
+
+## 2026-12-02 12:35 MST
+
+**Prompt:**
+Here you go. Get things setup and moving for me. Come back to me when you need to know about the features the Web app should have. We have a google doc that lists our desired stuff.
+
+**Response summary:** Found the empty project folder and initialized a Git repository. Created AGENTS.md (team rules + required prompt logging), .gitignore, and a spec.md skeleton with all required sections, seeded with notes from our team's Google Doc "CE 270 Final Project Notes". Asked for my GitHub username/email, teammates, spec section owners, and TA approval status.
+
+**Files changed:** AGENTS.md, .gitignore, spec.md
+
+---
+
+## 2026-12-02 12:43 MST
+
+**Prompt:**
+This is me, straight from GitHub
+(attached: screenshot of GitHub profile showing name Davis Knoll, username knolldavis)
+
+**Response summary:** Set this repo's Git identity to Davis Knoll (knolldavis's GitHub email), created this prompt log, and made the first commit with AGENTS.md, .gitignore, spec.md, and this log.
+
+**Files changed:** prompt-logs/knolldavis.md (new); first commit of AGENTS.md, .gitignore, spec.md
