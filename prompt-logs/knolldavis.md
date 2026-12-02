@@ -101,3 +101,14 @@ It is due the 7th of december at 1pm. I will be person 1, then person 2 and 3 ca
 **Response summary:** Drafted Davis's spec sections (Users, Screens, Inputs — including the shared muscle-group names and the hand-off to the generator) and the Team workflow section (who owns what, how we work apart, day-by-day schedule to Mon Dec 7 1:00 pm). Updated the team game plan PDF with names, the due date, and the schedule.
 
 **Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 13:18 MST
+
+**Prompt:**
+We have TA approval and marcus and riley will be coming along soon. Give me instructions on what to do next to keep going as person 1.
+
+**Response summary:** Gave Davis his next steps as Person 1 while waiting on teammates: push commits, review his spec sections, add a screen sketch, ask the TA about separate .js files, plan his validation cases, then run the design review once the whole spec is in. No code yet, per the design-first rule.
+
+**Files changed:** prompt-logs/knolldavis.md
