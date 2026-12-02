@@ -32,3 +32,14 @@ can you populate or open what the app looks like right now?
 **Response summary:** Checked the repository and confirmed there is no runnable app yet. Opened the existing wireframe image in the browser as the current visual preview.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 14:27 MST
+
+**Prompt:**
+look at the game plan pdf and lay out everything that Riley (Person 2) needs to do on the project to complete the design phase
+
+**Response summary:** Read the game plan PDF and compared its role assignments and design checklist with the current spec. Prepared Riley's design-phase checklist and noted that the PDF assigns Riley "Do the workout" while Marcus owns "The brain."
+
+**Files changed:** prompt-logs/rstout19.md
