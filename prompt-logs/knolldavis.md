@@ -136,3 +136,14 @@ add an option for outdoor workout as well.
 **Response summary:** Added Outdoor as a third location choice (Home, Gym, Outdoor). Defined Outdoor as no equipment plus walking, running, and park-bench or step exercises. Updated the Inputs table and generator hand-off in spec.md, the wireframe (screen 3), and the team plan PDF.
 
 **Files changed:** spec.md, images/wireframe.png, Workout_App_Team_Game_Plan.pdf, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 13:39 MST
+
+**Prompt:**
+great. Can we get a first look at the app and see how it feels so far?
+
+**Response summary:** Explained that the real app can't be coded until the agent design review is done (class rule). Built a clickable mockup of all 8 screens from the wireframe instead, kept OUTSIDE this repo, using a small made-up exercise list, so the team can feel the flow and give feedback before the design review.
+
+**Files changed:** prompt-logs/knolldavis.md (mockup is not part of the repo)
