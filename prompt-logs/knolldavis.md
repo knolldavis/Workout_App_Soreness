@@ -79,3 +79,14 @@ how do you recommend we split up the work? What makes the most sense for 3 peopl
 **Response summary:** Recommended splitting by feature along the user's path (inputs / workout generator and exercise data / workout player and finish), with each person owning matching spec sections, validation tests, and code files; agreeing on shared data formats first so people can build in parallel with fake data; and async habits (pull/push, small commits, announce start/finish).
 
 **Files changed:** prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 13:05 MST
+
+**Prompt:**
+okay break this down into a pdf i can share with my team so we all get on the same page.
+
+**Response summary:** Made a team plan PDF (project summary, who-owns-what split, shared data formats, teammate setup steps, async working rules, order of work, design-phase checklist) and sent it to Davis to share.
+
+**Files changed:** prompt-logs/knolldavis.md
