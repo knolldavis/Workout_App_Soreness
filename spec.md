@@ -82,17 +82,28 @@ _Owner: TBD_
 
 ## Outputs
 
-_Owner: TBD_
+_Owner: Riley Stout (rstout19)_
+
+The workout flow receives the three generated workout options and lets the user choose one. Each option shows its total time (min), number of exercises, and required equipment.
+
+After an option is chosen, the app presents its exercises in order, one at a time. Each exercise shows an image, name, sets and reps or duration (min), equipment, and the user's position in the workout (for example, "Exercise 2 of 6"). The user can go back or continue; continuing from the final exercise opens Recovery.
+
+Recovery provides gentle stretches and light movements for the muscle groups the user marked sore. If no muscles were marked sore, it provides a general gentle cooldown. Finishing recovery opens the Done screen, which congratulates the user and gives simple nutrition, protein, and hydration reminders. **New workout** returns to the Start screen.
 
 ## Platform and structure
 
-_Owner: TBD_
+_Owner: Riley Stout (rstout19)_
 
-Web app: a single `index.html` hosted on GitHub Pages.
+The app is a static web app hosted on GitHub Pages. `index.html` contains the page structure and screen containers; `inputs.js`, `exercises.js`, `generator.js`, and `workout.js` provide the input, exercise data, workout-generation, and workout-flow behavior. The workout flow consumes the three options produced by the generator and displays the selected option's exercises. The app requires no server-side component.
 
 ## Out of scope
 
-_Owner: TBD_
+_Owner: Riley Stout (rstout19)_
+
+- Accounts, saved workout history, and tracking progress across days (tracking is a stretch goal).
+- Diagnosing injuries or medical conditions, assessing pain, or replacing advice from a qualified health professional.
+- Calculating calories or personalized nutrition/macronutrient targets; the Done screen provides reminders only.
+- Custom exercise creation or user-managed exercise libraries.
 
 ## Validation plan
 
@@ -106,7 +117,7 @@ We split the work by feature, following the path a user takes through the app. E
 | --- | --- | --- | --- | --- |
 | Davis Knoll (knolldavis) | Inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day screen | Users, Screens, Inputs | `inputs.js` | Help others |
 | Marcus | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make 3 options) | Purpose, Calculations | `exercises.js`, `generator.js` | Macro calculator |
-| Riley | Do the workout: pick an option, one exercise at a time, recovery stretches, finish screen | Outputs, Platform and structure, Out of scope | `workout.js` | Tracking across days |
+| Riley Stout (rstout19) | Do the workout: pick an option, one exercise at a time, recovery stretches, finish screen | Outputs, Platform and structure, Out of scope | `workout.js` | Tracking across days |
 
 Everyone writes the validation tests for their own feature and their own contribution paragraph in the README.
 
