@@ -125,3 +125,14 @@ As for the validation tests, let's say that if all muscle groups are selected, t
 **Response summary:** Drew a wireframe of all 8 screens (images/wireframe.png) and linked it in the Screens section. Updated spec: Rest Day screen tells the user to rest, hydrate, and lightly stretch; time defaults to 30 min (location and difficulty default to Home and Beginner); noted the TA said separate .js files are OK. Kept gender to Male/Female. Rephrased the quads validation test.
 
 **Files changed:** images/wireframe.png (new), spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 13:38 MST
+
+**Prompt:**
+add an option for outdoor workout as well.
+
+**Response summary:** Added Outdoor as a third location choice (Home, Gym, Outdoor). Defined Outdoor as no equipment plus walking, running, and park-bench or step exercises. Updated the Inputs table and generator hand-off in spec.md, the wireframe (screen 3), and the team plan PDF.
+
+**Files changed:** spec.md, images/wireframe.png, Workout_App_Team_Game_Plan.pdf, prompt-logs/knolldavis.md

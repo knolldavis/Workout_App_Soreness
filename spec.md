@@ -56,10 +56,10 @@ _Owner: Davis Knoll (knolldavis)_
 | Gender | 1 | Pick one | Male, Female | Yes | Sets which body figure is drawn. Also used by the macro calculator if we build it. |
 | Sore muscles | 2 | Tap any number | The 11 muscle groups below | No (none = full workout allowed) | All 11 selected = Rest Day screen (rest, hydrate, light stretching) instead of a workout. |
 | Time available | 3 | Pick one | 10, 15, 20, 30, 45, 60 min | No (default: 30 min) | Total workout time, including rest between sets. If the user doesn't pick a time, 30 min is used. |
-| Location | 3 | Pick one | Home (no equipment), Gym | Yes (default: Home) | Home workouts use only exercises with no equipment. |
+| Location | 3 | Pick one | Home, Gym, Outdoor | Yes (default: Home) | Home: no equipment. Gym: any equipment. Outdoor: no equipment, plus walking, running, and exercises using a park bench or steps. |
 | Difficulty | 3 | Pick one | Beginner, Intermediate, Advanced | Yes | Default: Beginner. |
 
-Using pick-lists (not typed text) for every input means the user can't enter a bad value. The **Next** button on screen 1 stays disabled until a gender is picked. On screen 3, time starts at 30 min and location and difficulty start at Home and Beginner, so **Generate workout** always has a complete set of inputs.
+Using pick-lists (not typed text) for every input means the user can't enter a bad value. The **Next** button on screen 1 stays disabled until a gender is picked. On screen 3, time starts at 30 min, location at Home, and difficulty at Beginner, so **Generate workout** always has a complete set of inputs.
 
 **Muscle group names** (shared by the body figure and the exercise list — everyone must use these exact names):
 chest, shoulders, biceps, triceps, upper back, lower back, core, glutes, quads, hamstrings, calves
@@ -71,7 +71,7 @@ chest, shoulders, biceps, triceps, upper back, lower back, core, glutes, quads, 
 | gender | Selected gender | Male |
 | soreMuscles | List of sore muscle groups (may be empty) | quads, hamstrings, calves |
 | minutes | Time available (min) | 30 |
-| location | Home or Gym | Home |
+| location | Home, Gym, or Outdoor | Home |
 | difficulty | Beginner, Intermediate, or Advanced | Beginner |
 
 ## Calculations
