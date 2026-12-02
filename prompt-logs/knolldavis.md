@@ -57,3 +57,14 @@ how do i copy down the repo's github address?
 **Response summary:** Explained how to copy the repository address from GitHub (browser address bar, or the green Code button) and from VS Code after publishing.
 
 **Files changed:** prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 12:50 MST
+
+**Prompt:**
+okay so what's next for us?
+
+**Response summary:** Laid out next steps: push the latest commits, add teammates as collaborators, get TA approval, split spec sections, draft Davis's sections, run the agent design review, add the validation plan and team workflow, then submit spec.md and the repo address.
+
+**Files changed:** prompt-logs/knolldavis.md
