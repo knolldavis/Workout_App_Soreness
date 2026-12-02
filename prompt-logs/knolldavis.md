@@ -90,3 +90,14 @@ okay break this down into a pdf i can share with my team so we all get on the sa
 **Response summary:** Made a team plan PDF (project summary, who-owns-what split, shared data formats, teammate setup steps, async working rules, order of work, design-phase checklist) and sent it to Davis to share.
 
 **Files changed:** prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 13:16 MST
+
+**Prompt:**
+It is due the 7th of december at 1pm. I will be person 1, then person 2 and 3 can be marcus and then riley (subject to change)
+
+**Response summary:** Drafted Davis's spec sections (Users, Screens, Inputs — including the shared muscle-group names and the hand-off to the generator) and the Team workflow section (who owns what, how we work apart, day-by-day schedule to Mon Dec 7 1:00 pm). Updated the team game plan PDF with names, the due date, and the schedule.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md

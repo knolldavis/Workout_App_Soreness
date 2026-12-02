@@ -11,29 +11,66 @@ Notes: An app that designs a workout around the muscles that are sore or fatigue
 
 ## Users
 
-_Owner: TBD_
+_Owner: Davis Knoll (knolldavis)_
 
-Notes: Anyone who wants to work out but doesn't want to hurt themselves, push too far, or work through next-day soreness. Should feel motivating and not intimidating; beginner-friendly options.
+**Who:** Anyone who wants to work out but is sore or fatigued from a previous workout and doesn't want to hurt themselves, push too far, or work through next-day soreness.
+
+**What they already know:**
+- They know which parts of their body feel sore.
+- They know how much time they have and whether they're at home or at a gym.
+- They may be beginners. We do not assume they know exercise names, sets/reps, or which muscles an exercise works. The app tells them.
+
+**What they need from the app:**
+- A workout they can start right away that avoids their sore muscles.
+- Simple screens with few buttons and clear labels, so the app feels motivating, not intimidating.
 
 ## Screens
 
-_Owner: TBD_
+_Owner: Davis Knoll (knolldavis)_
 
-Notes (flow from the planning doc):
-1. Select gender.
-2. Select sore body parts on a body figure. If every body part is selected, recommend a walk, hydration, stretching, and protein instead of a workout.
-3. Enter available time, location (e.g., gym or home), and difficulty level.
-4. Click Generate.
-5. Pick one of about 3 workout options.
-6. Workout view: one exercise at a time with an image, reps, duration, and equipment. Click Next for the next exercise.
-7. End of workout: recovery movements and stretches for the sore muscles.
-8. Finish screen: congratulations, plus nutrition, recovery, and hydration reminders.
-- Ideas: a macro calculator; tracking across days and planning a few days ahead.
-- Design goals: simple, few buttons, clear labels for each area.
+The app is one page that shows one screen at a time. Each screen has a clear title and one main button.
+
+| # | Screen | What the user sees | What the user does | Next |
+| --- | --- | --- | --- | --- |
+| 1 | Start | App name, one-line description, gender choice (Male / Female) | Picks a gender, clicks **Next** | 2 |
+| 2 | Sore muscles | A body figure (front and back views) with tappable muscle groups. Tapped groups turn red. A list under the figure names what's selected. | Taps sore muscles (or none), clicks **Next** | 3, or Rest Day if every muscle is selected |
+| 2b | Rest Day | "Everything's sore — take a recovery day": go for an easy walk, hydrate, stretch, eat protein | Clicks **Start over** | 1 |
+| 3 | Workout details | Time available, location, difficulty (see Inputs) | Fills in all three, clicks **Generate workout** | 4 |
+| 4 | Pick a workout | 3 workout options, each showing total time, number of exercises, and equipment needed | Clicks one option | 5 |
+| 5 | Exercise | One exercise at a time: image, name, sets/reps or duration (min), equipment, and "Exercise 2 of 6" | Clicks **Next** (or **Back**) | 5 again, then 6 after the last |
+| 6 | Recovery | Gentle stretches and light movements for the muscles marked sore | Clicks **Finish** | 7 |
+| 7 | Done | Congratulations message, plus nutrition, protein, and hydration reminders | Clicks **New workout** | 1 |
+
+Persons 1, 2, and 3 own screens 1–3 (+2b), screen 4's options logic, and screens 4–7 respectively (see Team workflow).
+
+_Sketch: add a photo of our hand-drawn screen sketch here (e.g., `images/sketch.jpg`)._
 
 ## Inputs
 
-_Owner: TBD_
+_Owner: Davis Knoll (knolldavis)_
+
+| Input | Screen | Type | Options / range | Required? | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Gender | 1 | Pick one | Male, Female | Yes | Sets which body figure is drawn. Also used by the macro calculator if we build it. |
+| Sore muscles | 2 | Tap any number | The 11 muscle groups below | No (none = full workout allowed) | All 11 selected = Rest Day screen instead of a workout. |
+| Time available | 3 | Pick one | 10, 15, 20, 30, 45, 60 min | Yes | Total workout time, including rest between sets. |
+| Location | 3 | Pick one | Home (no equipment), Gym | Yes | Home workouts use only exercises with no equipment. |
+| Difficulty | 3 | Pick one | Beginner, Intermediate, Advanced | Yes | Default: Beginner. |
+
+Using pick-lists (not typed text) for every input means the user can't enter a bad value. The **Next** and **Generate workout** buttons stay disabled until the required inputs on that screen are filled in.
+
+**Muscle group names** (shared by the body figure and the exercise list — everyone must use these exact names):
+chest, shoulders, biceps, triceps, upper back, lower back, core, glutes, quads, hamstrings, calves
+
+**Hand-off to the generator.** When the user clicks **Generate workout**, the input screens pass this to Person 2's generator:
+
+| Field | Meaning | Example |
+| --- | --- | --- |
+| gender | Selected gender | Male |
+| soreMuscles | List of sore muscle groups (may be empty) | quads, hamstrings, calves |
+| minutes | Time available (min) | 30 |
+| location | Home or Gym | Home |
+| difficulty | Beginner, Intermediate, or Advanced | Beginner |
 
 ## Calculations
 
@@ -61,4 +98,27 @@ _To be added after the agent design review. Must list what to test, the expected
 
 ## Team workflow
 
-_Who owns which features and spec sections._
+We split the work by feature, following the path a user takes through the app. Each person owns their spec sections, code file(s), and the validation tests for their feature. Each person commits and prompts from their own computer and GitHub account.
+
+| Person | Feature | Spec sections | Code files | Stretch goal |
+| --- | --- | --- | --- | --- |
+| Davis Knoll (knolldavis) | Inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day screen | Users, Screens, Inputs | `inputs.js` | Help others |
+| Marcus | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make 3 options) | Purpose, Calculations | `exercises.js`, `generator.js` | Macro calculator |
+| Riley | Do the workout: pick an option, one exercise at a time, recovery stretches, finish screen | Outputs, Platform and structure, Out of scope | `workout.js` | Tracking across days |
+
+Everyone writes the validation tests for their own feature and their own contribution paragraph in the README.
+
+**How we work apart:** `index.html` stays small (the page and empty screen containers) and each person codes in their own file, so we rarely edit the same lines. Each person builds with fake data first, then we connect the pieces. Pull before starting, push after every change that passes its tests, and post "starting X" / "done with X" in the group chat. Merge conflicts: the agent explains both versions and we approve before anything changes.
+
+**Schedule** (everything due Mon Dec 7, 1:00 pm):
+
+| Day | Goal |
+| --- | --- |
+| Wed Dec 2 | Everyone writes their spec sections |
+| Thu Dec 3 | Agent design review, validation plan, submit spec.md; build the bare `index.html` skeleton |
+| Fri Dec 4 | Each person builds their feature with fake data |
+| Sat Dec 5 | Connect the pieces; run every validation test; fix failures |
+| Sun Dec 6 | Buffer / catch-up |
+| Mon Dec 7 | README + screenshots, final pushes, zip upload before 1:00 pm |
+
+_Marcus and Riley: add your GitHub usernames above when you commit your sections._
