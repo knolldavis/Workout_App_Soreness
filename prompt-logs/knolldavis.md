@@ -68,3 +68,14 @@ okay so what's next for us?
 **Response summary:** Laid out next steps: push the latest commits, add teammates as collaborators, get TA approval, split spec sections, draft Davis's sections, run the agent design review, add the validation plan and team workflow, then submit spec.md and the repo address.
 
 **Files changed:** prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 13:04 MST
+
+**Prompt:**
+how do you recommend we split up the work? What makes the most sense for 3 people who won't necessarily be working together side by side or at the exact same time
+
+**Response summary:** Recommended splitting by feature along the user's path (inputs / workout generator and exercise data / workout player and finish), with each person owning matching spec sections, validation tests, and code files; agreeing on shared data formats first so people can build in parallel with fake data; and async habits (pull/push, small commits, announce start/finish).
+
+**Files changed:** prompt-logs/knolldavis.md
