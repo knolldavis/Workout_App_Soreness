@@ -65,3 +65,14 @@ while we wait for what the exact workout options will be, can we continue to the
 **Response summary:** Confirmed Riley can advance the workout screens using isolated placeholder data and provided staged prompts to refine the spec, define the temporary interface, and prepare validation while deferring real generator integration.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 18:56 MST
+
+**Prompt:**
+Review Riley’s Outputs and Platform sections and the game plan’s proposed exercise fields. Propose a temporary interface for Riley’s workout flow using clearly marked assumptions. Keep the proposed exercise fields—name, muscles, equipment, location, difficulty, minutes, sets/reps, and image—distinct from the still-unconfirmed workout-option format. Identify what Riley needs from Marcus, and recommend the smallest changes to the spec to document the placeholder boundary. Don’t write code or finalize assumptions on Marcus’s behalf.
+
+**Response summary:** Compared Riley’s spec sections with the proposed exercise fields in the game plan. Recommended a provisional UI boundary, the generator details Riley still needs from Marcus, and a minimal spec note to distinguish temporary sample data from the unconfirmed option format.
+
+**Files changed:** prompt-logs/rstout19.md
