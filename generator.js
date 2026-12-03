@@ -96,12 +96,30 @@
     );
   }
 
+  function filterExercises(criteria) {
+    if (!criteria || typeof criteria !== "object") {
+      throw new TypeError("Provide soreness, location, difficulty, and time criteria.");
+    }
+
+    const matchingExercises = [
+      filterExercisesBySoreMuscles(criteria.soreMuscles),
+      filterExercisesByLocation(criteria.location),
+      filterExercisesByDifficulty(criteria.difficulty),
+      filterExercisesByAvailableTime(criteria.minutes),
+    ].map((matches) => new Set(matches));
+
+    return exercises.filter((exercise) =>
+      matchingExercises.every((matches) => matches.has(exercise)),
+    );
+  }
+
   const WorkoutGenerator = Object.freeze({
     filterExercisesBySoreMuscles,
     filterExercisesByLocation,
     filterExercisesByDifficulty,
     calculateExerciseDuration,
     filterExercisesByAvailableTime,
+    filterExercises,
   });
 
   if (typeof module !== "undefined" && module.exports) {

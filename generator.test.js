@@ -7,6 +7,7 @@ const {
   filterExercisesByDifficulty,
   calculateExerciseDuration,
   filterExercisesByAvailableTime,
+  filterExercises,
 } = require("./generator.js");
 
 test("an empty sore-muscle list returns every exercise", () => {
@@ -134,5 +135,37 @@ test("unsupported available times and prescriptions are rejected", () => {
   assert.throws(
     () => calculateExerciseDuration({ setsReps: "some reps" }),
     /supported format/,
+  );
+});
+
+test("combined filter returns exercises matching all four criteria", () => {
+  const criteria = {
+    soreMuscles: ["chest"],
+    location: "Home",
+    difficulty: "Beginner",
+    minutes: 10,
+  };
+  const filtered = filterExercises(criteria);
+
+  assert.ok(filtered.length > 0);
+  filtered.forEach((exercise) => {
+    assert.ok(!exercise.muscles.includes("chest"));
+    assert.equal(exercise.location, criteria.location);
+    assert.equal(exercise.difficulty, criteria.difficulty);
+    assert.ok(calculateExerciseDuration(exercise) <= criteria.minutes);
+  });
+});
+
+test("combined filter rejects missing or invalid criteria", () => {
+  assert.throws(() => filterExercises(), /Provide soreness, location, difficulty, and time criteria/);
+  assert.throws(
+    () =>
+      filterExercises({
+        soreMuscles: [],
+        location: "Home",
+        difficulty: "Beginner",
+        minutes: 11,
+      }),
+    /Available time must be 10, 15, 20, 30, 45, or 60 min/,
   );
 });
