@@ -110,6 +110,39 @@ _Owner: Riley Stout (rstout19)_
 - Calculating calories or personalized nutrition/macronutrient targets; the Done screen provides reminders only.
 - Custom exercise creation or user-managed exercise libraries.
 
+## Design review
+
+_Agent review of spec.md, run Dec 2 (prompt in prompt-logs/knolldavis.md). No code was written for the review. To check the Calculations against real behavior, the agent ran the existing generator for every location × difficulty × time combination (54 combos) with four soreness patterns. The team fills in **Team decision** after discussing each item._
+
+### Must decide (affect whether the app works)
+
+| # | Problem found | Suggested improvement | Owner | Team decision |
+| --- | --- | --- | --- | --- |
+| D1 | Each exercise belongs to exactly **one** location, so a Gym user never gets push-ups, planks, or any bodyweight move, and Outdoor has only 17 of 65 exercises. | Let each exercise list every location it works in (e.g., Push-Up: Home, Gym, Outdoor). Update Calculations step 2. | Marcus | |
+| D2 | Difficulty must match **exactly**. Intermediate and Advanced have only 5–6 exercises per location, so with back + core sore, **31 of 54** combos can't make 3 options; with legs sore, Outdoor + Intermediate fails at every time. | Either let higher levels also use easier exercises (Advanced = all three levels, Intermediate = Beginner + Intermediate), and/or make difficulty change sets/reps (e.g., Beginner 2 sets, Intermediate 3, Advanced 4). | Marcus | |
+| D3 | When 3 options can't be made, the generator throws an error and the Generator output contract says the error is surfaced. But no section says what the user actually sees or can do next, so they hit a dead end. | Say what the user sees: e.g., show however many options exist (1–2), or automatically relax difficulty, and show a friendly message with a suggestion ("Try Gym or a longer time"). Add it to Screens/Outputs. | Marcus + Davis | |
+| D4 | The 3 options are often nearly the same. Example (Home, Beginner, 30 min, sore quads + calves): A, B, and C share 6–7 of their 7–8 exercises. Across all combos with nothing sore, about half of option A also appears in B and C. | Make options meaningfully different: give each a theme (e.g., Upper body / Core / Full body), or cap how many exercises two options can share. | Marcus | |
+| D5 | Contradiction: Team workflow lists a **macro calculator** and **tracking across days** as stretch goals, but Out of scope excludes macronutrient targets and saved history. | Decide: out of scope for this version (simplest, given Dec 7), or in scope with written rules and inputs. Make the two sections agree. | Team | |
+| D6 | Recovery stretches aren't defined anywhere. Recovery currently only tells the user to stretch the sore groups, without naming any stretches or hold times. Screen 6 and the wireframe promise specific stretches. | Add a recovery table to Calculations or Outputs: one or two stretches per muscle group with a hold time (sec), and name an owner. | Riley (+ Marcus for data) | |
+| D7 | The Exercise screen promises an image, but 0 of 65 exercises have one. | Decide: find free-to-use images, use simple drawings/icons, or drop images and show a short "how to do it" line instead. | Team | |
+
+### Should decide (affect quality and the grade)
+
+| # | Problem found | Suggested improvement | Owner | Team decision |
+| --- | --- | --- | --- | --- |
+| D8 | Marking **core** sore removes 32 of 65 exercises, because core is listed on anything that uses it even a little. Same for glutes (30) and hamstrings (25). | List only each exercise's main muscles, or split into primary and secondary muscles and avoid only primary ones. | Marcus | |
+| D9 | Workouts can stack near-duplicates (Push-Up, Knee Push-Up, and Kneeling Triceps Push-Up in one workout), in data order. | Allow only one variation of a movement per workout and alternate muscle groups when ordering. | Marcus | |
+| D10 | Gender is collected but only changes the body figure; the generator doesn't use it. | Decide: keep it (figure only), drop it to save a screen, or use it for something specific. Update Inputs. | Davis | |
+| D11 | Purpose is one sentence. The spec rubric weights it with the other sections (10 pts total). | Expand to 3–4 sentences: the problem, who has it, and what the app does differently. | Marcus | |
+| D12 | No device/screen size is stated. People will use it at a gym or outdoors on a phone. | Platform: say it must work on a phone-sized browser as well as a laptop. | Riley | |
+| D13 | Back buttons: the spec doesn't say whether going back keeps choices (sore muscles, time). | Say that Back keeps choices and only Start over / New workout clears them. | Davis | |
+| D14 | Workout time ignores warm-up, and some 60-min requests only reach ~48 min. | Either add a fixed warm-up (e.g., 5 min) to every workout, or show the actual total time clearly (already in option summaries). | Marcus | |
+| D15 | No safety note for users who may be beginners and sore. | Add a one-line note on Start or Exercise: "Stop if you feel sharp pain." (Out of scope already says no medical advice.) | Davis | |
+
+### Process note
+
+Code for the generator and workout flow was written before this review. After the team decides, each owner should update their own spec sections **and** code to match, and record it in their own prompt log, so the history shows the team acted on the review.
+
 ## Validation plan
 
 The cases below cover Riley's flow using real generator output. Assertions compare displayed values with the selected option and exercise records, not fixed workout or exercise names. Cases marked **[INTEGRATION]** require the corresponding app screens to be connected. The remaining team validation cases and final expected results are to be reviewed after the agent design review.

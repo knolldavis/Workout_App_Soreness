@@ -169,3 +169,14 @@ okay check in on the folders and tell me what to do next. Marcus and Riley have 
 **Response summary:** Checked the repo: all spec sections are written; Marcus pushed exercises.js and generator.js and Riley pushed workout.js, with 34 tests passing (node --test). Generator output matches what the workout flow expects. Noted that the agent design review hasn't been run yet even though code exists, that the validation plan only covers Riley's feature, and that index.html and inputs.js (Davis's part) don't exist yet. Removed the outdated skeleton note and the "add your usernames" reminder from spec.md. Laid out next steps.
 
 **Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 21:44 MST
+
+**Prompt:**
+okay, read spec.md and lets review the design. Present me with some questions and i'll ask my team on our call what we like and don't like, what we want to change, etc. Don't write any code, point out any problems you see and suggest improvements.
+
+**Response summary:** Reviewed spec.md (no code written). To check Calculations against actual behavior, ran the existing generator over all 54 location × difficulty × time combos with four soreness patterns. Found 15 issues (D1–D15), including: exercises tied to only one location, exact-match difficulty causing 31/54 failures when back + core are sore, no user-facing plan when 3 options can't be made, near-identical options, a scope contradiction (macro calculator / tracking), undefined recovery stretches, and no exercise images. Added a Design review section to spec.md with each problem, suggestion, owner, and an empty Team decision column, plus questions for the team call.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md
