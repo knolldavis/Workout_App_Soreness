@@ -81,7 +81,7 @@ _Owner: Marcus Gutierrez (gutie10)_
 1. Remove any exercise that works one of the selected sore muscle groups.
 2. Keep only exercises that match the selected location and difficulty.
 3. Estimate exercise time using 3 seconds per rep and 60 seconds of rest between sets; use listed minutes for timed exercises. Count both sides for per-side prescriptions and round up to the nearest min. Exclude an exercise if its estimated time exceeds the user's available time.
-4. Choose enough exercises to fit the available time, in min, including rest between sets.
+4. Build a workout by adding unique filtered exercises that fit the remaining time. Do not exceed the selected time limit.
 5. Create three workout options using the remaining exercises. Each option must be close to the selected time and use a different mix of exercises.
 
 ## Outputs

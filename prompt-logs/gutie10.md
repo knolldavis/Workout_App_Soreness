@@ -219,3 +219,14 @@ Add a simple function to generator.js that calculates the estimated duration of 
 **Response summary:** Added exercise duration estimates using 3 seconds per rep and 60 seconds of rest between sets, counting both sides for per-side prescriptions and rounding up to whole minutes. Added filtering to exclude exercises exceeding the selected workout time, documented these rules in Calculations, and added focused tests. Existing filters remain unchanged; no workout options were generated.
 
 **Files changed:** generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
+
+---
+
+## 2026-12-02 21:08 MST
+
+**Prompt:**
+Add a simple function to generator.js that builds one workout using the filtered exercises. Add exercises until the selected time limit is reached without going over. Do not repeat exercises or include sore muscles. Keep the code simple. Add tests, run validation, log my prompt, and push if all tests pass. Do not generate three options yet or change my teammates' code.
+
+**Response summary:** Added buildWorkout to assemble one workout from combined-filter results, avoid repeated exercise names, and stay within the selected time limit. It reports an error if no exercises match. Updated Marcus's calculation rule and added tests for time limits, uniqueness, soreness filtering, and no-match behavior. Ran all tests; no three-option generation or teammate code was changed.
+
+**Files changed:** generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md

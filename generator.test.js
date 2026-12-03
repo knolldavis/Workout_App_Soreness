@@ -8,6 +8,7 @@ const {
   calculateExerciseDuration,
   filterExercisesByAvailableTime,
   filterExercises,
+  buildWorkout,
 } = require("./generator.js");
 
 test("an empty sore-muscle list returns every exercise", () => {
@@ -167,5 +168,63 @@ test("combined filter rejects missing or invalid criteria", () => {
         minutes: 11,
       }),
     /Available time must be 10, 15, 20, 30, 45, or 60 min/,
+  );
+});
+
+test("workout builder adds unique eligible exercises without exceeding time", () => {
+  const criteria = {
+    soreMuscles: ["chest"],
+    location: "Home",
+    difficulty: "Beginner",
+    minutes: 10,
+  };
+  const workout = buildWorkout(criteria);
+  const selectedNames = workout.exercises.map((exercise) => exercise.name);
+  const eligible = filterExercises(criteria);
+
+  assert.ok(workout.exercises.length > 0);
+  assert.equal(new Set(selectedNames).size, selectedNames.length);
+  assert.ok(workout.totalMinutes <= criteria.minutes);
+  assert.equal(
+    workout.totalMinutes,
+    workout.exercises.reduce(
+      (total, exercise) => total + calculateExerciseDuration(exercise),
+      0,
+    ),
+  );
+  workout.exercises.forEach((exercise) => {
+    assert.ok(!exercise.muscles.includes("chest"));
+  });
+  eligible
+    .filter((exercise) => !selectedNames.includes(exercise.name))
+    .forEach((exercise) => {
+      assert.ok(
+        workout.totalMinutes + calculateExerciseDuration(exercise) > criteria.minutes,
+      );
+    });
+});
+
+test("workout builder reports when no exercises match", () => {
+  assert.throws(
+    () =>
+      buildWorkout({
+        soreMuscles: [
+          "chest",
+          "shoulders",
+          "biceps",
+          "triceps",
+          "upper back",
+          "lower back",
+          "core",
+          "glutes",
+          "quads",
+          "hamstrings",
+          "calves",
+        ],
+        location: "Home",
+        difficulty: "Beginner",
+        minutes: 10,
+      }),
+    /No exercises fit the selected criteria and time limit/,
   );
 });

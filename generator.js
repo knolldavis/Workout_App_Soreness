@@ -113,6 +113,32 @@
     );
   }
 
+  function buildWorkout(criteria) {
+    const candidates = filterExercises(criteria);
+    const selectedExercises = [];
+    const selectedNames = new Set();
+    let totalMinutes = 0;
+
+    candidates.forEach((exercise) => {
+      if (selectedNames.has(exercise.name)) {
+        return;
+      }
+
+      const duration = calculateExerciseDuration(exercise);
+      if (totalMinutes + duration <= criteria.minutes) {
+        selectedExercises.push(exercise);
+        selectedNames.add(exercise.name);
+        totalMinutes += duration;
+      }
+    });
+
+    if (selectedExercises.length === 0) {
+      throw new Error("No exercises fit the selected criteria and time limit.");
+    }
+
+    return { exercises: selectedExercises, totalMinutes };
+  }
+
   const WorkoutGenerator = Object.freeze({
     filterExercisesBySoreMuscles,
     filterExercisesByLocation,
@@ -120,6 +146,7 @@
     calculateExerciseDuration,
     filterExercisesByAvailableTime,
     filterExercises,
+    buildWorkout,
   });
 
   if (typeof module !== "undefined" && module.exports) {
