@@ -2,6 +2,23 @@
 
 ---
 
+## 2026-12-02 22:16 MST
+
+**Prompt:**
+Read AGENTS.md and the latest spec.md. Update spec.md to define how difficulty levels work using both exercise selection and workout intensity.
+
+Beginner can use Beginner exercises. Intermediate can use Beginner and Intermediate exercises. Advanced can use exercises from all three difficulty levels.
+
+Higher difficulty levels should also increase sets, reps, or timed exercise duration where appropriate. The time calculations must account for these adjustments and keep workouts within the user's selected time. All soreness, location, and equipment restrictions must still apply.
+
+Update any conflicting requirements and record the D2 decision. Keep everything simple. Only modify spec.md and my required prompt log. Do not modify any app code, exercise data, or tests yet. Validate the documentation changes, commit, and push.
+
+**Response summary:** Updated the difficulty selection rules and intensity scaling in Inputs, Calculations, the generator output contract, and the D2 decision. Specified 2/3/4 sets and timed-duration multipliers of 1×/1.5×/2× for Beginner/Intermediate/Advanced; time limits still apply to adjusted prescriptions alongside soreness, location, and equipment filtering. No app code, exercise data, or tests were changed.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 22:09 MST
 
 **Prompt:**
