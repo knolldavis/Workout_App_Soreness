@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:15 MST
+
+**Prompt:**
+Check why Node.js is unavailable and help me get it set up so I can run the workout tests. Do not change any app code yet. Follow AGENTS.md.
+
+**Response summary:** Found that Node.js was not installed or included in PATH. Installed Node.js LTS (v26.14.0) and npm v11.21.3 with Windows Package Manager. Verified both executables and ran workout.test.js directly; all 6 tests passed and no app code was changed.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:11 MST
 
 **Prompt:**
