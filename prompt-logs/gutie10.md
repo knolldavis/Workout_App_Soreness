@@ -2,6 +2,23 @@
 
 ---
 
+## 2026-12-02 22:22 MST
+
+**Prompt:**
+Read AGENTS.md and the latest spec.md. Update spec.md so workout options prioritize different muscle group themes, such as chest and triceps, back and biceps, lower body, core, or full body.
+
+Themes should be flexible based on the available non-sore muscle groups. If there are not enough exercises to complete a themed workout, allow exercises targeting other non-sore muscles or gentle stretches to fill the remaining time. Allow full-body options when specific themes are not possible.
+
+Minimize repeated exercises between workout options when possible. Stretching time must count toward the selected workout duration. Do not require workouts to fill the entire selected time if there are not enough suitable exercises. All existing soreness, location, difficulty, equipment, and time restrictions must still apply to workout exercises.
+
+Use the existing stretch placeholders for now. Update conflicting requirements and record the D4 decision. Only modify spec.md and my required prompt log. Do not modify any app code, exercise data, or tests yet. Validate the documentation changes, commit, and push.
+
+**Response summary:** Updated the workout-generation rules to prioritize flexible, distinct muscle themes, minimize repeated exercises, allow eligible cross-theme/full-body exercises and timed stretches, and count defined stretch holds toward total time. Stretches supplement options containing an eligible exercise and cannot create stretch-only options; shorter workouts remain valid when the eligible pool is limited. Updated D4, validation cases, and option display/contract notes. No app code, exercise data, or tests were changed.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 22:19 MST
 
 **Prompt:**
