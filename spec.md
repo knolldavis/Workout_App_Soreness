@@ -1,7 +1,6 @@
 # Workout App (Soreness-Aware) — Spec
 
-> Draft skeleton. Each section has an owner. The owner writes that section and commits it from their own GitHub account.
-> Notes under each heading come from our team's planning doc ("CE 270 Final Project Notes").
+> Each section has an owner, who writes it and commits it from their own GitHub account.
 
 ## Purpose
 
@@ -157,5 +156,3 @@ Everyone writes the validation tests for their own feature and their own contrib
 | Sat Dec 5 | Connect the pieces; run every validation test; fix failures |
 | Sun Dec 6 | Buffer / catch-up |
 | Mon Dec 7 | README + screenshots, final pushes, zip upload before 1:00 pm |
-
-_Marcus and Riley: add your GitHub usernames above when you commit your sections._

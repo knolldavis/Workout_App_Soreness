@@ -158,3 +158,14 @@ so what would this design review actually look like? What do we need to do to ac
 **Response summary:** Explained the design review: once all spec sections are in, the agent reads spec.md (no code) and lists problems and suggestions; the team decides on each; each owner revises their own sections from their own account; decisions get recorded in a Design review section of spec.md. Gave examples of what it would likely flag in our current spec.
 
 **Files changed:** prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 21:37 MST
+
+**Prompt:**
+okay check in on the folders and tell me what to do next. Marcus and Riley have done good work too.
+
+**Response summary:** Checked the repo: all spec sections are written; Marcus pushed exercises.js and generator.js and Riley pushed workout.js, with 34 tests passing (node --test). Generator output matches what the workout flow expects. Noted that the agent design review hasn't been run yet even though code exists, that the validation plan only covers Riley's feature, and that index.html and inputs.js (Davis's part) don't exist yet. Removed the outdated skeleton note and the "add your usernames" reminder from spec.md. Laid out next steps.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md
