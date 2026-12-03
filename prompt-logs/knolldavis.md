@@ -215,3 +215,14 @@ okay for item 3, go ahead and show 1 recovery workout plus the note.
 **Response summary:** Updated the Pick a workout row in Screens and the D3 decision: if 1–2 regular workouts fit, missing options become Recovery workouts; if none fit, show 1 Recovery workout plus the note "No full workouts fit your choices. Try Gym or more time." Spec only, no code.
 
 **Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:15 MST
+
+**Prompt:**
+so what are we submitting for this assignment then? tell me specifics
+
+**Response summary:** Explained the Part 1: Design submission: one person uploads spec.md to Learning Suite and pastes the repo URL in the comments. Checked the current spec against the 30-point rubric and listed what's done and what's still missing (validation cases for Davis's inputs and Marcus's generator; remaining design review decisions).
+
+**Files changed:** prompt-logs/knolldavis.md
