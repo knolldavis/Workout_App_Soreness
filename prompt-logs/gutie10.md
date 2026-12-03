@@ -2,6 +2,21 @@
 
 ---
 
+## 2026-12-02 22:19 MST
+
+**Prompt:**
+Read AGENTS.md and the latest spec.md. Update spec.md so the workout generator returns up to three valid workout options instead of requiring exactly three. If only one or two valid workouts can be generated, display those workouts and recommend gentle stretches for the selected sore muscles. If no valid workouts can be generated, recommend a recovery day with gentle stretches instead of displaying an error.
+
+Do not automatically relax any user restrictions. Add a placeholder table in the Recovery section with two stretches and hold times to be determined for each existing muscle group.
+
+Update any conflicting requirements, including the generator output contract, and record the D3 decision. Only modify spec.md and my required prompt log. Do not modify any app code, exercise data, or tests yet. Validate the documentation changes, commit, and push.
+
+**Response summary:** Updated Screens, Calculations, Outputs, the generator output contract, Platform and structure, D3 decision, validation cases, and team workflow to support zero to three valid options without relaxing restrictions. Added two TBD stretch and hold-time placeholders for each muscle group and updated the D6 note to match. No app code, exercise data, or tests were changed.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 22:16 MST
 
 **Prompt:**

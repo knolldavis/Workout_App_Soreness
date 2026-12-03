@@ -35,7 +35,7 @@ The app is one page that shows one screen at a time. Each screen has a clear tit
 | 2 | Sore muscles | A body figure (front and back views) with tappable muscle groups. Tapped groups turn red. A list under the figure names what's selected. | Taps sore muscles (or none), clicks **Next** | 3, or Rest Day if every muscle is selected |
 | 2b | Rest Day | "Everything's sore": the app tells the user to rest, hydrate, and do some light stretching instead of working out | Clicks **Start over** | 1 |
 | 3 | Workout details | Time available (30 min already selected), location, difficulty (see Inputs) | Changes anything they want, clicks **Generate workout** | 4 |
-| 4 | Pick a workout | 3 workout options, each showing total time, number of exercises, and equipment needed. If fewer than 3 regular workouts fit the user's choices, each missing option is replaced by a **Recovery workout** (gentle stretches and light movement for the sore muscles), so the user always has something to do. | Clicks one option | 5 |
+| 4 | Pick a workout | Up to 3 workout options, each showing total time, number of exercises, and equipment needed. If 1 or 2 options are available, show them and recommend gentle stretches for the selected sore muscles. If none are available, recommend a recovery day with gentle stretches instead of showing an error. | Selects an option if available | 5, or Recovery if none are available |
 | 5 | Exercise | One exercise at a time: image, name, sets/reps or duration (min), equipment, "Exercise 2 of 6", and a small reminder: "Stop if you feel sharp pain." | Clicks **Next** (or **Back**) | 5 again, then 6 after the last |
 | 6 | Recovery | Gentle stretches and light movements for the muscles marked sore | Clicks **Finish** | 7 |
 | 7 | Done | Congratulations message, plus nutrition, protein, and hydration reminders | Clicks **New workout** | 1 |
@@ -88,25 +88,41 @@ _Owner: Marcus Gutierrez (gutie10)_
    - Advanced: Beginner, Intermediate, and Advanced exercises.
 3. Apply intensity based on the user's selected difficulty, including to exercises from lower difficulty levels: use 2 sets for Beginner, 3 sets for Intermediate, and 4 sets for Advanced, keeping the exercise's listed reps per set. For timed exercises, multiply listed minutes by 1 for Beginner, 1.5 for Intermediate, or 2 for Advanced, then round up to a whole minute. Estimate rep-based time using 3 seconds per rep and 60 seconds of rest between sets, and use the adjusted duration for timed exercises. Count both sides for per-side prescriptions and round up to the nearest min. Exclude an exercise if its adjusted estimated time exceeds the user's available time.
 4. Build workouts from unique filtered exercises, choosing combinations that get as close as possible to the selected time without going over. Allow shorter workouts when there are not enough eligible exercises; never repeat an exercise or use exercises that work sore muscles.
-5. Create three distinct workout options using the closest-fitting different mixes available. Each option includes a label, total time (min), required equipment, and exercises. If three valid options cannot be created, report an error.
+5. Create up to three distinct workout options using the closest-fitting different mixes available. Each option includes a label, total time (min), required equipment, and exercises. Never relax soreness, location, equipment, difficulty, or time restrictions to create more options. If 1 or 2 valid options are available, return them and recommend gentle stretches for the selected sore muscles. If none are available, return no workout options and recommend a recovery day with gentle stretches instead of an error.
 
 ## Outputs
 
 _Owner: Riley Stout (rstout19)_
 
-The workout flow receives the three generated workout options and lets the user choose one. Each option shows its total time (min), number of exercises, and required equipment.
+The workout flow receives up to three generated workout options and lets the user choose one when options are available. Each option shows its total time (min), number of exercises, and required equipment. When 1 or 2 options are available, show them and recommend gentle stretches for the selected sore muscles. When no options are available, recommend a recovery day and show gentle stretches instead of an error.
 
 After an option is chosen, the app presents its exercises in order, one at a time. Each exercise shows an image, name, sets and reps or duration (min), equipment, and the user's position in the workout (for example, "Exercise 2 of 6"). The user can go back or continue; continuing from the final exercise opens Recovery.
 
-Recovery provides gentle stretches and light movements for the muscle groups the user marked sore. If no muscles were marked sore, it provides a general gentle cooldown. Finishing recovery opens the Done screen, which congratulates the user and gives simple nutrition, protein, and hydration reminders. **New workout** returns to the Start screen.
+Recovery provides gentle stretches and light movements for the muscle groups the user marked sore. If no muscles were marked sore, it provides a general gentle cooldown. The stretch names and hold times are placeholders to be completed later:
 
-**Generator output contract:** `generateWorkoutOptions(criteria)` returns exactly three options or throws an error when it cannot create three valid options. Each option has `label`, `totalMinutes`, `equipment`, and `exercises`. Each exercise has `name`, `muscles`, `equipment`, `locations` (a list containing every valid location), `difficulty`, `minutes`, `setsReps`, and `image`; `setsReps` and `minutes` show the prescription adjusted to the user's selected difficulty and are used for rep-based and timed exercises, respectively. `image` may be `null`, in which case the screen shows that no image was provided. The flow displays the option and exercise values directly and receives `soreMuscles` separately for Recovery.
+| Muscle group | Stretch 1 | Hold time (sec) | Stretch 2 | Hold time (sec) |
+| --- | --- | --- | --- | --- |
+| chest | TBD | TBD | TBD | TBD |
+| shoulders | TBD | TBD | TBD | TBD |
+| biceps | TBD | TBD | TBD | TBD |
+| triceps | TBD | TBD | TBD | TBD |
+| upper back | TBD | TBD | TBD | TBD |
+| lower back | TBD | TBD | TBD | TBD |
+| core | TBD | TBD | TBD | TBD |
+| glutes | TBD | TBD | TBD | TBD |
+| quads | TBD | TBD | TBD | TBD |
+| hamstrings | TBD | TBD | TBD | TBD |
+| calves | TBD | TBD | TBD | TBD |
+
+Finishing recovery opens the Done screen, which congratulates the user and gives simple nutrition, protein, and hydration reminders. **New workout** returns to the Start screen.
+
+**Generator output contract:** `generateWorkoutOptions(criteria)` returns an array of zero to three valid options. It does not throw merely because fewer than three options can be built; when no options are valid, it returns an empty array. Each option has `label`, `totalMinutes`, `equipment`, and `exercises`. Each exercise has `name`, `muscles`, `equipment`, `locations` (a list containing every valid location), `difficulty`, `minutes`, `setsReps`, and `image`; `setsReps` and `minutes` show the prescription adjusted to the user's selected difficulty and are used for rep-based and timed exercises, respectively. `image` may be `null`, in which case the screen shows that no image was provided. The flow displays the option and exercise values directly and receives `soreMuscles` separately for Recovery.
 
 ## Platform and structure
 
 _Owner: Riley Stout (rstout19)_
 
-The app is a static web app hosted on GitHub Pages. `index.html` contains the page structure and screen containers; `inputs.js`, `exercises.js`, `generator.js`, and `workout.js` provide the input, exercise data, workout-generation, and workout-flow behavior. Load `exercises.js` before `generator.js`, then call `WorkoutFlow.mountFromGenerator` after both are loaded. It passes the generator's three options directly to the workout flow; no option adapter is needed. The input flow passes the selected `soreMuscles` separately. If the generator cannot create three options, its error must be surfaced rather than replaced with a placeholder workout. The app requires no server-side component.
+The app is a static web app hosted on GitHub Pages. `index.html` contains the page structure and screen containers; `inputs.js`, `exercises.js`, `generator.js`, and `workout.js` provide the input, exercise data, workout-generation, and workout-flow behavior. Load `exercises.js` before `generator.js`, then call `WorkoutFlow.mountFromGenerator` after both are loaded. Pass the generator's zero to three options directly to the workout flow; no option adapter is needed. The input flow passes the selected `soreMuscles` separately. If the options array is empty, show a recovery-day recommendation with gentle stretches instead of an error or placeholder workout. The app requires no server-side component.
 
 ## Out of scope
 
@@ -127,10 +143,10 @@ _Agent review of spec.md, run Dec 2 (prompt in prompt-logs/knolldavis.md). No co
 | --- | --- | --- | --- | --- |
 | D1 | Each exercise belongs to exactly **one** location, so a Gym user never gets push-ups, planks, or any bodyweight move, and Outdoor has only 17 of 65 exercises. | Let each exercise list every location it works in (e.g., Push-Up: Home, Gym, Outdoor). Update Calculations step 2. | Marcus | **Decided (Dec 2):** Exercises may list every suitable location. Home allows no equipment; Gym allows bodyweight or gym equipment; Outdoor allows bodyweight, walking/running, park benches, or steps. |
 | D2 | Difficulty must match **exactly**. Intermediate and Advanced have only 5–6 exercises per location, so with back + core sore, **31 of 54** combos can't make 3 options; with legs sore, Outdoor + Intermediate fails at every time. | Let higher levels use exercises from lower levels and increase workout intensity at higher selected levels. | Marcus | **Decided (Dec 2):** Beginner uses Beginner exercises; Intermediate uses Beginner and Intermediate exercises; Advanced uses all three levels. Set counts are 2, 3, and 4 respectively; timed durations use 1×, 1.5×, and 2× listed minutes. Adjusted prescriptions are used for time limits. Soreness, location, and equipment filters still apply. |
-| D3 | When 3 options can't be made, the generator throws an error and the Generator output contract says the error is surfaced. But no section says what the user actually sees or can do next, so they hit a dead end. | Say what the user sees: e.g., show however many options exist (1–2), or automatically relax difficulty, and show a friendly message with a suggestion ("Try Gym or a longer time"). Add it to Screens/Outputs. | Marcus + Davis | **Decided (Dec 2):** Any option that can't be built is replaced by a Recovery workout (gentle stretches and light movement for the sore muscles), so Pick a workout always shows 3 choices. Davis updated Screens. Marcus updates Calculations/generator; Riley updates Outputs/workout flow to display it. |
+| D3 | When fewer than 3 options can be made, the previous contract reports an error instead of giving the user a clear next step. | Show the valid options that are available and offer recovery stretches when options are limited or unavailable. Never relax user restrictions. | Marcus + Davis | **Decided (Dec 2):** Return and display up to 3 valid options without relaxing user restrictions. With 1 or 2 options, show them and recommend gentle stretches for the selected sore muscles. With none, recommend a recovery day with gentle stretches instead of an error. The Recovery table's stretch names and hold times are placeholders for the team to complete. |
 | D4 | The 3 options are often nearly the same. Example (Home, Beginner, 30 min, sore quads + calves): A, B, and C share 6–7 of their 7–8 exercises. Across all combos with nothing sore, about half of option A also appears in B and C. | Make options meaningfully different: give each a theme (e.g., Upper body / Core / Full body), or cap how many exercises two options can share. | Marcus | |
 | D5 | Contradiction: Team workflow lists a **macro calculator** and **tracking across days** as stretch goals, but Out of scope excludes macronutrient targets and saved history. | Decide: out of scope for this version (simplest, given Dec 7), or in scope with written rules and inputs. Make the two sections agree. | Team | **Decided (Dec 2):** No macro calculator. Removed from Team workflow. Tracking across days: still open. |
-| D6 | Recovery stretches aren't defined anywhere. Recovery currently only tells the user to stretch the sore groups, without naming any stretches or hold times. Screen 6 and the wireframe promise specific stretches. | Add a recovery table to Calculations or Outputs: one or two stretches per muscle group with a hold time (sec), and name an owner. | Riley (+ Marcus for data) | |
+| D6 | The actual recovery stretch names and hold times have not been chosen yet. | Fill in the two stretch names and hold times for each muscle group in the Recovery placeholder table. | Riley (+ Marcus for data) | **Updated (Dec 2):** Added a placeholder table with two TBD stretches and hold times for each muscle group; the actual entries will be filled in later. |
 | D7 | The Exercise screen promises an image, but 0 of 65 exercises have one. | Decide: find free-to-use images, use simple drawings/icons, or drop images and show a short "how to do it" line instead. | Team | |
 
 ### Should decide (affect quality and the grade)
@@ -158,7 +174,7 @@ The cases below cover Riley's flow using real generator output. Assertions compa
 
 | ID | Test / input | Expected result / how to verify | Dependency |
 | --- | --- | --- | --- |
-| R1 | Generate options for valid criteria (for example, 10 min, Home, Beginner, chest sore); select each returned option in turn. | Exactly three choices are shown. Selecting a choice opens its first generated exercise, and the displayed details belong to that option. | Generator |
+| R1 | Generate options for valid criteria (for example, 10 min, Home, Beginner, chest sore); select each returned option in turn. | Show the 1–3 valid choices returned. Selecting a choice opens its first generated exercise, and the displayed details belong to that option. If none are returned, recommend a recovery day with gentle stretches instead of an error. | Generator |
 | R2 | Inspect each option summary. | Each summary matches its generator record's `totalMinutes`, exercise count, and `equipment`; time is labeled in `min` and count in `exercises`. | Generator |
 | R3 | Inspect each exercise in order. | Name, muscles, equipment, sets/reps or duration, image or no-image indication, and `Exercise N of total` progress match that exercise record. Timed durations are labeled in `min`. | Generator |
 | R4 | Click **Next** from the first and a middle exercise. | Each click advances exactly one item in the selected option's `exercises` array; progress and displayed fields update to match. | Generator |
@@ -168,7 +184,7 @@ The cases below cover Riley's flow using real generator output. Assertions compa
 | R8 | Pass an empty sore-muscle list and open Recovery. | A general gentle cooldown is shown, with no sore-muscle-specific instructions. | Input integration |
 | R9 | Click **Finish** on Recovery. | Done opens and shows congratulations plus nutrition/protein and hydration reminders. | Current |
 | R10 | Click **New workout** on Done. | The host app returns to Start, and the previous option and exercise position are not retained in the new flow. Verify the navigation callback/event and host screen. | **[INTEGRATION]** |
-| R11 | Try to mount the flow with invalid option or exercise data, a missing sore-muscle list, or a muscle name outside the shared list. Also use criteria for which the generator cannot create three options. | Invalid flow data is rejected before rendering. If the generator cannot create three options, its error is surfaced; the app does not show a success-shaped fallback. | Error handling |
+| R11 | Try to mount the flow with invalid option or exercise data, a missing sore-muscle list, or a muscle name outside the shared list. Also use criteria that yield 1, 2, or 0 valid workouts. | Invalid flow data is rejected before rendering. Show 1 or 2 available workouts with a gentle-stretch recommendation; with 0 workouts, recommend a recovery day with gentle stretches instead of an error. Do not relax user restrictions. | Error handling |
 | R12 | Select all eleven sore-muscle groups before generating a workout. | The workout flow is not opened; the input flow shows Rest Day instead. | **[INTEGRATION]** |
 | R13 | Use a valid three-option input where one option has a single exercise. | **Next** from that exercise opens Recovery, while **Back** returns to Pick a workout. Neither action displays an invalid exercise position. | Generator edge case |
 
@@ -179,7 +195,7 @@ We split the work by feature, following the path a user takes through the app. E
 | Person | Feature | Spec sections | Code files | Stretch goal |
 | --- | --- | --- | --- | --- |
 | Davis Knoll (knolldavis) | Inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day screen | Users, Screens, Inputs | `inputs.js` | Help others |
-| Marcus Gutierrez (gutie10) | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make 3 options) | Purpose, Calculations | `exercises.js`, `generator.js` | Help others (macro calculator dropped, see D5) |
+| Marcus Gutierrez (gutie10) | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make up to 3 options) | Purpose, Calculations | `exercises.js`, `generator.js` | Help others (macro calculator dropped, see D5) |
 | Riley Stout (rstout19) | Do the workout: pick an option, one exercise at a time, recovery stretches, finish screen | Outputs, Platform and structure, Out of scope | `workout.js` | Tracking across days |
 
 Everyone writes the validation tests for their own feature and their own contribution paragraph in the README.
