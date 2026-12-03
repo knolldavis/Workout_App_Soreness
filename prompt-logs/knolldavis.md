@@ -204,3 +204,47 @@ Like you said, don't code it, just update the spec!
 **Response summary:** Recorded the team decisions for D3, D5, D10, D13, and D15 in the Design review table. Updated Davis's spec sections to match (no code): Screens (Recovery workout fills any missing option on Pick a workout; Back keeps choices, only Start over / New workout clear them; "Stop if you feel sharp pain." on Start and every Exercise screen), Inputs (gender kept so every user feels recognized; body figure only; macro calculator mention removed), Team workflow (macro calculator dropped). Noted which teammates need to update their own sections and code.
 
 **Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:08 MST
+
+**Prompt:**
+okay for item 3, go ahead and show 1 recovery workout plus the note.
+
+**Response summary:** Updated the Pick a workout row in Screens and the D3 decision: if 1–2 regular workouts fit, missing options become Recovery workouts; if none fit, show 1 Recovery workout plus the note "No full workouts fit your choices. Try Gym or more time." Spec only, no code.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:15 MST
+
+**Prompt:**
+so what are we submitting for this assignment then? tell me specifics
+
+**Response summary:** Explained the Part 1: Design submission: one person uploads spec.md to Learning Suite and pastes the repo URL in the comments. Checked the current spec against the 30-point rubric and listed what's done and what's still missing (validation cases for Davis's inputs and Marcus's generator; remaining design review decisions).
+
+**Files changed:** prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:18 MST
+
+**Prompt:**
+okay yeah draft up those validation cases. Once marcus pushes his, assume that the rest of the review items are not being changed because of our preference.
+
+**Response summary:** Added "Davis — Inputs" validation cases I1–I18 to the Validation plan (gender, body figure, exact sore-muscle hand-off, Rest Day trigger and its boundary, defaults, Back keeps choices, Start over / New workout reset, recovery-workout fallback, exact muscle names, break-it tests, phone width, safety note). Resolved a merge conflict with Marcus's D2 update (kept both his D2 and the D3 decision). Will mark the remaining undecided review items as "not changing (team preference)" once Marcus pushes his validation cases.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:22 MST
+
+**Prompt:**
+when i hit sync changes it has 1 down and 3 up, and it doesnt seem to work
+
+**Response summary:** Diagnosed the failed sync: Marcus pushed a different version of D3 (show 1–3 real workouts plus a stretch tip; recovery day if none) before Davis's 22:08 version reached GitHub, so the two conflicted. Asked Davis which to keep; he chose Marcus's version plus his "Try Gym or more time" note. Combined the histories (kept Marcus's D3 text in Screens and the review table), added the note to the no-options case in Screens and the D3 decision, and updated validation cases I13 and I14 to match. No code changed.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md
