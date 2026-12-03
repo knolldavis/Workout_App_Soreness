@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:36 MST
+
+**Prompt:**
+Add 15 common gym exercises to exercises.js using dumbbells, barbells, cables, and machines. Include upper body, lower body, and core exercises. Follow the existing format and keep the code simple. Follow AGENTS.md and run the tests. Do not create generator.js yet.
+
+**Response summary:** Added 15 common gym exercises with dumbbells, barbells, cables, and machines, covering upper body, lower body, and core in the existing format. Updated the exercise test to verify 30 total entries and gym coverage. Ran the exercise and workout test suites. No generator.js or teammate code was changed.
+
+**Files changed:** exercises.js; exercises.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:29 MST
 
 **Prompt:**

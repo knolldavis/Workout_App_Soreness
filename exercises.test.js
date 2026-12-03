@@ -16,9 +16,10 @@ const MUSCLE_GROUPS = new Set([
   "calves",
 ]);
 
-test("exercise data contains fifteen complete exercises", () => {
-  assert.equal(exercises.length, 15);
+test("exercise data contains thirty complete exercises", () => {
+  assert.equal(exercises.length, 30);
   assert.ok(exercises.filter((exercise) => exercise.location === "Home").length >= 10);
+  assert.ok(exercises.filter((exercise) => exercise.location === "Gym").length >= 15);
 
   exercises.forEach((exercise) => {
     assert.equal(typeof exercise.name, "string");
