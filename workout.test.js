@@ -1,49 +1,63 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { createFlowState, sampleOptions } = require("./workout.js");
+const { generateWorkoutOptions } = require("./generator.js");
+const { createFlowState } = require("./workout.js");
 
-test("sample options are three labeled choices with three exercises each", () => {
-  assert.deepEqual(
-    sampleOptions.map((option) => option.label),
-    ["Sample option A", "Sample option B", "Sample option C"],
-  );
-  assert.ok(sampleOptions.every((option) => option.exercises.length === 3));
-  assert.equal(createFlowState(sampleOptions).getSnapshot().screen, "options");
-});
+const criteria = {
+  soreMuscles: ["chest"],
+  location: "Home",
+  difficulty: "Beginner",
+  minutes: 10,
+};
 
-function makeOptions() {
-  const exercise = {
-    name: "Sample exercise",
-    muscles: ["chest"],
-    equipment: "None",
-    location: "Home",
-    difficulty: "Beginner",
-    minutes: 3,
-    setsReps: null,
-    image: null,
-  };
-  const exercises = [exercise, exercise, exercise];
-  return ["A", "B", "C"].map((label) => ({
-    label,
-    totalMinutes: 30,
-    equipment: "None",
-    exercises,
-  }));
+function getGeneratedOptions() {
+  return generateWorkoutOptions(criteria);
 }
 
-test("selecting an option starts at its first exercise", () => {
-  const state = createFlowState(makeOptions());
-  state.selectOption(1);
+test("generator options match the workout flow's input shape", () => {
+  const options = getGeneratedOptions();
 
-  assert.deepEqual(state.getSnapshot(), {
-    screen: "exercise",
-    selectedOptionIndex: 1,
-    exerciseIndex: 0,
+  assert.equal(options.length, 3);
+  options.forEach((option) => {
+    assert.equal(typeof option.label, "string");
+    assert.equal(typeof option.totalMinutes, "number");
+    assert.ok(option.totalMinutes <= criteria.minutes);
+    assert.equal(typeof option.equipment, "string");
+    assert.ok(Array.isArray(option.exercises));
+    option.exercises.forEach((exercise) => {
+      assert.equal(typeof exercise.name, "string");
+      assert.ok(Array.isArray(exercise.muscles));
+      assert.equal(typeof exercise.equipment, "string");
+      assert.equal(typeof exercise.location, "string");
+      assert.equal(typeof exercise.difficulty, "string");
+      assert.ok(exercise.image === null || typeof exercise.image === "string");
+      assert.ok(
+        typeof exercise.setsReps === "string" ||
+          (typeof exercise.minutes === "number" && exercise.minutes > 0),
+      );
+    });
+  });
+
+  assert.equal(createFlowState(options).getSnapshot().screen, "options");
+});
+
+test("selecting each generated option starts with its first exercise", () => {
+  const options = getGeneratedOptions();
+
+  options.forEach((option, index) => {
+    const state = createFlowState(options);
+    state.selectOption(index);
+    assert.deepEqual(state.getSnapshot(), {
+      screen: "exercise",
+      selectedOptionIndex: index,
+      exerciseIndex: 0,
+    });
+    assert.ok(option.exercises.length > 0);
   });
 });
 
 test("Back from the first exercise returns to option selection", () => {
-  const state = createFlowState(makeOptions());
+  const state = createFlowState(getGeneratedOptions());
   state.selectOption(0);
   state.previousExercise();
 
@@ -54,25 +68,62 @@ test("Back from the first exercise returns to option selection", () => {
   });
 });
 
-test("Next advances one exercise at a time, then opens Recovery and Done", () => {
-  const state = createFlowState(makeOptions());
-  state.selectOption(0);
+test("Next and Back move one generated exercise at a time", () => {
+  const options = getGeneratedOptions();
+  const optionIndex = options.findIndex((option) => option.exercises.length > 1);
+  assert.notEqual(optionIndex, -1);
+
+  const state = createFlowState(options);
+  state.selectOption(optionIndex);
   state.nextExercise();
   assert.equal(state.getSnapshot().exerciseIndex, 1);
+  state.previousExercise();
+  assert.equal(state.getSnapshot().exerciseIndex, 0);
+});
 
+test("Next from the last generated exercise opens Recovery, then Done", () => {
+  const options = getGeneratedOptions();
+  const optionIndex = options.findIndex((option) => option.exercises.length > 1);
+  assert.notEqual(optionIndex, -1);
+
+  const state = createFlowState(options);
+  state.selectOption(optionIndex);
+  const exerciseCount = options[optionIndex].exercises.length;
+  for (let index = 1; index < exerciseCount; index += 1) {
+    state.nextExercise();
+  }
+  assert.equal(state.getSnapshot().exerciseIndex, exerciseCount - 1);
+
+  state.previousExercise();
+  assert.equal(state.getSnapshot().exerciseIndex, exerciseCount - 2);
   state.nextExercise();
-  assert.equal(state.getSnapshot().exerciseIndex, 2);
-
+  assert.equal(state.getSnapshot().exerciseIndex, exerciseCount - 1);
   state.nextExercise();
   assert.equal(state.getSnapshot().screen, "recovery");
+
   state.finishRecovery();
   assert.equal(state.getSnapshot().screen, "done");
 });
 
-test("starting over resets the workout flow", () => {
-  const state = createFlowState(makeOptions());
-  state.selectOption(2);
+test("a one-exercise option handles both navigation boundaries", () => {
+  const options = getGeneratedOptions().map((option) => ({
+    ...option,
+    exercises: [option.exercises[0]],
+  }));
+  const state = createFlowState(options);
+  state.selectOption(0);
   state.nextExercise();
+  assert.equal(state.getSnapshot().screen, "recovery");
+
+  state.startOver();
+  state.selectOption(0);
+  state.previousExercise();
+  assert.equal(state.getSnapshot().screen, "options");
+});
+
+test("starting over clears the selected option and exercise position", () => {
+  const state = createFlowState(getGeneratedOptions());
+  state.selectOption(2);
   state.startOver();
 
   assert.deepEqual(state.getSnapshot(), {
@@ -82,6 +133,27 @@ test("starting over resets the workout flow", () => {
   });
 });
 
-test("invalid option counts are rejected", () => {
-  assert.throws(() => createFlowState([]), /exactly three options/);
+test("generator failure for fewer than three valid workouts is not hidden", () => {
+  assert.throws(
+    () =>
+      generateWorkoutOptions({
+        soreMuscles: [
+          "chest",
+          "shoulders",
+          "biceps",
+          "triceps",
+          "upper back",
+          "lower back",
+          "core",
+          "glutes",
+          "quads",
+          "hamstrings",
+          "calves",
+        ],
+        location: "Home",
+        difficulty: "Beginner",
+        minutes: 10,
+      }),
+    /Cannot create three distinct workout options/,
+  );
 });

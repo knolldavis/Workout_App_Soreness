@@ -15,52 +15,6 @@
     "calves",
   ]);
 
-  const SAMPLE_EXERCISES = Object.freeze([
-    Object.freeze({
-      name: "Sample exercise 1",
-      muscles: Object.freeze(["chest", "triceps", "shoulders"]),
-      equipment: "None",
-      location: "Home",
-      difficulty: "Beginner",
-      minutes: 3,
-      setsReps: "3 sets of 10 reps",
-      image: null,
-    }),
-    Object.freeze({
-      name: "Sample exercise 2",
-      muscles: Object.freeze(["core"]),
-      equipment: "None",
-      location: "Home",
-      difficulty: "Beginner",
-      minutes: 3,
-      setsReps: "2 sets of 8 reps",
-      image: null,
-    }),
-    Object.freeze({
-      name: "Sample exercise 3",
-      muscles: Object.freeze(["glutes"]),
-      equipment: "None",
-      location: "Home",
-      difficulty: "Beginner",
-      minutes: 5,
-      setsReps: null,
-      image: null,
-    }),
-  ]);
-
-  // This local view model is only for the sample fixture, not the generator contract.
-  const SAMPLE_OPTIONS = Object.freeze(
-    ["A", "B", "C"].map((letter) =>
-      Object.freeze({
-        label: `Sample option ${letter}`,
-        totalMinutes: 30,
-        equipment: "No equipment",
-        exercises: SAMPLE_EXERCISES,
-      }),
-    ),
-  );
-  const SAMPLE_SORE_MUSCLES = Object.freeze(["quads", "calves"]);
-
   function validateOptions(options) {
     if (!Array.isArray(options) || options.length !== 3) {
       throw new TypeError("Workout flow requires exactly three options.");
@@ -209,14 +163,6 @@
         createElement(
           document,
           "p",
-          "Sample options only. Final workout options will come from the generator.",
-          "workout-flow__sample-note",
-        ),
-      );
-      section.append(
-        createElement(
-          document,
-          "p",
           soreMuscles.length
             ? `Avoiding sore muscles: ${soreMuscles.join(", ")}`
             : "No sore muscles selected.",
@@ -287,13 +233,13 @@
         const imagePlaceholder = createElement(
           document,
           "div",
-          "Sample image placeholder",
+          "Image not provided",
           "workout-flow__image-placeholder",
         );
         imagePlaceholder.setAttribute("role", "img");
         imagePlaceholder.setAttribute(
           "aria-label",
-          `Image placeholder for ${exercise.name}`,
+          `No image provided for ${exercise.name}`,
         );
         section.append(imagePlaceholder);
       }
@@ -347,16 +293,16 @@
         section.append(
           createElement(document, "p", `For sore muscles: ${soreMuscles.join(", ")}`),
         );
-        const list = createElement(document, "ul", null, "workout-flow__recovery");
-        soreMuscles.forEach((muscle) => {
-          list.append(
-            createElement(document, "li", `Sample gentle stretch for ${muscle}`),
-          );
-        });
-        section.append(list);
+        section.append(
+          createElement(
+            document,
+            "p",
+            "Use gentle stretches or light movements for these muscle groups.",
+          ),
+        );
       } else {
         section.append(
-          createElement(document, "p", "Try a gentle full-body cooldown."),
+          createElement(document, "p", "Try a general gentle cooldown."),
         );
       }
       section.append(
@@ -382,7 +328,7 @@
         createElement(
           document,
           "p",
-          `You finished a ${option.totalMinutes} min sample workout.`,
+          `You finished a ${option.totalMinutes} min workout.`,
         ),
       );
 
@@ -430,19 +376,27 @@
     return { render, state };
   }
 
-  function mountSampleWorkoutFlow(container, callbacks) {
+  function mountFromGenerator(container, criteria, callbacks) {
+    const generator = global.WorkoutGenerator;
+    if (!generator || typeof generator.generateWorkoutOptions !== "function") {
+      throw new Error("Load exercises.js and generator.js before the workout flow.");
+    }
+    if (!criteria || typeof criteria !== "object") {
+      throw new TypeError("Provide workout criteria to generate options.");
+    }
+
+    const options = generator.generateWorkoutOptions(criteria);
     return mountWorkoutFlow(container, {
-      options: SAMPLE_OPTIONS,
-      soreMuscles: SAMPLE_SORE_MUSCLES,
+      options,
+      soreMuscles: criteria.soreMuscles,
       ...(callbacks || {}),
     });
   }
 
   const WorkoutFlow = Object.freeze({
     mount: mountWorkoutFlow,
-    mountSample: mountSampleWorkoutFlow,
+    mountFromGenerator,
     createFlowState,
-    sampleOptions: SAMPLE_OPTIONS,
   });
 
   if (typeof module !== "undefined" && module.exports) {

@@ -94,13 +94,13 @@ After an option is chosen, the app presents its exercises in order, one at a tim
 
 Recovery provides gentle stretches and light movements for the muscle groups the user marked sore. If no muscles were marked sore, it provides a general gentle cooldown. Finishing recovery opens the Done screen, which congratulates the user and gives simple nutrition, protein, and hydration reminders. **New workout** returns to the Start screen.
 
+**Generator output contract:** `generateWorkoutOptions(criteria)` returns exactly three options or throws an error when it cannot create three valid options. Each option has `label`, `totalMinutes`, `equipment`, and `exercises`. Each exercise has `name`, `muscles`, `equipment`, `location`, `difficulty`, `minutes`, `setsReps`, and `image`; `setsReps` is used for rep-based exercises, while `minutes` is used for timed exercises. `image` may be `null`, in which case the screen shows that no image was provided. The flow displays the option and exercise values directly and receives `soreMuscles` separately for Recovery.
+
 ## Platform and structure
 
 _Owner: Riley Stout (rstout19)_
 
-The app is a static web app hosted on GitHub Pages. `index.html` contains the page structure and screen containers; `inputs.js`, `exercises.js`, `generator.js`, and `workout.js` provide the input, exercise data, workout-generation, and workout-flow behavior. The workout flow consumes the three options produced by the generator and displays the selected option's exercises. The app requires no server-side component.
-
-**Temporary development data:** Until the generator output is agreed, Riley may use three sample options to build and validate the workout screens. These samples do not define the generator’s final option format. Sample exercises may use the game plan’s proposed display fields; option structure, field names, and mappings remain TBD by agreement between Riley and Person 2. Riley also needs the selected sore-muscle list for Recovery.
+The app is a static web app hosted on GitHub Pages. `index.html` contains the page structure and screen containers; `inputs.js`, `exercises.js`, `generator.js`, and `workout.js` provide the input, exercise data, workout-generation, and workout-flow behavior. Load `exercises.js` before `generator.js`, then call `WorkoutFlow.mountFromGenerator` after both are loaded. It passes the generator's three options directly to the workout flow; no option adapter is needed. The input flow passes the selected `soreMuscles` separately. If the generator cannot create three options, its error must be surfaced rather than replaced with a placeholder workout. The app requires no server-side component.
 
 ## Out of scope
 
@@ -113,25 +113,25 @@ _Owner: Riley Stout (rstout19)_
 
 ## Validation plan
 
-The cases below cover Riley's workout flow using the temporary sample options. Assertions compare displayed values with the selected fixture, not specific sample option or exercise names. Cases marked **[GENERATOR CONTRACT]** must be rerun after Person 2's output format is agreed. The remaining team validation cases and final expected results are to be reviewed after the agent design review.
+The cases below cover Riley's flow using real generator output. Assertions compare displayed values with the selected option and exercise records, not fixed workout or exercise names. Cases marked **[INTEGRATION]** require the corresponding app screens to be connected. The remaining team validation cases and final expected results are to be reviewed after the agent design review.
 
 ### Riley — Do the workout
 
 | ID | Test / input | Expected result / how to verify | Dependency |
 | --- | --- | --- | --- |
-| R1 | Open Pick a workout with the three sample options; select each option in turn. | Exactly three choices are shown. Selecting a choice opens its first exercise, and the displayed details come from that selected option rather than another choice. | Sample |
-| R2 | Inspect each option summary. | Each summary shows that option's total time with `min`, exercise count with `exercises`, and required equipment. Compare against the fixture values rather than fixed names or values. | Sample now; **[GENERATOR CONTRACT]** after integration |
-| R3 | Inspect each exercise in order. | The screen shows the current exercise's image or an image placeholder, name, muscles worked, equipment, and either sets/reps or duration labeled in `min`. Progress matches the current position and total (for example, `Exercise 2 of 3`). Compare fields with the selected fixture, not literal exercise names. | Sample now; **[GENERATOR CONTRACT]** after integration |
-| R4 | Click **Next** from the first and middle exercises. | Each click advances exactly one exercise; progress updates to the new position and the details change to that exercise's fixture values. | Sample |
-| R5 | Click **Back** from the last, middle, and first exercises. | From the last and middle exercises, Back shows the immediately previous exercise. From the first, Back returns to Pick a workout and clears the active selection; it must not show a negative position or stale exercise. | Sample |
-| R6 | Click **Next** from the last exercise. | Recovery opens instead of showing an exercise beyond the end of the selected list. The progress never exceeds the exercise count. | Sample |
-| R7 | Provide one or more sore muscles and open Recovery. | Recovery names the supplied sore groups and shows sample recovery placeholders for them; it does not depend on specific exercise names. | Sample |
-| R8 | Provide an empty sore-muscle list and open Recovery. | A general gentle cooldown is shown, with no sore-muscle-specific recovery items. | Sample |
-| R9 | Click **Finish** on Recovery. | Done opens and shows a congratulations message plus nutrition/protein and hydration reminders. | Sample |
-| R10 | Click **New workout** on Done. | The host app returns to Start, and the previous option and exercise position are not retained in the new flow. Verify the navigation callback/event and the host screen. | **[INTEGRATION]** |
-| R11 | Try to mount the flow with other than three options, an option with no exercises, an incomplete exercise, a missing sore-muscle list, or a muscle name outside the shared list. | Invalid data is rejected before a workout is displayed; the integration reports the validation error rather than showing a success-shaped screen. | **[GENERATOR CONTRACT]** |
-| R12 | Select all eleven sore-muscle groups before generating a workout. | The workout flow is not opened; the input flow shows Rest Day instead. | **[INPUT INTEGRATION]** |
-| R13 | Use a temporary fixture with one exercise, so the first exercise is also the last. | **Next** opens Recovery, while **Back** returns to Pick a workout. Neither action displays an invalid exercise position. | Sample edge case |
+| R1 | Generate options for valid criteria (for example, 10 min, Home, Beginner, chest sore); select each returned option in turn. | Exactly three choices are shown. Selecting a choice opens its first generated exercise, and the displayed details belong to that option. | Generator |
+| R2 | Inspect each option summary. | Each summary matches its generator record's `totalMinutes`, exercise count, and `equipment`; time is labeled in `min` and count in `exercises`. | Generator |
+| R3 | Inspect each exercise in order. | Name, muscles, equipment, sets/reps or duration, image or no-image indication, and `Exercise N of total` progress match that exercise record. Timed durations are labeled in `min`. | Generator |
+| R4 | Click **Next** from the first and a middle exercise. | Each click advances exactly one item in the selected option's `exercises` array; progress and displayed fields update to match. | Generator |
+| R5 | Click **Back** from the last, middle, and first exercises. | From the last and middle exercises, Back shows the immediately previous exercise. From the first, Back returns to Pick a workout and clears the active selection; no negative position or stale exercise appears. | Generator |
+| R6 | Click **Next** from the last exercise. | Recovery opens instead of showing an exercise beyond the end of the selected list. Progress never exceeds the exercise count. | Generator |
+| R7 | Pass one or more sore muscles to the workout flow and open Recovery. | Recovery identifies the supplied sore groups and directs the user to use gentle stretches or light movements for them. It does not fabricate exercise-specific recovery content. | Input integration |
+| R8 | Pass an empty sore-muscle list and open Recovery. | A general gentle cooldown is shown, with no sore-muscle-specific instructions. | Input integration |
+| R9 | Click **Finish** on Recovery. | Done opens and shows congratulations plus nutrition/protein and hydration reminders. | Current |
+| R10 | Click **New workout** on Done. | The host app returns to Start, and the previous option and exercise position are not retained in the new flow. Verify the navigation callback/event and host screen. | **[INTEGRATION]** |
+| R11 | Try to mount the flow with invalid option or exercise data, a missing sore-muscle list, or a muscle name outside the shared list. Also use criteria for which the generator cannot create three options. | Invalid flow data is rejected before rendering. If the generator cannot create three options, its error is surfaced; the app does not show a success-shaped fallback. | Error handling |
+| R12 | Select all eleven sore-muscle groups before generating a workout. | The workout flow is not opened; the input flow shows Rest Day instead. | **[INTEGRATION]** |
+| R13 | Use a valid three-option input where one option has a single exercise. | **Next** from that exercise opens Recovery, while **Back** returns to Pick a workout. Neither action displays an invalid exercise position. | Generator edge case |
 
 ## Team workflow
 

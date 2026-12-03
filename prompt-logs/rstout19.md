@@ -119,3 +119,14 @@ Replace Riley’s sample options with the agreed generator output. First compare
 **Response summary:** Checked the current branch and remote branches for the agreed generator output. No generator or exercise files are present, so the real data shape cannot yet be compared and the adapter/integration work is blocked.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 21:36 MST
+
+**Prompt:**
+update riley's parts with the Marcus's updated information about the workoouts
+
+**Response summary:** Compared Marcus's generator output with Riley's temporary view model, connected the workout flow to generated options, removed sample workout data from the runtime path, and updated Riley's spec and tests.
+
+**Files changed:** spec.md; workout.js; workout.test.js; prompt-logs/rstout19.md
