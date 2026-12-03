@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:51 MST
+
+**Prompt:**
+Add 10 intermediate exercises to exercises.js. Focus on home exercises but include some gym and outdoor exercises too. Keep the same format and make sure the muscle groups are accurate. Follow AGENTS.md and run the tests. Do not create generator.js yet.
+
+**Response summary:** Added 10 intermediate exercises: 6 Home, 2 Gym, and 2 Outdoor, using the existing exercise format and shared muscle names. Updated the exercise test for 50 total entries and Intermediate coverage, then ran the exercise and workout test suites. No generator.js or teammate code was changed.
+
+**Files changed:** exercises.js; exercises.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:40 MST
 
 **Prompt:**
