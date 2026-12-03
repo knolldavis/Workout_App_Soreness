@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:21 MST
+
+**Prompt:**
+Read workout.js and explain how my generator.js will need to work with Riley's code. Keep the explanation simple. Do not change or create any app code yet. Follow AGENTS.md.
+
+**Response summary:** Reviewed Riley's workout flow and its validation contract. Explained that Marcus's generator will receive gender, sore muscles, minutes, location, and difficulty, then return exactly three workout options with the fields Riley currently expects. No app code was created or changed.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:15 MST
 
 **Prompt:**
