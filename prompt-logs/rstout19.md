@@ -130,3 +130,20 @@ update riley's parts with the Marcus's updated information about the workoouts
 **Response summary:** Compared Marcus's generator output with Riley's temporary view model, connected the workout flow to generated options, removed sample workout data from the runtime path, and updated Riley's spec and tests.
 
 **Files changed:** spec.md; workout.js; workout.test.js; prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 22:05 MST
+
+**Prompt:**
+After doing a spec review, here are some changes to make (don't make make any changes yet or write any new code yet):
+
+to the recovery section, add relevant stretch ideas based on the workouts that were done. include how long the stretches should be held.
+
+Additionally, make sure the spec includes that this app is for recomended for phone use but can be used online as well
+
+show these ideas in the spec.md
+
+**Response summary:** Asked whether to draft wording only or edit spec.md; Riley chose a draft only. Reviewed the latest spec, then prepared proposed recovery-stretch and phone/web platform wording without changing spec.md or code.
+
+**Files changed:** prompt-logs/rstout19.md
