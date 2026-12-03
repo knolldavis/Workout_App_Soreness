@@ -87,3 +87,14 @@ Review Riley’s Outputs and Platform sections and the game plan’s proposed ex
 **Response summary:** Added the provided temporary-development-data note under Riley’s Platform and structure section, clarifying that sample options are not the final generator contract.
 
 **Files changed:** spec.md; prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 18:59 MST
+
+**Prompt:**
+Implement Riley’s workout flow in `workout.js` using three clearly labeled sample workout options and a hard-coded three-exercise workout, as described in the team plan. Keep sample data separate from rendering and navigation logic, so real generator results can replace it later. Implement option selection, one-exercise-at-a-time navigation, Recovery, and Done. Don’t modify Marcus’s generator files or invent final workout content.
+
+**Response summary:** Implemented a sample-only workout flow with option selection, exercise navigation, Recovery, Done, and host navigation callbacks/events. Kept sample content separate from the renderer, added focused state tests, and validated the browser flow with sample and no-soreness recovery paths.
+
+**Files changed:** workout.js; workout.test.js; prompt-logs/rstout19.md
