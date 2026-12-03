@@ -204,3 +204,14 @@ Like you said, don't code it, just update the spec!
 **Response summary:** Recorded the team decisions for D3, D5, D10, D13, and D15 in the Design review table. Updated Davis's spec sections to match (no code): Screens (Recovery workout fills any missing option on Pick a workout; Back keeps choices, only Start over / New workout clear them; "Stop if you feel sharp pain." on Start and every Exercise screen), Inputs (gender kept so every user feels recognized; body figure only; macro calculator mention removed), Team workflow (macro calculator dropped). Noted which teammates need to update their own sections and code.
 
 **Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:08 MST
+
+**Prompt:**
+okay for item 3, go ahead and show 1 recovery workout plus the note.
+
+**Response summary:** Updated the Pick a workout row in Screens and the D3 decision: if 1–2 regular workouts fit, missing options become Recovery workouts; if none fit, show 1 Recovery workout plus the note "No full workouts fit your choices. Try Gym or more time." Spec only, no code.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md
