@@ -31,14 +31,18 @@ The app is one page that shows one screen at a time. Each screen has a clear tit
 
 | # | Screen | What the user sees | What the user does | Next |
 | --- | --- | --- | --- | --- |
-| 1 | Start | App name, one-line description, gender choice (Male / Female) | Picks a gender, clicks **Next** | 2 |
+| 1 | Start | App name, one-line description, gender choice (Male / Female), and the safety note "Stop if you feel sharp pain." | Picks a gender, clicks **Next** | 2 |
 | 2 | Sore muscles | A body figure (front and back views) with tappable muscle groups. Tapped groups turn red. A list under the figure names what's selected. | Taps sore muscles (or none), clicks **Next** | 3, or Rest Day if every muscle is selected |
 | 2b | Rest Day | "Everything's sore": the app tells the user to rest, hydrate, and do some light stretching instead of working out | Clicks **Start over** | 1 |
 | 3 | Workout details | Time available (30 min already selected), location, difficulty (see Inputs) | Changes anything they want, clicks **Generate workout** | 4 |
-| 4 | Pick a workout | 3 workout options, each showing total time, number of exercises, and equipment needed | Clicks one option | 5 |
-| 5 | Exercise | One exercise at a time: image, name, sets/reps or duration (min), equipment, and "Exercise 2 of 6" | Clicks **Next** (or **Back**) | 5 again, then 6 after the last |
+| 4 | Pick a workout | 3 workout options, each showing total time, number of exercises, and equipment needed. If fewer than 3 regular workouts fit the user's choices, each missing option is replaced by a **Recovery workout** (gentle stretches and light movement for the sore muscles), so the user always has something to do. | Clicks one option | 5 |
+| 5 | Exercise | One exercise at a time: image, name, sets/reps or duration (min), equipment, "Exercise 2 of 6", and a small reminder: "Stop if you feel sharp pain." | Clicks **Next** (or **Back**) | 5 again, then 6 after the last |
 | 6 | Recovery | Gentle stretches and light movements for the muscles marked sore | Clicks **Finish** | 7 |
 | 7 | Done | Congratulations message, plus nutrition, protein, and hydration reminders | Clicks **New workout** | 1 |
+
+**Back and reset rule:** **Back** always keeps the user's choices (gender, sore muscles, time, location, difficulty). Only **Start over** (Rest Day) and **New workout** (Done) clear them and return to Start.
+
+**Safety note:** "Stop if you feel sharp pain." appears on the Start screen and on every Exercise screen. The app gives no medical advice (see Out of scope).
 
 Persons 1, 2, and 3 own screens 1–3 (+2b), screen 4's options logic, and screens 4–7 respectively (see Team workflow).
 
@@ -52,7 +56,7 @@ _Owner: Davis Knoll (knolldavis)_
 
 | Input | Screen | Type | Options / range | Required? | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Gender | 1 | Pick one | Male, Female | Yes | Sets which body figure is drawn. Also used by the macro calculator if we build it. |
+| Gender | 1 | Pick one | Male, Female | Yes | Shows a male or female body figure on screen 2, so every user sees a figure that represents them. It does not change which exercises are picked. |
 | Sore muscles | 2 | Tap any number | The 11 muscle groups below | No (none = full workout allowed) | All 11 selected = Rest Day screen (rest, hydrate, light stretching) instead of a workout. |
 | Time available | 3 | Pick one | 10, 15, 20, 30, 45, 60 min | No (default: 30 min) | Total workout time, including rest between sets. If the user doesn't pick a time, 30 min is used. |
 | Location | 3 | Pick one | Home, Gym, Outdoor | Yes (default: Home) | Home: no equipment. Gym: any equipment. Outdoor: no equipment, plus walking, running, and exercises using a park bench or steps. |
@@ -120,9 +124,9 @@ _Agent review of spec.md, run Dec 2 (prompt in prompt-logs/knolldavis.md). No co
 | --- | --- | --- | --- | --- |
 | D1 | Each exercise belongs to exactly **one** location, so a Gym user never gets push-ups, planks, or any bodyweight move, and Outdoor has only 17 of 65 exercises. | Let each exercise list every location it works in (e.g., Push-Up: Home, Gym, Outdoor). Update Calculations step 2. | Marcus | |
 | D2 | Difficulty must match **exactly**. Intermediate and Advanced have only 5–6 exercises per location, so with back + core sore, **31 of 54** combos can't make 3 options; with legs sore, Outdoor + Intermediate fails at every time. | Either let higher levels also use easier exercises (Advanced = all three levels, Intermediate = Beginner + Intermediate), and/or make difficulty change sets/reps (e.g., Beginner 2 sets, Intermediate 3, Advanced 4). | Marcus | |
-| D3 | When 3 options can't be made, the generator throws an error and the Generator output contract says the error is surfaced. But no section says what the user actually sees or can do next, so they hit a dead end. | Say what the user sees: e.g., show however many options exist (1–2), or automatically relax difficulty, and show a friendly message with a suggestion ("Try Gym or a longer time"). Add it to Screens/Outputs. | Marcus + Davis | |
+| D3 | When 3 options can't be made, the generator throws an error and the Generator output contract says the error is surfaced. But no section says what the user actually sees or can do next, so they hit a dead end. | Say what the user sees: e.g., show however many options exist (1–2), or automatically relax difficulty, and show a friendly message with a suggestion ("Try Gym or a longer time"). Add it to Screens/Outputs. | Marcus + Davis | **Decided (Dec 2):** Any option that can't be built is replaced by a Recovery workout (gentle stretches and light movement for the sore muscles), so Pick a workout always shows 3 choices. Davis updated Screens. Marcus updates Calculations/generator; Riley updates Outputs/workout flow to display it. |
 | D4 | The 3 options are often nearly the same. Example (Home, Beginner, 30 min, sore quads + calves): A, B, and C share 6–7 of their 7–8 exercises. Across all combos with nothing sore, about half of option A also appears in B and C. | Make options meaningfully different: give each a theme (e.g., Upper body / Core / Full body), or cap how many exercises two options can share. | Marcus | |
-| D5 | Contradiction: Team workflow lists a **macro calculator** and **tracking across days** as stretch goals, but Out of scope excludes macronutrient targets and saved history. | Decide: out of scope for this version (simplest, given Dec 7), or in scope with written rules and inputs. Make the two sections agree. | Team | |
+| D5 | Contradiction: Team workflow lists a **macro calculator** and **tracking across days** as stretch goals, but Out of scope excludes macronutrient targets and saved history. | Decide: out of scope for this version (simplest, given Dec 7), or in scope with written rules and inputs. Make the two sections agree. | Team | **Decided (Dec 2):** No macro calculator. Removed from Team workflow. Tracking across days: still open. |
 | D6 | Recovery stretches aren't defined anywhere. Recovery currently only tells the user to stretch the sore groups, without naming any stretches or hold times. Screen 6 and the wireframe promise specific stretches. | Add a recovery table to Calculations or Outputs: one or two stretches per muscle group with a hold time (sec), and name an owner. | Riley (+ Marcus for data) | |
 | D7 | The Exercise screen promises an image, but 0 of 65 exercises have one. | Decide: find free-to-use images, use simple drawings/icons, or drop images and show a short "how to do it" line instead. | Team | |
 
@@ -132,12 +136,12 @@ _Agent review of spec.md, run Dec 2 (prompt in prompt-logs/knolldavis.md). No co
 | --- | --- | --- | --- | --- |
 | D8 | Marking **core** sore removes 32 of 65 exercises, because core is listed on anything that uses it even a little. Same for glutes (30) and hamstrings (25). | List only each exercise's main muscles, or split into primary and secondary muscles and avoid only primary ones. | Marcus | |
 | D9 | Workouts can stack near-duplicates (Push-Up, Knee Push-Up, and Kneeling Triceps Push-Up in one workout), in data order. | Allow only one variation of a movement per workout and alternate muscle groups when ordering. | Marcus | |
-| D10 | Gender is collected but only changes the body figure; the generator doesn't use it. | Decide: keep it (figure only), drop it to save a screen, or use it for something specific. Update Inputs. | Davis | |
+| D10 | Gender is collected but only changes the body figure; the generator doesn't use it. | Decide: keep it (figure only), drop it to save a screen, or use it for something specific. Update Inputs. | Davis | **Decided (Dec 2):** Keep gender so every user feels recognized (the app isn't just for men). It sets the body figure only. Davis updated Inputs. |
 | D11 | Purpose is one sentence. The spec rubric weights it with the other sections (10 pts total). | Expand to 3–4 sentences: the problem, who has it, and what the app does differently. | Marcus | |
 | D12 | No device/screen size is stated. People will use it at a gym or outdoors on a phone. | Platform: say it must work on a phone-sized browser as well as a laptop. | Riley | |
-| D13 | Back buttons: the spec doesn't say whether going back keeps choices (sore muscles, time). | Say that Back keeps choices and only Start over / New workout clears them. | Davis | |
+| D13 | Back buttons: the spec doesn't say whether going back keeps choices (sore muscles, time). | Say that Back keeps choices and only Start over / New workout clears them. | Davis | **Decided (Dec 2):** Back keeps all choices; only Start over and New workout clear them. Davis updated Screens. |
 | D14 | Workout time ignores warm-up, and some 60-min requests only reach ~48 min. | Either add a fixed warm-up (e.g., 5 min) to every workout, or show the actual total time clearly (already in option summaries). | Marcus | |
-| D15 | No safety note for users who may be beginners and sore. | Add a one-line note on Start or Exercise: "Stop if you feel sharp pain." (Out of scope already says no medical advice.) | Davis | |
+| D15 | No safety note for users who may be beginners and sore. | Add a one-line note on Start or Exercise: "Stop if you feel sharp pain." (Out of scope already says no medical advice.) | Davis | **Decided (Dec 2):** Approved. "Stop if you feel sharp pain." on Start and every Exercise screen. Davis updated Screens; Riley shows it on the Exercise screen. |
 
 ### Process note
 
@@ -172,7 +176,7 @@ We split the work by feature, following the path a user takes through the app. E
 | Person | Feature | Spec sections | Code files | Stretch goal |
 | --- | --- | --- | --- | --- |
 | Davis Knoll (knolldavis) | Inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day screen | Users, Screens, Inputs | `inputs.js` | Help others |
-| Marcus Gutierrez (gutie10) | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make 3 options) | Purpose, Calculations | `exercises.js`, `generator.js` | Macro calculator |
+| Marcus Gutierrez (gutie10) | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make 3 options) | Purpose, Calculations | `exercises.js`, `generator.js` | Help others (macro calculator dropped, see D5) |
 | Riley Stout (rstout19) | Do the workout: pick an option, one exercise at a time, recovery stretches, finish screen | Outputs, Platform and structure, Out of scope | `workout.js` | Tracking across days |
 
 Everyone writes the validation tests for their own feature and their own contribution paragraph in the README.

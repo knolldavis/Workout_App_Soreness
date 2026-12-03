@@ -180,3 +180,27 @@ okay, read spec.md and lets review the design. Present me with some questions an
 **Response summary:** Reviewed spec.md (no code written). To check Calculations against actual behavior, ran the existing generator over all 54 location × difficulty × time combos with four soreness patterns. Found 15 issues (D1–D15), including: exercises tied to only one location, exact-match difficulty causing 31/54 failures when back + core are sore, no user-facing plan when 3 options can't be made, near-identical options, a scope contradiction (macro calculator / tracking), undefined recovery stretches, and no exercise images. Added a Design review section to spec.md with each problem, suggestion, owner, and an empty Team decision column, plus questions for the team call.
 
 **Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:05 MST
+
+**Prompt:**
+I'll address some of the design review items. 
+
+3. Supplement the empty option with a recovery workout instead of the option(s) that can't display. 
+
+5. No macro calculator for now. Forget it. 
+
+10. I think we keep the gender one just so people feel recognized. Its not just for men!
+
+13. Back should keep the choices and only start over and new workout will clear them. 
+
+15. Yes, go ahead and approve the sharp pain warning note.
+
+
+Like you said, don't code it, just update the spec!
+
+**Response summary:** Recorded the team decisions for D3, D5, D10, D13, and D15 in the Design review table. Updated Davis's spec sections to match (no code): Screens (Recovery workout fills any missing option on Pick a workout; Back keeps choices, only Start over / New workout clear them; "Stop if you feel sharp pain." on Start and every Exercise screen), Inputs (gender kept so every user feels recognized; body figure only; macro calculator mention removed), Team workflow (macro calculator dropped). Noted which teammates need to update their own sections and code.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md
