@@ -222,6 +222,17 @@ Add a simple function to generator.js that calculates the estimated duration of 
 
 ---
 
+## 2026-12-02 21:10 MST
+
+**Prompt:**
+Add a simple function to generator.js that uses the existing workout builder to create three different workout options. Follow the output format expected by Riley's code and keep all existing filters and time limits. If three different valid workouts cannot be created, report that instead of forcing invalid options. Keep the code simple. Add tests, run validation, log my prompt, and push if all tests pass. Do not change my teammates' code.
+
+**Response summary:** Added generateWorkoutOptions using the existing time-bounded workout builder. It returns three distinct options with Riley's expected label, totalMinutes, equipment, and exercises fields, or throws an explicit error if it cannot create three distinct valid workouts. Added tests for option validity, uniqueness, sore-muscle exclusion, time limits, Riley compatibility, and insufficient options. No teammate code was changed.
+
+**Files changed:** generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 21:08 MST
 
 **Prompt:**

@@ -113,11 +113,38 @@
     );
   }
 
-  function buildWorkout(criteria) {
-    const candidates = filterExercises(criteria);
+  function buildWorkout(
+    criteria,
+    excludedExerciseNames = [],
+    requiredExerciseName = null,
+  ) {
+    if (
+      !Array.isArray(excludedExerciseNames) ||
+      !excludedExerciseNames.every((name) => typeof name === "string")
+    ) {
+      throw new TypeError("Excluded exercise names must be a list of names.");
+    }
+
+    const excludedNames = new Set(excludedExerciseNames);
+    const candidates = filterExercises(criteria).filter(
+      (exercise) => !excludedNames.has(exercise.name),
+    );
     const selectedExercises = [];
     const selectedNames = new Set();
     let totalMinutes = 0;
+
+    if (requiredExerciseName !== null) {
+      const requiredExercise = candidates.find(
+        (exercise) => exercise.name === requiredExerciseName,
+      );
+      if (!requiredExercise) {
+        throw new Error("Required exercise does not match the selected criteria.");
+      }
+
+      selectedExercises.push(requiredExercise);
+      selectedNames.add(requiredExercise.name);
+      totalMinutes = calculateExerciseDuration(requiredExercise);
+    }
 
     candidates.forEach((exercise) => {
       if (selectedNames.has(exercise.name)) {
@@ -139,6 +166,43 @@
     return { exercises: selectedExercises, totalMinutes };
   }
 
+  function generateWorkoutOptions(criteria) {
+    const candidates = filterExercises(criteria);
+    const anchorNames = [
+      ...new Set(candidates.map((exercise) => exercise.name)),
+    ].slice(0, 3);
+    if (anchorNames.length < 3) {
+      throw new Error(
+        "Cannot create three distinct workout options for the selected criteria.",
+      );
+    }
+
+    const workouts = anchorNames.map((requiredExerciseName) =>
+      buildWorkout(
+        criteria,
+        anchorNames.filter((name) => name !== requiredExerciseName),
+        requiredExerciseName,
+      ),
+    );
+
+    return workouts.map((workout, index) => {
+      const equipment = [
+        ...new Set(
+          workout.exercises
+            .map((exercise) => exercise.equipment)
+            .filter((item) => item !== "None"),
+        ),
+      ];
+
+      return {
+        label: `Workout ${String.fromCharCode(65 + index)}`,
+        totalMinutes: workout.totalMinutes,
+        equipment: equipment.length > 0 ? equipment.join(", ") : "No equipment",
+        exercises: workout.exercises,
+      };
+    });
+  }
+
   const WorkoutGenerator = Object.freeze({
     filterExercisesBySoreMuscles,
     filterExercisesByLocation,
@@ -147,6 +211,7 @@
     filterExercisesByAvailableTime,
     filterExercises,
     buildWorkout,
+    generateWorkoutOptions,
   });
 
   if (typeof module !== "undefined" && module.exports) {

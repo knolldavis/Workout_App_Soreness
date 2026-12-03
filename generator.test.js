@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { exercises } = require("./exercises.js");
+const { createFlowState } = require("./workout.js");
 const {
   filterExercisesBySoreMuscles,
   filterExercisesByLocation,
@@ -9,6 +10,7 @@ const {
   filterExercisesByAvailableTime,
   filterExercises,
   buildWorkout,
+  generateWorkoutOptions,
 } = require("./generator.js");
 
 test("an empty sore-muscle list returns every exercise", () => {
@@ -226,5 +228,53 @@ test("workout builder reports when no exercises match", () => {
         minutes: 10,
       }),
     /No exercises fit the selected criteria and time limit/,
+  );
+});
+
+test("option generator returns three different Riley-compatible options", () => {
+  const criteria = {
+    soreMuscles: ["chest"],
+    location: "Home",
+    difficulty: "Beginner",
+    minutes: 10,
+  };
+  const options = generateWorkoutOptions(criteria);
+
+  assert.equal(options.length, 3);
+  assert.deepEqual(
+    options.map((option) => option.label),
+    ["Workout A", "Workout B", "Workout C"],
+  );
+  assert.ok(options.every((option) => option.totalMinutes <= criteria.minutes));
+
+  const workoutSignatures = options.map((option) =>
+    option.exercises
+      .map((exercise) => exercise.name)
+      .sort()
+      .join("|"),
+  );
+  assert.equal(new Set(workoutSignatures).size, 3);
+
+  options.forEach((option) => {
+    const exerciseNames = option.exercises.map((exercise) => exercise.name);
+    assert.equal(new Set(exerciseNames).size, exerciseNames.length);
+    option.exercises.forEach((exercise) => {
+      assert.ok(!exercise.muscles.includes("chest"));
+    });
+  });
+
+  assert.equal(createFlowState(options).getSnapshot().screen, "options");
+});
+
+test("option generator reports when it cannot make three distinct workouts", () => {
+  assert.throws(
+    () =>
+      generateWorkoutOptions({
+        soreMuscles: ["chest", "hamstrings"],
+        location: "Outdoor",
+        difficulty: "Advanced",
+        minutes: 10,
+      }),
+    /Cannot create three distinct workout options/,
   );
 });
