@@ -108,3 +108,14 @@ Write Riley’s validation cases using the sample options. Cover selecting an op
 **Response summary:** Added sample-driven Riley validation cases to the spec, including expected results, edge cases, and labels for generator- and input-integration-dependent tests.
 
 **Files changed:** spec.md; prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 19:36 MST
+
+**Prompt:**
+Replace Riley’s sample options with the agreed generator output. First compare the actual data shape with the temporary interface; make only the necessary adapter changes. Remove placeholder data from the production path, preserve the screen behavior, and rerun Riley’s validation cases plus the team’s integration tests.
+
+**Response summary:** Checked the current branch and remote branches for the agreed generator output. No generator or exercise files are present, so the real data shape cannot yet be compared and the adapter/integration work is blocked.
+
+**Files changed:** prompt-logs/rstout19.md
