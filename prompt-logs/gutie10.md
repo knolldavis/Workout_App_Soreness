@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:58 MST
+
+**Prompt:**
+Add a simple function to generator.js that filters exercises by Home, Gym, or Outdoor. Keep the soreness filter unchanged. Follow spec.md and AGENTS.md, add basic tests, run validation, and log the prompt. Do not add any other features yet.
+
+**Response summary:** Added filterExercisesByLocation to generator.js for Home, Gym, and Outdoor, leaving the soreness filter unchanged. Added basic tests for all three locations and invalid location input. Ran the exercise, generator, and workout test suites. No other generator features or teammate code were added.
+
+**Files changed:** generator.js; generator.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:56 MST
 
 **Prompt:**

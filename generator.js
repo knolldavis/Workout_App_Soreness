@@ -21,6 +21,7 @@
     "hamstrings",
     "calves",
   ]);
+  const LOCATIONS = new Set(["Home", "Gym", "Outdoor"]);
 
   function filterExercisesBySoreMuscles(soreMuscles) {
     if (!Array.isArray(soreMuscles)) {
@@ -37,8 +38,16 @@
     );
   }
 
+  function filterExercisesByLocation(location) {
+    if (!LOCATIONS.has(location)) {
+      throw new TypeError("Location must be Home, Gym, or Outdoor.");
+    }
+    return exercises.filter((exercise) => exercise.location === location);
+  }
+
   const WorkoutGenerator = Object.freeze({
     filterExercisesBySoreMuscles,
+    filterExercisesByLocation,
   });
 
   if (typeof module !== "undefined" && module.exports) {

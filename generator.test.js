@@ -3,6 +3,7 @@ const test = require("node:test");
 const { exercises } = require("./exercises.js");
 const {
   filterExercisesBySoreMuscles,
+  filterExercisesByLocation,
 } = require("./generator.js");
 
 test("an empty sore-muscle list returns every exercise", () => {
@@ -32,5 +33,36 @@ test("invalid sore-muscle names are rejected", () => {
   assert.throws(
     () => filterExercisesBySoreMuscles(["forearms"]),
     /shared muscle-group names/,
+  );
+});
+
+test("location filter returns only Home exercises", () => {
+  const filtered = filterExercisesByLocation("Home");
+  assert.ok(filtered.length > 0);
+  filtered.forEach((exercise) => {
+    assert.equal(exercise.location, "Home");
+  });
+});
+
+test("location filter returns only Gym exercises", () => {
+  const filtered = filterExercisesByLocation("Gym");
+  assert.ok(filtered.length > 0);
+  filtered.forEach((exercise) => {
+    assert.equal(exercise.location, "Gym");
+  });
+});
+
+test("location filter returns only Outdoor exercises", () => {
+  const filtered = filterExercisesByLocation("Outdoor");
+  assert.ok(filtered.length > 0);
+  filtered.forEach((exercise) => {
+    assert.equal(exercise.location, "Outdoor");
+  });
+});
+
+test("invalid locations are rejected", () => {
+  assert.throws(
+    () => filterExercisesByLocation("Office"),
+    /Location must be Home, Gym, or Outdoor/,
   );
 });
