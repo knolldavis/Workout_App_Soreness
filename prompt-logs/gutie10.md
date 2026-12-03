@@ -46,6 +46,17 @@ Add 10 simple outdoor exercises to exercises.js. Include exercises that require 
 
 ---
 
+## 2026-12-02 20:44 MST
+
+**Prompt:**
+Review all 40 exercises in exercises.js. Make sure all 11 muscle groups are represented, the muscle names match spec.md, and there are enough exercises for each location and difficulty. Tell me if anything is missing. Do not change the exercise database or create generator.js yet. Follow AGENTS.md.
+
+**Response summary:** Audited all 40 exercises without changing the database or creating generator.js. Confirmed all 11 spec muscle names are represented and there are no invalid muscle names. Found 14 Home, 16 Gym, and 10 Outdoor exercises; 33 Beginner, 7 Intermediate, and 0 Advanced. There are no Home Intermediate or Advanced entries, no Outdoor Advanced entries, and no Gym Advanced entries. Ran the exercise and workout test suites: all 7 passed.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:36 MST
 
 **Prompt:**
