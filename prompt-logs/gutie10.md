@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:40 MST
+
+**Prompt:**
+Add 10 simple outdoor exercises to exercises.js. Include exercises that require little or no equipment. Follow the existing format and make sure the correct muscles are listed for each exercise. Follow AGENTS.md and run the tests. Do not create generator.js yet.
+
+**Response summary:** Added 10 outdoor exercises with little or no equipment, including bench, step, and bodyweight examples. Updated the exercise test for 40 total entries and outdoor coverage, and ran the exercise and workout test suites. No generator.js or teammate code was changed.
+
+**Files changed:** exercises.js; exercises.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:36 MST
 
 **Prompt:**
