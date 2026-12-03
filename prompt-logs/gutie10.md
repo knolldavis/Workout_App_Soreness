@@ -2,6 +2,23 @@
 
 ---
 
+## 2026-12-02 22:29 MST
+
+**Prompt:**
+Read AGENTS.md and the latest spec.md. Update spec.md to distinguish between primary and secondary muscles for each exercise.
+
+Only primary muscles should be used as strict soreness filters. If an exercise targets a sore primary muscle, exclude it. Exercises involving sore secondary muscles are still allowed, but prefer exercises that avoid them when suitable alternatives are available. Secondary muscle soreness should not prevent a workout from being generated.
+
+Add a reminder to skip exercises that cause pain. Update any conflicting requirements, including the exercise data structure, generator rules, and validation requirements in the spec. Record the D8 decision.
+
+Only modify spec.md and my required prompt log. Do not modify any app code, exercise data, or tests yet. Validate the documentation changes, commit, and push.
+
+**Response summary:** Updated the exercise schema, soreness filtering rule, display requirements, D8 decision, and validation case to distinguish strict primary-muscle exclusions from soft secondary-muscle preferences. Added an exercise-screen reminder to skip painful exercises. No app code, exercise data, or tests were changed.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 22:22 MST
 
 **Prompt:**
