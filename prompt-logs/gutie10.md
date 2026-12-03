@@ -2,6 +2,29 @@
 
 ---
 
+## 2026-12-02 22:39 MST
+
+**Prompt:**
+Read AGENTS.md and the latest spec.md. Update spec.md to include flexible warm-up times based on workout location and selected duration.
+
+For workout durations of 10, 15, 20, 30, 45, and 60 minutes, use the following recommended warm-up times in minutes:
+
+Home: 1, 2, 2, 3, 4, 5.
+Gym: 2, 3, 4, 5, 5, 7.
+Outdoor: 2, 2, 3, 3, 4, 5.
+
+Include warm-up time within the selected workout duration. Subtract the warm-up time before calculating the available exercise time. Warm-ups should be light, appropriate for the planned workout, and mindful of sore muscles. Users may need additional warm-up time depending on intensity.
+
+Leave the specific warm-up exercises as placeholders for now. Recovery-only recommendations do not require a workout warm-up.
+
+Update the calculation rules and any conflicting requirements. Record the D14 decision. Only modify spec.md and my required prompt log. Do not modify any app code, exercise data, or tests yet. Validate the documentation changes, commit, and push.
+
+**Response summary:** Added location- and duration-based warm-up recommendations, reserved warm-up time from exercise and stretch planning, included warm-up in each option's total, and updated the output contract, screens, validation, and D14 decision. Specific warm-up activities remain placeholders; recovery-only recommendations have no workout warm-up.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 22:35 MST
 
 **Prompt:**
