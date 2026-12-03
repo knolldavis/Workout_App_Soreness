@@ -76,3 +76,14 @@ Review Riley’s Outputs and Platform sections and the game plan’s proposed ex
 **Response summary:** Compared Riley’s spec sections with the proposed exercise fields in the game plan. Recommended a provisional UI boundary, the generator details Riley still needs from Marcus, and a minimal spec note to distinguish temporary sample data from the unconfirmed option format.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 18:58 MST
+
+**Prompt:**
+**Temporary development data:** Until the generator output is agreed, Riley may use three sample options to build and validate the workout screens. These samples do not define the generator’s final option format. Sample exercises may use the game plan’s proposed display fields; option structure, field names, and mappings remain TBD by agreement between Riley and Person 2. Riley also needs the selected sore-muscle list for Recovery.
+
+**Response summary:** Added the provided temporary-development-data note under Riley’s Platform and structure section, clarifying that sample options are not the final generator contract.
+
+**Files changed:** spec.md; prompt-logs/rstout19.md

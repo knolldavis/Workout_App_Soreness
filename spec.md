@@ -96,6 +96,8 @@ _Owner: Riley Stout (rstout19)_
 
 The app is a static web app hosted on GitHub Pages. `index.html` contains the page structure and screen containers; `inputs.js`, `exercises.js`, `generator.js`, and `workout.js` provide the input, exercise data, workout-generation, and workout-flow behavior. The workout flow consumes the three options produced by the generator and displays the selected option's exercises. The app requires no server-side component.
 
+**Temporary development data:** Until the generator output is agreed, Riley may use three sample options to build and validate the workout screens. These samples do not define the generator’s final option format. Sample exercises may use the game plan’s proposed display fields; option structure, field names, and mappings remain TBD by agreement between Riley and Person 2. Riley also needs the selected sore-muscle list for Recovery.
+
 ## Out of scope
 
 _Owner: Riley Stout (rstout19)_
