@@ -237,3 +237,14 @@ okay yeah draft up those validation cases. Once marcus pushes his, assume that t
 **Response summary:** Added "Davis — Inputs" validation cases I1–I18 to the Validation plan (gender, body figure, exact sore-muscle hand-off, Rest Day trigger and its boundary, defaults, Back keeps choices, Start over / New workout reset, recovery-workout fallback, exact muscle names, break-it tests, phone width, safety note). Resolved a merge conflict with Marcus's D2 update (kept both his D2 and the D3 decision). Will mark the remaining undecided review items as "not changing (team preference)" once Marcus pushes his validation cases.
 
 **Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:22 MST
+
+**Prompt:**
+when i hit sync changes it has 1 down and 3 up, and it doesnt seem to work
+
+**Response summary:** Diagnosed the failed sync: Marcus pushed a different version of D3 (show 1–3 real workouts plus a stretch tip; recovery day if none) before Davis's 22:08 version reached GitHub, so the two conflicted. Asked Davis which to keep; he chose Marcus's version plus his "Try Gym or more time" note. Combined the histories (kept Marcus's D3 text in Screens and the review table), added the note to the no-options case in Screens and the D3 decision, and updated validation cases I13 and I14 to match. No code changed.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md
