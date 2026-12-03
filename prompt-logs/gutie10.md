@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:25 MST
+
+**Prompt:**
+Create exercises.js with five basic exercises using the format required by workout.js and spec.md. Include all the muscles each exercise works. Keep the code simple and easy to understand. Do not create generator.js or change my teammates' code yet. Follow AGENTS.md and run the required tests.
+
+**Response summary:** Created exercises.js with five basic exercises in the workout.js exercise format, including shared muscle names and equipment, location, difficulty, and prescription fields. Added a focused exercise-data test and ran the exercise and workout test suites. No generator.js or teammate files were changed.
+
+**Files changed:** exercises.js; exercises.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:21 MST
 
 **Prompt:**
