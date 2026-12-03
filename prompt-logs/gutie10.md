@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:56 MST
+
+**Prompt:**
+Create generator.js and add a simple function that filters out exercises that use any of the muscles marked as sore. Use the existing exercises.js database and follow spec.md. Add basic tests for this function. Follow AGENTS.md, log the prompt, and run the required validation checks. Do not add time, location, difficulty, or workout generation logic yet. Do not change my teammates' code.
+
+**Response summary:** Created generator.js with a simple sore-muscle filter using the existing exercise database and shared spec muscle names. Added basic tests for empty, single-muscle, multiple-muscle, and invalid inputs. Ran the exercise, generator, and workout test suites. No time, location, difficulty, workout generation, or teammate code was added.
+
+**Files changed:** generator.js; generator.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:53 MST
 
 **Prompt:**
