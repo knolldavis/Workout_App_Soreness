@@ -76,9 +76,12 @@ chest, shoulders, biceps, triceps, upper back, lower back, core, glutes, quads, 
 
 ## Calculations
 
-_Owner: TBD_
+_Owner: Marcus Gutierrez (gutie10)_
 
-(How the app picks exercises: rules for avoiding sore muscle groups, fitting the available time, matching location/equipment and difficulty. Any macro calculator formulas go here too.)
+1. Remove any exercise that works one of the selected sore muscle groups.
+2. Keep only exercises that match the selected location and difficulty.
+3. Choose enough exercises to fit the available time, in min, including rest between sets.
+4. Create three workout options. Each option must be close to the selected time and contain a different mix of exercises.
 
 ## Outputs
 

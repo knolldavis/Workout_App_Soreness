@@ -24,6 +24,17 @@ Add my GitHub username, gutie10, to the team workflow section in spec.md. Follow
 
 ---
 
+## 2026-12-02 20:10 MST
+
+**Prompt:**
+Complete my Calculations section in spec.md. Explain how we filter exercises based on sore muscles, available time, location, and difficulty. Keep the logic simple.
+
+**Response summary:** Completed the Calculations section with simple rules for filtering exercises and creating three workout options. Added Marcus Gutierrez as the owner and logged this prompt. No app code was changed.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:08 MST
 
 **Prompt:**
