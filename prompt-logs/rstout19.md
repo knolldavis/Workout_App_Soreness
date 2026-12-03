@@ -43,3 +43,14 @@ look at the game plan pdf and lay out everything that Riley (Person 2) needs to 
 **Response summary:** Read the game plan PDF and compared its role assignments and design checklist with the current spec. Prepared Riley's design-phase checklist and noted that the PDF assigns Riley "Do the workout" while Marcus owns "The brain."
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 18:44 MST
+
+**Prompt:**
+oh wait i meant Riley is person 3
+
+**Response summary:** Acknowledged that Riley is Person 3, responsible for "Do the workout," and Marcus is Person 2, responsible for the generator.
+
+**Files changed:** prompt-logs/rstout19.md
