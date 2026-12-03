@@ -2,6 +2,17 @@
 
 ---
 
+## 2026-12-02 21:18 MST
+
+**Prompt:**
+Fix the equipment issues in exercises.js. Make sure all Home and Outdoor exercises follow the equipment restrictions in spec.md. Replace exercises that require unavailable equipment with similar exercises of the same difficulty. Make sure gym exercises list all required equipment. Keep the exercise database simple. Run all tests and validation cases, log my prompt, and push if everything passes. Do not change the generator or my teammates' code.
+
+**Response summary:** Replaced Home and Outdoor exercises requiring unavailable equipment with similar bodyweight or allowed park-equipment variations at the same difficulty. Updated Gym equipment labels to include missing benches, plates, squat racks, and pull-up gear. Added tests for location-based equipment restrictions and required Gym equipment, and updated the duration test fixture to use the renamed split squat. No generator or teammate code was changed.
+
+**Files changed:** exercises.js; exercises.test.js; generator.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:01 MST
 
 **Prompt:**

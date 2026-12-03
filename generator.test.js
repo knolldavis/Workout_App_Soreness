@@ -112,7 +112,7 @@ test("exercise duration estimates sets, reps, and rest, rounding up to minutes",
 
 test("exercise duration counts reps on each side", () => {
   const splitSquat = exercises.find(
-    (exercise) => exercise.name === "Bulgarian Split Squat",
+    (exercise) => exercise.name === "Split Squat",
   );
   assert.equal(calculateExerciseDuration(splitSquat), 5);
 });

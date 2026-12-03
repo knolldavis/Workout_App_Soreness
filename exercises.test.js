@@ -45,3 +45,41 @@ test("exercise data contains sixty-five complete exercises", () => {
     }
   });
 });
+
+test("home and outdoor exercises use only allowed equipment", () => {
+  exercises.forEach((exercise) => {
+    if (exercise.location === "Home") {
+      assert.equal(exercise.equipment, "None", `${exercise.name} must not require equipment`);
+    }
+
+    if (exercise.location === "Outdoor") {
+      assert.ok(
+        ["None", "Park bench", "Park steps"].includes(exercise.equipment),
+        `${exercise.name} uses equipment not allowed outdoors`,
+      );
+    }
+  });
+});
+
+test("gym exercises list required supports and loading equipment", () => {
+  const equipmentByName = new Map(
+    exercises.map((exercise) => [exercise.name, exercise.equipment]),
+  );
+
+  assert.equal(equipmentByName.get("Dumbbell Bench Press"), "Dumbbells and bench");
+  assert.equal(equipmentByName.get("Dumbbell Pullover"), "Dumbbell and bench");
+  assert.equal(
+    equipmentByName.get("Barbell Squat"),
+    "Barbell, weight plates, and squat rack",
+  );
+  assert.equal(equipmentByName.get("Romanian Deadlift"), "Barbell and weight plates");
+  assert.equal(
+    equipmentByName.get("Heavy Barbell Squat"),
+    "Barbell, weight plates, and squat rack",
+  );
+  assert.equal(
+    equipmentByName.get("Weighted Pull-Up"),
+    "Pull-up bar, weight belt, and weight plate",
+  );
+  assert.equal(equipmentByName.get("Barbell Deadlift"), "Barbell and weight plates");
+});
