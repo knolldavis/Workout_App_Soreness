@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:29 MST
+
+**Prompt:**
+Add 10 basic home exercises to exercises.js. Include upper body, lower body, and core exercises. Make sure each exercise lists the muscles it works and follows the existing format. Keep the code simple. Follow AGENTS.md and run the tests.
+
+**Response summary:** Added 10 basic home exercises to exercises.js for a total of 15 entries, covering upper body, lower body, and core muscle groups in the existing workout format. Updated the focused exercise test and ran it with the workout tests. No generator or teammate code was changed.
+
+**Files changed:** exercises.js; exercises.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:25 MST
 
 **Prompt:**
