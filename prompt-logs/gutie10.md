@@ -2,6 +2,17 @@
 
 ---
 
+## 2026-12-02 22:09 MST
+
+**Prompt:**
+Read AGENTS.md and spec.md. Update spec.md to allow exercises to have multiple valid locations instead of just one. Exercises should be available in every location where they can reasonably be performed. Home should require no equipment, Gym can use gym equipment and bodyweight exercises, and Outdoor can use bodyweight exercises, park benches, and park steps. Update any conflicting requirements in the spec. Keep everything simple. Do not modify any app code, exercise data, or tests yet. Log this prompt as required.
+
+**Response summary:** Updated the location rules, Calculations, Generator output contract, and D1 team decision so an exercise can list every suitable location while keeping Home, Gym, and Outdoor equipment limits clear. No app code, exercise data, or tests were changed.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 21:22 MST
 
 **Prompt:**
