@@ -23,6 +23,9 @@
   ]);
   const LOCATIONS = new Set(["Home", "Gym", "Outdoor"]);
   const DIFFICULTIES = new Set(["Beginner", "Intermediate", "Advanced"]);
+  const AVAILABLE_TIMES = new Set([10, 15, 20, 30, 45, 60]);
+  const SECONDS_PER_REP = 3;
+  const REST_BETWEEN_SETS_SECONDS = 60;
 
   function filterExercisesBySoreMuscles(soreMuscles) {
     if (!Array.isArray(soreMuscles)) {
@@ -57,10 +60,48 @@
     );
   }
 
+  function calculateExerciseDuration(exercise) {
+    if (!exercise || typeof exercise !== "object") {
+      throw new TypeError("Provide an exercise to estimate.");
+    }
+    if (Number.isFinite(exercise.minutes) && exercise.minutes > 0) {
+      return exercise.minutes;
+    }
+    if (typeof exercise.setsReps !== "string") {
+      throw new TypeError("Exercise must have minutes or a sets-and-reps value.");
+    }
+
+    const match = exercise.setsReps.match(
+      /^(\d+)\s+sets?\s+of\s+(\d+)\s+reps?(?:\s+per\s+side)?$/i,
+    );
+    if (!match) {
+      throw new TypeError("Exercise sets and reps must use the supported format.");
+    }
+
+    const sets = Number(match[1]);
+    const reps = Number(match[2]);
+    const repsPerSet = /per side$/i.test(exercise.setsReps) ? reps * 2 : reps;
+    const totalSeconds =
+      sets * repsPerSet * SECONDS_PER_REP +
+      (sets - 1) * REST_BETWEEN_SETS_SECONDS;
+    return Math.ceil(totalSeconds / 60);
+  }
+
+  function filterExercisesByAvailableTime(minutes) {
+    if (!AVAILABLE_TIMES.has(minutes)) {
+      throw new TypeError("Available time must be 10, 15, 20, 30, 45, or 60 min.");
+    }
+    return exercises.filter(
+      (exercise) => calculateExerciseDuration(exercise) <= minutes,
+    );
+  }
+
   const WorkoutGenerator = Object.freeze({
     filterExercisesBySoreMuscles,
     filterExercisesByLocation,
     filterExercisesByDifficulty,
+    calculateExerciseDuration,
+    filterExercisesByAvailableTime,
   });
 
   if (typeof module !== "undefined" && module.exports) {

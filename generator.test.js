@@ -5,6 +5,8 @@ const {
   filterExercisesBySoreMuscles,
   filterExercisesByLocation,
   filterExercisesByDifficulty,
+  calculateExerciseDuration,
+  filterExercisesByAvailableTime,
 } = require("./generator.js");
 
 test("an empty sore-muscle list returns every exercise", () => {
@@ -96,5 +98,41 @@ test("invalid difficulties are rejected", () => {
   assert.throws(
     () => filterExercisesByDifficulty("Expert"),
     /Difficulty must be Beginner, Intermediate, or Advanced/,
+  );
+});
+
+test("exercise duration estimates sets, reps, and rest, rounding up to minutes", () => {
+  const pushUp = exercises.find((exercise) => exercise.name === "Push-Up");
+  assert.equal(calculateExerciseDuration(pushUp), 4);
+});
+
+test("exercise duration counts reps on each side", () => {
+  const splitSquat = exercises.find(
+    (exercise) => exercise.name === "Bulgarian Split Squat",
+  );
+  assert.equal(calculateExerciseDuration(splitSquat), 5);
+});
+
+test("timed exercises use their listed minutes", () => {
+  const walking = exercises.find((exercise) => exercise.name === "Brisk Walking");
+  assert.equal(calculateExerciseDuration(walking), 10);
+});
+
+test("available-time filter only returns exercises that fit", () => {
+  const filtered = filterExercisesByAvailableTime(10);
+  assert.ok(filtered.length > 0);
+  filtered.forEach((exercise) => {
+    assert.ok(calculateExerciseDuration(exercise) <= 10);
+  });
+});
+
+test("unsupported available times and prescriptions are rejected", () => {
+  assert.throws(
+    () => filterExercisesByAvailableTime(11),
+    /Available time must be 10, 15, 20, 30, 45, or 60 min/,
+  );
+  assert.throws(
+    () => calculateExerciseDuration({ setsReps: "some reps" }),
+    /supported format/,
   );
 });

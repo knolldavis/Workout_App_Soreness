@@ -197,3 +197,14 @@ Complete my Purpose section in spec.md. The app helps people build workouts whil
 **Response summary:** Replaced the Purpose section placeholder with a short description of the app and added Marcus Gutierrez as the owner. No app code was changed.
 
 **Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
+## 2026-12-02 21:03 MST
+
+**Prompt:**
+Add a simple function to generator.js that calculates the estimated duration of an exercise, including sets, reps, and rest time. Follow the calculation rules in spec.md. Make sure exercises can fit within the user's selected workout time. Keep the existing filters unchanged. Add basic tests, follow AGENTS.md, run validation, and log the prompt. Do not generate the three workout options yet.
+
+**Response summary:** Added exercise duration estimates using 3 seconds per rep and 60 seconds of rest between sets, counting both sides for per-side prescriptions and rounding up to whole minutes. Added filtering to exclude exercises exceeding the selected workout time, documented these rules in Calculations, and added focused tests. Existing filters remain unchanged; no workout options were generated.
+
+**Files changed:** generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
