@@ -222,6 +222,17 @@ Add a simple function to generator.js that calculates the estimated duration of 
 
 ---
 
+## 2026-12-02 21:12 MST
+
+**Prompt:**
+Pull the latest changes and review my exercises.js and generator.js files against spec.md. Test different combinations of sore muscles, workout times, locations, and difficulty levels. Make sure the three workout options work with Riley's code. Report any problems without changing the app code yet. Log my prompt and push the log.
+
+**Response summary:** Pulled the latest changes and reviewed the exercise database and generator against the spec. Tested 810 soreness/time/location/difficulty combinations; all 588 successful option sets passed Riley's workout validator, and the remaining 222 correctly reported fewer than three eligible exercises. Found potential equipment/location mismatches and underfilled options, including an option with 1 min of exercise for a 60 min selection. Ran the existing test suites: all 30 passed. No app code was changed.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 21:10 MST
 
 **Prompt:**
