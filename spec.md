@@ -136,7 +136,7 @@ We split the work by feature, following the path a user takes through the app. E
 | Person | Feature | Spec sections | Code files | Stretch goal |
 | --- | --- | --- | --- | --- |
 | Davis Knoll (knolldavis) | Inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day screen | Users, Screens, Inputs | `inputs.js` | Help others |
-| Marcus | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make 3 options) | Purpose, Calculations | `exercises.js`, `generator.js` | Macro calculator |
+| Marcus Gutierrez (gutie10) | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make 3 options) | Purpose, Calculations | `exercises.js`, `generator.js` | Macro calculator |
 | Riley Stout (rstout19) | Do the workout: pick an option, one exercise at a time, recovery stretches, finish screen | Outputs, Platform and structure, Out of scope | `workout.js` | Tracking across days |
 
 Everyone writes the validation tests for their own feature and their own contribution paragraph in the README.

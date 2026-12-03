@@ -10,3 +10,14 @@ Read AGENTS.md and spec.md. I am Marcus, Person 2. Pull the latest changes from 
 **Response summary:** Read AGENTS.md and spec.md, identified Marcus Gutierrez (GitHub username gutie10) as Person 2, pulled the latest GitHub changes, reviewed teammate work, and created this personal prompt log. No app code was changed.
 
 **Files changed:** prompt-logs/gutie10.md (new)
+
+---
+
+## 2026-12-02 20:06 MST
+
+**Prompt:**
+Add my GitHub username, gutie10, to the team workflow section in spec.md. Follow AGENTS.md and log this prompt.
+
+**Response summary:** Added Marcus Gutierrez's GitHub username, gutie10, to the Marcus row in the team workflow section and logged this prompt. No app code was changed.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
