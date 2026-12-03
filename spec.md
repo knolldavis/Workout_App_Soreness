@@ -109,7 +109,25 @@ _Owner: Riley Stout (rstout19)_
 
 ## Validation plan
 
-_To be added after the agent design review. Must list what to test, the expected result, how we'll know it worked, and tests that try to break the app._
+The cases below cover Riley's workout flow using the temporary sample options. Assertions compare displayed values with the selected fixture, not specific sample option or exercise names. Cases marked **[GENERATOR CONTRACT]** must be rerun after Person 2's output format is agreed. The remaining team validation cases and final expected results are to be reviewed after the agent design review.
+
+### Riley — Do the workout
+
+| ID | Test / input | Expected result / how to verify | Dependency |
+| --- | --- | --- | --- |
+| R1 | Open Pick a workout with the three sample options; select each option in turn. | Exactly three choices are shown. Selecting a choice opens its first exercise, and the displayed details come from that selected option rather than another choice. | Sample |
+| R2 | Inspect each option summary. | Each summary shows that option's total time with `min`, exercise count with `exercises`, and required equipment. Compare against the fixture values rather than fixed names or values. | Sample now; **[GENERATOR CONTRACT]** after integration |
+| R3 | Inspect each exercise in order. | The screen shows the current exercise's image or an image placeholder, name, muscles worked, equipment, and either sets/reps or duration labeled in `min`. Progress matches the current position and total (for example, `Exercise 2 of 3`). Compare fields with the selected fixture, not literal exercise names. | Sample now; **[GENERATOR CONTRACT]** after integration |
+| R4 | Click **Next** from the first and middle exercises. | Each click advances exactly one exercise; progress updates to the new position and the details change to that exercise's fixture values. | Sample |
+| R5 | Click **Back** from the last, middle, and first exercises. | From the last and middle exercises, Back shows the immediately previous exercise. From the first, Back returns to Pick a workout and clears the active selection; it must not show a negative position or stale exercise. | Sample |
+| R6 | Click **Next** from the last exercise. | Recovery opens instead of showing an exercise beyond the end of the selected list. The progress never exceeds the exercise count. | Sample |
+| R7 | Provide one or more sore muscles and open Recovery. | Recovery names the supplied sore groups and shows sample recovery placeholders for them; it does not depend on specific exercise names. | Sample |
+| R8 | Provide an empty sore-muscle list and open Recovery. | A general gentle cooldown is shown, with no sore-muscle-specific recovery items. | Sample |
+| R9 | Click **Finish** on Recovery. | Done opens and shows a congratulations message plus nutrition/protein and hydration reminders. | Sample |
+| R10 | Click **New workout** on Done. | The host app returns to Start, and the previous option and exercise position are not retained in the new flow. Verify the navigation callback/event and the host screen. | **[INTEGRATION]** |
+| R11 | Try to mount the flow with other than three options, an option with no exercises, an incomplete exercise, a missing sore-muscle list, or a muscle name outside the shared list. | Invalid data is rejected before a workout is displayed; the integration reports the validation error rather than showing a success-shaped screen. | **[GENERATOR CONTRACT]** |
+| R12 | Select all eleven sore-muscle groups before generating a workout. | The workout flow is not opened; the input flow shows Rest Day instead. | **[INPUT INTEGRATION]** |
+| R13 | Use a temporary fixture with one exercise, so the first exercise is also the last. | **Next** opens Recovery, while **Back** returns to Pick a workout. Neither action displays an invalid exercise position. | Sample edge case |
 
 ## Team workflow
 

@@ -87,7 +87,6 @@ Review Riley’s Outputs and Platform sections and the game plan’s proposed ex
 **Response summary:** Added the provided temporary-development-data note under Riley’s Platform and structure section, clarifying that sample options are not the final generator contract.
 
 **Files changed:** spec.md; prompt-logs/rstout19.md
-
 ---
 
 ## 2026-12-02 18:59 MST
@@ -98,3 +97,14 @@ Implement Riley’s workout flow in `workout.js` using three clearly labeled sam
 **Response summary:** Implemented a sample-only workout flow with option selection, exercise navigation, Recovery, Done, and host navigation callbacks/events. Kept sample content separate from the renderer, added focused state tests, and validated the browser flow with sample and no-soreness recovery paths.
 
 **Files changed:** workout.js; workout.test.js; prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 19:32 MST
+
+**Prompt:**
+Write Riley’s validation cases using the sample options. Cover selecting an option, displaying exercise details and progress, Back/Next behavior at the first and last exercise, the transition to Recovery, Finish to Done, and New workout returning to Start. Include expected results and edge cases. Keep tests independent of the sample exercise names and mark any cases that depend on the final generator contract.
+
+**Response summary:** Added sample-driven Riley validation cases to the spec, including expected results, edge cases, and labels for generator- and input-integration-dependent tests.
+
+**Files changed:** spec.md; prompt-logs/rstout19.md
