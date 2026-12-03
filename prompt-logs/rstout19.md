@@ -147,3 +147,14 @@ show these ideas in the spec.md
 **Response summary:** Asked whether to draft wording only or edit spec.md; Riley chose a draft only. Reviewed the latest spec, then prepared proposed recovery-stretch and phone/web platform wording without changing spec.md or code.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 22:10 MST
+
+**Prompt:**
+another thing to add to the same spot: I want you to generate a simple form demonstration image or two for the diffeerent workouts to be displayed in the workouts section of the app. let me knoow if you would like more information or direction on that
+
+**Response summary:** Asked whether to add draft wording only or create image assets, and requested exercise names before creating images. Riley chose draft wording only and left exercise choices TBD; no spec or image files were changed.
+
+**Files changed:** prompt-logs/rstout19.md
