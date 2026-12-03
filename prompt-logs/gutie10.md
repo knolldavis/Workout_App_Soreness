@@ -2,6 +2,23 @@
 
 ---
 
+## 2026-12-02 22:35 MST
+
+**Prompt:**
+Read AGENTS.md and the latest spec.md. Update spec.md to require an exerciseFamily field for each exercise. Similar exercise variations should belong to the same family, such as standard push-ups, knee push-ups, and incline push-ups.
+
+Only allow one exercise from each exercise family within a single workout to reduce repetitive movements and muscle fatigue. Different workout options may use different variations from the same family.
+
+If there are not enough unique exercise families available, allow a shorter workout or fewer workout options instead of breaking this rule. Keep the existing theme, stretching, soreness, location, difficulty, and time requirements.
+
+Update conflicting requirements and validation requirements in the spec. Record the D9 decision. Only modify spec.md and my required prompt log. Do not modify any app code, exercise data, or tests yet. Validate the documentation changes, commit, and push.
+
+**Response summary:** Added required `exerciseFamily` metadata and defined one variation per family per workout while allowing different options to use other family variations. Clarified that limited unique families may yield shorter workouts or fewer options. Updated the D9 decision, generator contract, and validation cases without changing app code, exercise data, or tests.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 22:29 MST
 
 **Prompt:**
