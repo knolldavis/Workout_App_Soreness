@@ -206,6 +206,32 @@ test("workout builder adds unique eligible exercises without exceeding time", ()
     });
 });
 
+test("workout builder chooses the greatest available duration without exceeding time", () => {
+  const criteria = {
+    soreMuscles: ["quads"],
+    location: "Outdoor",
+    difficulty: "Beginner",
+    minutes: 60,
+  };
+  const eligible = filterExercises(criteria);
+  const workout = buildWorkout(criteria);
+  const possibleTotals = new Set();
+
+  for (let selection = 1; selection < 1 << eligible.length; selection += 1) {
+    let total = 0;
+    eligible.forEach((exercise, index) => {
+      if (selection & (1 << index)) {
+        total += calculateExerciseDuration(exercise);
+      }
+    });
+    if (total <= criteria.minutes) {
+      possibleTotals.add(total);
+    }
+  }
+
+  assert.equal(workout.totalMinutes, Math.max(...possibleTotals));
+});
+
 test("workout builder reports when no exercises match", () => {
   assert.throws(
     () =>
@@ -264,6 +290,25 @@ test("option generator returns three different Riley-compatible options", () => 
   });
 
   assert.equal(createFlowState(options).getSnapshot().screen, "options");
+});
+
+test("options use the closest distinct mixes when the exercise pool is small", () => {
+  const criteria = {
+    soreMuscles: ["quads"],
+    location: "Outdoor",
+    difficulty: "Beginner",
+    minutes: 60,
+  };
+  const options = generateWorkoutOptions(criteria);
+
+  assert.deepEqual(
+    options.map((option) => option.totalMinutes),
+    [9, 8, 5],
+  );
+  options.forEach((option) => {
+    assert.ok(option.totalMinutes <= criteria.minutes);
+    assert.ok(option.exercises.every((exercise) => !exercise.muscles.includes("quads")));
+  });
 });
 
 test("option generator reports when it cannot make three distinct workouts", () => {

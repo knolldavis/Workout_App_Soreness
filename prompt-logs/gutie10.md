@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 21:15 MST
+
+**Prompt:**
+Update generator.js so each workout gets as close to the selected workout time as possible without going over. Do not repeat exercises or include sore muscles just to fill time. If there are not enough eligible exercises, allow a shorter workout. Update my Calculations section in spec.md to reflect this rule. Keep the logic simple, run validation, log my prompt, and push if all tests pass. Do not fix the equipment issues yet or change my teammates' code.
+
+**Response summary:** Replaced first-fit workout selection with a duration-based subset search that chooses the closest-fitting distinct exercise mixes without exceeding the selected time. Shorter workouts remain possible when the eligible pool is limited. Updated Marcus's Calculations section and added tests comparing selected durations against all possible combinations. Ran validation; no equipment or teammate code was changed.
+
+**Files changed:** generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 21:01 MST
 
 **Prompt:**

@@ -113,77 +113,59 @@
     );
   }
 
-  function buildWorkout(
-    criteria,
-    excludedExerciseNames = [],
-    requiredExerciseName = null,
-  ) {
-    if (
-      !Array.isArray(excludedExerciseNames) ||
-      !excludedExerciseNames.every((name) => typeof name === "string")
-    ) {
-      throw new TypeError("Excluded exercise names must be a list of names.");
-    }
-
-    const excludedNames = new Set(excludedExerciseNames);
-    const candidates = filterExercises(criteria).filter(
-      (exercise) => !excludedNames.has(exercise.name),
+  function findBestWorkouts(criteria, maxOptions) {
+    const candidates = filterExercises(criteria);
+    const combinationsByMinutes = Array.from(
+      { length: criteria.minutes + 1 },
+      () => [],
     );
-    const selectedExercises = [];
-    const selectedNames = new Set();
-    let totalMinutes = 0;
-
-    if (requiredExerciseName !== null) {
-      const requiredExercise = candidates.find(
-        (exercise) => exercise.name === requiredExerciseName,
-      );
-      if (!requiredExercise) {
-        throw new Error("Required exercise does not match the selected criteria.");
-      }
-
-      selectedExercises.push(requiredExercise);
-      selectedNames.add(requiredExercise.name);
-      totalMinutes = calculateExerciseDuration(requiredExercise);
-    }
+    combinationsByMinutes[0] = [[]];
 
     candidates.forEach((exercise) => {
-      if (selectedNames.has(exercise.name)) {
-        return;
-      }
-
       const duration = calculateExerciseDuration(exercise);
-      if (totalMinutes + duration <= criteria.minutes) {
-        selectedExercises.push(exercise);
-        selectedNames.add(exercise.name);
-        totalMinutes += duration;
+      for (let minutes = criteria.minutes; minutes >= duration; minutes -= 1) {
+        const combinations = combinationsByMinutes[minutes - duration];
+        combinations.forEach((combination) => {
+          const nextCombination = [...combination, exercise];
+          const current = combinationsByMinutes[minutes];
+          if (current.length < maxOptions) {
+            current.push(nextCombination);
+          }
+        });
       }
     });
 
-    if (selectedExercises.length === 0) {
-      throw new Error("No exercises fit the selected criteria and time limit.");
+    const workouts = [];
+    for (
+      let minutes = criteria.minutes;
+      minutes > 0 && workouts.length < maxOptions;
+      minutes -= 1
+    ) {
+      combinationsByMinutes[minutes].forEach((combination) => {
+        if (workouts.length < maxOptions) {
+          workouts.push({ exercises: combination, totalMinutes: minutes });
+        }
+      });
     }
 
-    return { exercises: selectedExercises, totalMinutes };
+    return workouts;
+  }
+
+  function buildWorkout(criteria) {
+    const workouts = findBestWorkouts(criteria, 1);
+    if (workouts.length === 0) {
+      throw new Error("No exercises fit the selected criteria and time limit.");
+    }
+    return workouts[0];
   }
 
   function generateWorkoutOptions(criteria) {
-    const candidates = filterExercises(criteria);
-    const anchorNames = [
-      ...new Set(candidates.map((exercise) => exercise.name)),
-    ].slice(0, 3);
-    if (anchorNames.length < 3) {
+    const workouts = findBestWorkouts(criteria, 3);
+    if (workouts.length !== 3) {
       throw new Error(
         "Cannot create three distinct workout options for the selected criteria.",
       );
     }
-
-    const workouts = anchorNames.map((requiredExerciseName) =>
-      buildWorkout(
-        criteria,
-        anchorNames.filter((name) => name !== requiredExerciseName),
-        requiredExerciseName,
-      ),
-    );
 
     return workouts.map((workout, index) => {
       const equipment = [
