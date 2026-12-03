@@ -21,3 +21,14 @@ Add my GitHub username, gutie10, to the team workflow section in spec.md. Follow
 **Response summary:** Added Marcus Gutierrez's GitHub username, gutie10, to the Marcus row in the team workflow section and logged this prompt. No app code was changed.
 
 **Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
+## 2026-12-02 20:08 MST
+
+**Prompt:**
+Complete my Purpose section in spec.md. The app helps people build workouts while avoiding muscles they are sore in. Keep it simple and short.
+
+**Response summary:** Replaced the Purpose section placeholder with a short description of the app and added Marcus Gutierrez as the owner. No app code was changed.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md

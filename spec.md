@@ -5,9 +5,9 @@
 
 ## Purpose
 
-_Owner: TBD_
+_Owner: Marcus Gutierrez (gutie10)_
 
-Notes: An app that designs a workout around the muscles that are sore or fatigued. You click the parts of your body that are sore on a figure, and the app builds a workout that avoids those muscle groups.
+This app builds a workout that avoids muscles the user says are sore or fatigued.
 
 ## Users
 
