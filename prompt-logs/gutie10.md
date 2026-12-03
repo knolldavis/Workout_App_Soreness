@@ -2,6 +2,17 @@
 
 ---
 
+## 2026-12-02 21:22 MST
+
+**Prompt:**
+Show me an example of my workout generator in action. Generate three workout options for a 30-minute gym workout at intermediate difficulty with sore quads and calves. Display the exercises, sets, reps, equipment, and total time for each option. Do not create or modify any app code. Log my prompt as required.
+
+**Response summary:** Ran the existing generator for a 30-minute Intermediate Gym workout with quads and calves marked sore, then validated the three options with Riley's workout flow. The eligible exercise pool produced options of 16, 12, and 12 min. No app code was changed.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 21:18 MST
 
 **Prompt:**
