@@ -22,6 +22,7 @@
     "calves",
   ]);
   const LOCATIONS = new Set(["Home", "Gym", "Outdoor"]);
+  const DIFFICULTIES = new Set(["Beginner", "Intermediate", "Advanced"]);
 
   function filterExercisesBySoreMuscles(soreMuscles) {
     if (!Array.isArray(soreMuscles)) {
@@ -45,9 +46,21 @@
     return exercises.filter((exercise) => exercise.location === location);
   }
 
+  function filterExercisesByDifficulty(difficulty) {
+    if (!DIFFICULTIES.has(difficulty)) {
+      throw new TypeError(
+        "Difficulty must be Beginner, Intermediate, or Advanced.",
+      );
+    }
+    return exercises.filter(
+      (exercise) => exercise.difficulty === difficulty,
+    );
+  }
+
   const WorkoutGenerator = Object.freeze({
     filterExercisesBySoreMuscles,
     filterExercisesByLocation,
+    filterExercisesByDifficulty,
   });
 
   if (typeof module !== "undefined" && module.exports) {

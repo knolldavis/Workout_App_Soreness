@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 21:01 MST
+
+**Prompt:**
+Add a simple function to generator.js that filters exercises based on the selected difficulty: Beginner, Intermediate, or Advanced. Follow the difficulty rules in spec.md. Keep the existing filters unchanged. Add basic tests, follow AGENTS.md, run validation, and log the prompt. Do not add any other features yet.
+
+**Response summary:** Added filterExercisesByDifficulty to generator.js for Beginner, Intermediate, and Advanced while preserving the soreness and location filters. Added basic tests for all three difficulties and invalid input. Ran the exercise, generator, and workout test suites. No other generator features or teammate code were added.
+
+**Files changed:** generator.js; generator.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:58 MST
 
 **Prompt:**
