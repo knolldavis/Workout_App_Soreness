@@ -226,3 +226,14 @@ so what are we submitting for this assignment then? tell me specifics
 **Response summary:** Explained the Part 1: Design submission: one person uploads spec.md to Learning Suite and pastes the repo URL in the comments. Checked the current spec against the 30-point rubric and listed what's done and what's still missing (validation cases for Davis's inputs and Marcus's generator; remaining design review decisions).
 
 **Files changed:** prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-02 22:18 MST
+
+**Prompt:**
+okay yeah draft up those validation cases. Once marcus pushes his, assume that the rest of the review items are not being changed because of our preference.
+
+**Response summary:** Added "Davis — Inputs" validation cases I1–I18 to the Validation plan (gender, body figure, exact sore-muscle hand-off, Rest Day trigger and its boundary, defaults, Back keeps choices, Start over / New workout reset, recovery-workout fallback, exact muscle names, break-it tests, phone width, safety note). Resolved a merge conflict with Marcus's D2 update (kept both his D2 and the D3 decision). Will mark the remaining undecided review items as "not changing (team preference)" once Marcus pushes his validation cases.
+
+**Files changed:** spec.md, prompt-logs/knolldavis.md

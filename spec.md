@@ -188,6 +188,31 @@ The cases below cover Riley's flow using real generator output. Assertions compa
 | R12 | Select all eleven sore-muscle groups before generating a workout. | The workout flow is not opened; the input flow shows Rest Day instead. | **[INTEGRATION]** |
 | R13 | Use a valid three-option input where one option has a single exercise. | **Next** from that exercise opens Recovery, while **Back** returns to Pick a workout. Neither action displays an invalid exercise position. | Generator edge case |
 
+### Davis — Inputs (Start, Sore muscles, Rest Day, Workout details)
+
+Each case is checked by clicking through the app in a browser. Hand-off cases are also checked by logging the object the input screens pass to the generator (Inputs → Hand-off to the generator) and comparing it with the expected values below.
+
+| ID | Test / input | Expected result / how to verify | Dependency |
+| --- | --- | --- | --- |
+| I1 | Open the app and click **Next** without picking a gender. Then pick Male, then switch to Female. | Next does nothing (stays disabled) until a gender is picked. Only one gender is highlighted at a time; after switching, only Female is highlighted. | Inputs |
+| I2 | Pick Male and go to Sore muscles; go back, pick Female, and go forward again. | Male shows the male body figure; Female shows the female figure. Same muscle groups are tappable on both. With identical other inputs, the hand-off is the same except `gender`. | Inputs |
+| I3 | On Sore muscles, tap **only** the quads (front view), then go on and click **Generate workout**. | The selected list under the figure reads "quads" only. The hand-off has `soreMuscles` = quads and nothing else (no extra or missing muscles). | Inputs |
+| I4 | Tap the quads twice. | The second tap un-selects them: quads are no longer highlighted, the list is empty, and the hand-off has an empty `soreMuscles` list. | Inputs |
+| I5 | Tap calves on the front view, then switch to the back view. | Calves show as selected on the back view too (same muscle group). Switching views never adds or removes selections. Upper back, lower back, triceps, glutes, and hamstrings can only be tapped on the back view. | Inputs |
+| I6 | Tap all 11 muscle groups and click **Next**. | Rest Day appears with rest, hydrate, and light stretching. Workout details and the generator are never reached. | Inputs |
+| I7 | Tap 10 of the 11 muscle groups (any one left out) and click **Next**. | Workout details appears (not Rest Day). Boundary check: only all 11 triggers Rest Day. | Inputs |
+| I8 | Tap no muscles and click **Next**, then **Generate workout**. | Next is allowed with nothing selected. The hand-off has an empty `soreMuscles` list. | Inputs |
+| I9 | Arrive on Workout details and click **Generate workout** without changing anything. | Defaults are already selected: 30 min, Home, Beginner. The hand-off has `minutes` = 30, `location` = Home, `difficulty` = Beginner. | Inputs |
+| I10 | Pick 45 min, Gym, Advanced; then click 10 min. | Only one choice per row is highlighted at a time. The hand-off has `minutes` = 10, `location` = Gym, `difficulty` = Advanced. | Inputs |
+| I11 | Choose Female, sore chest + triceps, 45 min, Outdoor. Click **Back** from Workout details, then **Back** again to Start, then **Next** twice. Also click **Back** from Pick a workout. | Every earlier choice is still selected at each step (Female; chest + triceps; 45 min; Outdoor). Back never clears anything. | Inputs; **[INTEGRATION]** for Back from Pick a workout |
+| I12 | Make choices, then click **Start over** on Rest Day. Separately, finish a workout and click **New workout** on Done. | Both return to Start with everything cleared: no gender, no sore muscles, and Workout details back to 30 min, Home, Beginner. | Inputs; **[INTEGRATION]** for New workout |
+| I13 | Pick a combination where the generator can make only 1–2 regular workouts (find one with Marcus's generator tests). | Pick a workout still shows 3 options: the regular ones plus a **Recovery workout** in each empty slot. | **[INTEGRATION]** with generator |
+| I14 | Pick a combination where **no** regular workout fits. | Pick a workout shows 1 Recovery workout and the note "No full workouts fit your choices. Try Gym or more time." No error message or blank screen. | **[INTEGRATION]** with generator |
+| I15 | Tap each of the 11 muscle groups one at a time and check the hand-off each time. | Each name matches the shared list exactly (e.g., "upper back" with a space, lowercase). The generator never receives a name outside the 11. | Inputs |
+| I16 | **Break it:** double-click **Generate workout** quickly; tap a muscle many times fast; click **Next** repeatedly on Start. | Only one set of options is created and only one screen change happens per click. After an even number of taps a muscle is un-selected, after an odd number it is selected. No skipped screens. | Inputs |
+| I17 | **Break it:** open the app in a phone-sized browser window (about 375 px wide). | All of Davis's screens fit the width without sideways scrolling; every button and muscle region can be tapped. | Inputs |
+| I18 | Look at the Start screen. | The safety note "Stop if you feel sharp pain." is visible. | Inputs |
+
 ## Team workflow
 
 We split the work by feature, following the path a user takes through the app. Each person owns their spec sections, code file(s), and the validation tests for their feature. Each person commits and prompts from their own computer and GitHub account.
