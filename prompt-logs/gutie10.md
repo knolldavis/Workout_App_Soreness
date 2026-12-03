@@ -35,6 +35,17 @@ Review my completed sections and make sure they match the project requirements. 
 
 ---
 
+## 2026-12-02 20:53 MST
+
+**Prompt:**
+Add 15 advanced exercises to exercises.js, with 5 for home, 5 for gym, and 5 for outdoor workouts. Include a variety of muscle groups and follow the existing format. Keep everything simple. Follow AGENTS.md, run the tests, and log the prompt. Do not create generator.js or change my teammates' code yet.
+
+**Response summary:** Added 15 Advanced exercises to exercises.js: 5 Home, 5 Gym, and 5 Outdoor. Used the existing format and shared muscle names, then updated the exercise test for 65 total entries and location-specific Advanced counts. Ran the exercise and workout test suites. No generator.js or teammate code was changed.
+
+**Files changed:** exercises.js; exercises.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:51 MST
 
 **Prompt:**
