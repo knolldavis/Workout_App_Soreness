@@ -54,3 +54,14 @@ oh wait i meant Riley is person 3
 **Response summary:** Acknowledged that Riley is Person 3, responsible for "Do the workout," and Marcus is Person 2, responsible for the generator.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-02 18:55 MST
+
+**Prompt:**
+while we wait for what the exact workout options will be, can we continue to the next parts just using placeholders that we can switch out later? give me prompts for what to adjust on those parts
+
+**Response summary:** Confirmed Riley can advance the workout screens using isolated placeholder data and provided staged prompts to refine the spec, define the temporary interface, and prepare validation while deferring real generator integration.
+
+**Files changed:** prompt-logs/rstout19.md
