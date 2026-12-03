@@ -24,6 +24,17 @@ Add my GitHub username, gutie10, to the team workflow section in spec.md. Follow
 
 ---
 
+## 2026-12-02 20:11 MST
+
+**Prompt:**
+Add to my Calculations section how we will generate three different workout options using the available exercises. Do not write any JavaScript yet.
+
+**Response summary:** Updated the Calculations section to say that three workout options should use different mixes of the remaining available exercises. No JavaScript or app code was written, and this prompt was logged.
+
+**Files changed:** spec.md; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 20:10 MST
 
 **Prompt:**
