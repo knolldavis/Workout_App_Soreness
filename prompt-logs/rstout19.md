@@ -169,3 +169,14 @@ go through the project and outline everything left to do for Riley's part
 **Response summary:** Reviewed the current spec, Riley's workout flow and tests, project integration, README, and team decisions. Outlined implementation/contract mismatches, unfinished Recovery content and validation/documentation tasks, and items already closed by team decisions; did not change app code.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-07 08:25 MST
+
+**Prompt:**
+go ahead and do those first 4 Must do steps
+
+**Response summary:** Integrated Riley's workout flow with Marcus's latest generator contract, including sore-muscle-aware warm-up suggestions and Recovery recommendations. Updated Riley's validation, reconciled the spec and README with the latest contract, and adjusted the whole-app no-options browser check. Riley approved combining the incoming Person 2 changes with the local Riley work. Validation passed: 75 Node tests, 36 whole-app browser checks, and 17 Riley workout-flow browser checks.
+
+**Files changed:** README.md; spec.md; workout.js; workout.test.js; tests/browser_check.py; tests/workout_flow_browser_check.py; prompt-logs/rstout19.md

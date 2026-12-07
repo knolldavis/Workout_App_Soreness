@@ -147,7 +147,7 @@ with sync_playwright() as p:
     snap = page.evaluate("InputFlowApp.state.getSnapshot()")
     check("I12 New workout clears everything", snap["screen"] == "start" and snap["gender"] is None and snap["soreMuscles"] == [] and snap["minutes"] == 30, snap)
 
-    # I13/I14: a combination the current generator can't build
+    # I14: criteria for which the current generator returns no workout options
     click_text(page, "Male"); click_text(page, "Next")
     for m in ["chest", "shoulders", "biceps", "core", "quads", "calves"]:
         tap(page, m)
@@ -157,11 +157,16 @@ with sync_playwright() as p:
     page.locator(".controls button", has_text="Next").click()
     click_text(page, "10 min"); click_text(page, "Outdoor"); click_text(page, "Advanced")
     click_text(page, "Generate workout")
-    check("I14 no-fit screen instead of crash", screen(page) == "nofit", screen(page))
-    check("I14 note shown", page.get_by_text("No full workouts fit your choices.").is_visible() and page.get_by_text("Try Gym or more time.").is_visible())
+    check("I14 recovery screen instead of crash", screen(page) == "workout" and page.locator(".workout-flow__finish").count() == 1, screen(page))
+    recovery_text = page.locator(".workout-flow").inner_text()
+    check("I14 note and selected-muscle stretches shown", all(value in recovery_text for value in [
+        "No full workouts fit your choices. Try Gym or more time.",
+        "For sore muscles:",
+        "Stretch gently and stop if you feel pain.",
+    ]))
     if SHOTS: page.screenshot(path=f"{SHOTS}/07-no-fit.png")
-    click_text(page, "Change choices")
-    check("I14 Change choices keeps choices", screen(page) == "details" and len(criteria(page)["soreMuscles"]) == 10)
+    page.get_by_role("button", name="Back", exact=True).click()
+    check("I14 Back to details keeps choices", screen(page) == "details" and len(criteria(page)["soreMuscles"]) == 10)
 
     # I17 phone width
     page.set_viewport_size({"width": 375, "height": 700})

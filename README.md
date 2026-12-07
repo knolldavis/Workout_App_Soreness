@@ -17,8 +17,8 @@ It works in any modern browser on a phone or a laptop. Nothing to install.
 1. **Start:** pick Male or Female so the body figure represents you, then click **Next**.
 2. **Sore muscles:** tap each sore muscle on the figure (it turns orange). Switch between **Front** and **Back** to reach every muscle group. Tap again to undo. If every muscle is sore, the app suggests a rest day instead.
 3. **Your workout:** choose your time (30 min is already picked), location, and difficulty, then click **Generate workout**.
-4. **Pick a workout:** choose one of the options. Each shows its total time, number of exercises, and equipment.
-5. **Exercise:** follow one exercise at a time and click **Next**. After the last one you'll get recovery stretches, then a finish screen with recovery tips. **New workout** starts over.
+4. **Pick a workout:** choose one of up to three options. Each shows warm-up time, total time, activity count, and equipment. If no full workout fits, the app offers a recovery day.
+5. **Exercise:** follow the light warm-up, then each exercise or timed stretch one at a time. Recovery shows gentle stretch suggestions for selected sore muscles, including hold time per side where applicable; with no sore muscles, it shows a general cooldown. **New workout** starts over.
 
 **Back** always keeps your choices. If no workout fits your choices, the app says so and suggests trying Gym or more time, or taking a recovery day.
 
@@ -41,13 +41,14 @@ It works in any modern browser on a phone or a laptop. Nothing to install.
 node --test exercises.test.js generator.test.js workout.test.js inputs.test.js
 ```
 
-**Run the browser click-through check** for the input screens (needs Python and Playwright):
+**Run the browser click-through checks** (needs Python and Playwright):
 
 ```
 pip install playwright
 python -m playwright install chromium
 python -m http.server 8765
 python tests/browser_check.py http://localhost:8765/index.html
+python tests/workout_flow_browser_check.py http://localhost:8765/index.html
 ```
 
 ## How it's built
@@ -71,9 +72,10 @@ The full plan is in [`spec.md`](spec.md) → Validation plan. Latest results:
 | --- | --- | --- |
 | Exercise list | `exercises.test.js` | 7 / 7 pass |
 | Generator | `generator.test.js` | 45 / 45 pass |
-| Workout flow | `workout.test.js` | 8 / 8 pass |
-| Input screens | `inputs.test.js` (I1–I16) | 14 / 14 pass |
-| Whole app in a browser | `tests/browser_check.py` (I1–I18 + full workout) | 36 / 36 pass |
+| Workout flow | `workout.test.js` | 9 / 9 pass |
+| Input screens | `inputs.test.js` (I1–I12, I15–I16) | 14 / 14 pass |
+| Whole app in a browser | `tests/browser_check.py` (full input-to-workout flow) | 36 / 36 pass |
+| Riley workout screens | `tests/workout_flow_browser_check.py` | 17 / 17 pass |
 
 ## Team contributions
 
@@ -81,7 +83,7 @@ The full plan is in [`spec.md`](spec.md) → Validation plan. Latest results:
 
 **Marcus Gutierrez (Person 2):** I worked on the exercise database and the logic behind generating workouts. I developed the database of 65 exercises and 22 recovery stretches. I created the filtering and calculation logic based on soreness, location, difficulty, and available time. I also developed the logic for generating up to three different workout options and tested all 54 combinations of user inputs.
 
-**Riley Stout (rstout19): workout screens.** _Draft from Riley's commit history; Riley, please rewrite this in your own words._ Wrote the Outputs, Platform and structure, and Out of scope sections and the workout validation cases (R1–R13). Built `workout.js`: choosing a workout, stepping through exercises with Back and Next, Recovery, and Done, and connected it directly to the generator's output, with tests in `workout.test.js`.
+**Riley Stout (rstout19): workout screens.** Wrote the Outputs, Platform and structure, and Out of scope sections, plus validation cases R1–R19. Built `workout.js` to present available workout options, display generator warm-up suggestions, guide the user through exercises and timed stretches, show Recovery recommendations from the generator helper, and finish with Done. The flow consumes the generator contract directly; `workout.test.js` covers navigation, validation, and generator-provided recommendations.
 
 ## Outside resources and data sources
 
