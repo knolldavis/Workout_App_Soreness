@@ -281,3 +281,14 @@ let's move on anyways. We need to turn it in. What do i do?
 **Response summary:** Following Davis's 22:18 instruction (remaining review items aren't changing), marked D7, D11, D12, and tracking across days (under D5) as "Not changing (team preference, Dec 2)". Because Marcus's generator validation cases weren't pushed yet, drafted generator cases G1–G12 from Marcus's Calculations steps 1–8 and generator.test.js, labeled for Marcus to confirm. Every review item now has a decision. Gave Davis the exact submission steps.
 
 **Files changed:** spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-07 00:10 MST
+
+**Prompt:**
+its time to finish my part of the assignment all the way to the end. Let me post the link here..https://byu-cce270.readthedocs.io/en/latest/unit3/07_final_project/final_pro_project/
+
+**Response summary:** Re-read Part 2 (submission is now a Word file with the repo + GitHub Pages addresses). Found that Marcus and Riley haven't pushed since Dec 2 and that generator.js doesn't yet match Marcus's updated spec; flagged it to Davis. Building Davis's part one feature at a time against the team's code as it works today, committing after each working step: (1) index.html page skeleton with styles for all screens and script load order; (2) inputs.js logic with node tests; (3) Start, Sore muscles, Rest Day, and Workout details screens; (4) Generate → workout flow hand-off with a "No full workouts fit" screen when the generator can't build options; then running validation cases I1–I18, README with screenshots, spec updates, and the Word submission file.
+
+**Files changed:** index.html (new), prompt-logs/knolldavis.md (this commit); later steps listed in their own commits

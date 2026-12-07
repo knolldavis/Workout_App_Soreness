@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sore-Aware Workout</title>
+  <style>
+    /* ---------- Page basics ---------- */
+    :root {
+      --ink: #1c2430;
+      --muted: #4a5563;
+      --line: #c9d1db;
+      --soft: #e9edf2;
+      --bg: #f6f7f9;
+      --blue: #1f5c99;
+      --blue-dark: #174573;
+      --sore: #c2410c;
+      --sore-fill: #fbd5c5;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .app {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 16px 20px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+    .app__bar {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    [hidden] { display: none !important; }
+    h1 { font-size: 26px; line-height: 1.2; margin: 8px 0 8px; }
+    h2 { font-size: 22px; margin: 16px 0 4px; }
+    p { margin: 0 0 10px; }
+
+    /* ---------- Buttons (shared by every screen) ---------- */
+    button {
+      font: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 48px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--blue); }
+    button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    button:disabled { background: #d5dbe2; color: #5b6675; border-color: #d5dbe2; cursor: not-allowed; }
+    .primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .controls { display: flex; gap: 12px; margin-top: 24px; }
+    .controls > * { flex: 1; }
+
+    /* ---------- Davis: input screens ---------- */
+    .lead { color: var(--muted); }
+    .label { font-weight: 600; margin: 18px 0 8px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .choice-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .hint { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    .safety {
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fff4e5;
+      color: #7a3e00;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .card { background: #fff; border: 1px solid #e3e8ee; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+    .card strong { display: block; }
+
+    /* Body figure: each muscle group is a real button placed over the figure */
+    .figure { position: relative; width: 220px; height: 340px; margin: 8px auto 0; }
+    .figure__part { position: absolute; border-radius: 10px; background: #fff; border: 1.5px solid #d5dbe2; }
+    .figure__head { border-radius: 50%; background: var(--soft); }
+    .region {
+      position: absolute;
+      min-height: 0;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1.5px solid #9aa7b6;
+    }
+    .region[aria-pressed="true"] { background: var(--sore-fill); border-color: var(--sore); border-width: 2.5px; }
+    .sore-list { font-weight: 600; margin-top: 12px; }
+    .sore-list--some { color: #9a3412; }
+
+    /* ---------- Riley: workout flow (styled by the page) ---------- */
+    .workout-flow__options { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 8px; }
+    .workout-flow__option { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 14px 16px; }
+    .workout-flow__option span { font-weight: 400; color: var(--muted); font-size: 14px; }
+    .workout-flow__progress { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .workout-flow__image-placeholder,
+    .workout-flow img {
+      width: 100%;
+      height: 200px;
+      border-radius: var(--radius);
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      object-fit: cover;
+    }
+    .workout-flow__prescription { font-size: 18px; }
+    .workout-flow__controls { display: flex; gap: 12px; margin-top: 20px; }
+    .workout-flow__controls > * { flex: 1; }
+    .workout-flow__next, .workout-flow__finish, .workout-flow__new-workout { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .workout-flow__finish, .workout-flow__new-workout, .workout-flow > .workout-flow__back { width: 100%; margin-top: 16px; }
+    .workout-flow__reminders { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="app__bar">Sore-Aware Workout</div>
+
+    <!-- Davis's input screens (Start, Sore muscles, Rest Day, Workout details) are drawn here by inputs.js -->
+    <section id="input-screens" aria-live="polite"></section>
+
+    <!-- Riley's workout screens (Pick a workout, Exercise, Recovery, Done) are drawn here by workout.js -->
+    <section id="workout-screens" hidden></section>
+
+    <noscript>This app needs JavaScript turned on.</noscript>
+  </main>
+
+  <!-- Order matters: exercise data, then the generator that uses it, then the workout flow, then the input screens that start everything. -->
+  <script src="exercises.js"></script>
+  <script src="generator.js"></script>
+  <script src="workout.js"></script>
+  <script src="inputs.js"></script>
+</body>
+</html>
