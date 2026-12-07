@@ -261,7 +261,8 @@ Each case is checked by clicking through the app in a browser. Hand-off cases ar
 
 - **Automated:** `node --test inputs.test.js` covers I1–I12, I15, I16 (14 tests, all pass). `tests/browser_check.py` clicks through the real page in a headless browser at phone size and covers I1–I12 and I14–I18 plus a full workout from Start to Done (36 checks).
 - **First run:** 35 of 36 passed. The "no console errors" check failed because the browser asked for a missing `favicon.ico` (404). **Fix:** added an empty icon to `index.html`. **Rerun:** 36 of 36 pass, and all team tests still pass (exercises 3, generator 25, workout 8, inputs 14).
-- **I13 is blocked until the generator is updated.** The current `generator.js` throws an error whenever it can't build exactly 3 workouts, so a 1–2 workout result never reaches the screen. Today the app shows the "No full workouts fit your choices. Try Gym or more time." screen (I14) in that case instead of crashing. I13 can run once `generateWorkoutOptions` returns 0–3 options as D3 describes.
+- **I13 was blocked, then passed (Dec 7, 08:40).** Until 08:04 the generator threw an error unless it could build exactly 3 workouts, so a 1–2 workout result never reached the screen. Marcus's update (0–3 options) and Riley's update (new exercise fields, 0–3 options) fixed that. `tests/i13_check.py`: male, every muscle sore except chest and triceps, 10 min, Home, Beginner → exactly 1 option plus "Recovery will include gentle stretches for your sore muscles", no errors. **PASS.**
+- **Retest after teammates' 08:04–08:27 updates:** all team tests pass (exercises 7, generator 45, workout 9, inputs 14), `tests/browser_check.py` 36/36 (with Riley's I14 update: the no-workouts case now shows Riley's Recovery screen with the note). Davis's own "No full workouts fit" screen remains as a fallback if the generator ever throws an error.
 
 ### Marcus — Generator (exercise list and workout options)
 
@@ -288,7 +289,7 @@ We split the work by feature, following the path a user takes through the app. E
 
 | Person | Feature | Spec sections | Code files | Stretch goal |
 | --- | --- | --- | --- | --- |
-| Davis Knoll (knolldavis) | Page and inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day and "No full workouts fit" screens | Users, Screens, Inputs, Team workflow | `index.html`, `inputs.js`, `inputs.test.js`, `tests/browser_check.py` | Help others |
+| Davis Knoll (knolldavis) | Page and inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day screen, fallback screen if the generator fails | Users, Screens, Inputs, Team workflow | `index.html`, `inputs.js`, `inputs.test.js`, `tests/browser_check.py` | Help others |
 | Marcus Gutierrez (gutie10) | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make up to 3 themed options) | Purpose, Calculations | `exercises.js`, `generator.js` | Help others (macro calculator dropped, see D5) |
 | Riley Stout (rstout19) | Do the workout: pick an option, one exercise at a time, recovery stretches, finish screen | Outputs, Platform and structure, Out of scope | `workout.js` | Tracking across days |
 

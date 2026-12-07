@@ -26,9 +26,9 @@ It works in any modern browser on a phone or a laptop. Nothing to install.
 | --- | --- | --- |
 | ![Start screen with gender choice and safety note](images/screenshots/01-start.png) | ![Body figure with quads and calves marked sore](images/screenshots/02-sore-muscles.png) | ![Time, location, and difficulty choices](images/screenshots/03-workout-details.png) |
 
-| Pick a workout | Exercise | No workout fits |
+| Pick a workout | Exercise | When no workout fits |
 | --- | --- | --- |
-| ![Three workout options](images/screenshots/04-pick-a-workout.png) | ![One exercise with sets and reps](images/screenshots/05-exercise.png) | ![Message suggesting Gym, more time, or a recovery day](images/screenshots/07-no-fit.png) |
+| ![Three workout options](images/screenshots/04-pick-a-workout.png) | ![One exercise with sets and reps](images/screenshots/05-exercise.png) | ![Recovery day with the note "No full workouts fit your choices. Try Gym or more time." and stretches for each sore muscle](images/screenshots/07-no-fit.png) |
 
 ## Run it yourself
 
@@ -75,11 +75,12 @@ The full plan is in [`spec.md`](spec.md) → Validation plan. Latest results:
 | Workout flow | `workout.test.js` | 9 / 9 pass |
 | Input screens | `inputs.test.js` (I1–I12, I15–I16) | 14 / 14 pass |
 | Whole app in a browser | `tests/browser_check.py` (full input-to-workout flow) | 36 / 36 pass |
+| Only 1–2 workouts fit (I13) | `tests/i13_check.py` | Pass |
 | Riley workout screens | `tests/workout_flow_browser_check.py` | 17 / 17 pass |
 
 ## Team contributions
 
-**Davis Knoll (knolldavis): input screens and page.** Set up the repository, team rules (`AGENTS.md`), and the spec skeleton; wrote the Users, Screens, Inputs, and Team workflow sections and the screen wireframe; ran the agent design review and recorded the team's decisions; wrote the input validation cases (I1–I18) and drafted the generator cases (G1–G12). Built `index.html` and `inputs.js`: the Start screen with the safety note, the clickable male and female body figures, the Rest Day screen, Workout details with defaults, the hand-off to the generator and workout flow, and the "No full workouts fit" screen. Wrote `inputs.test.js` and `tests/browser_check.py` and fixed the issue they found.
+**Davis Knoll (knolldavis): input screens and page.** Set up the repository, team rules (`AGENTS.md`), and the spec skeleton; wrote the Users, Screens, Inputs, and Team workflow sections and the screen wireframe; ran the agent design review and recorded the team's decisions; wrote the input validation cases (I1–I18) and drafted the generator cases (G1–G12). Built `index.html` and `inputs.js`: the Start screen with the safety note, the clickable male and female body figures, the Rest Day screen, Workout details with defaults, the hand-off to the generator and workout flow, and a fallback screen if the generator fails. Wrote `inputs.test.js`, `tests/browser_check.py`, and `tests/i13_check.py`, fixed the issue they found, and retested after each teammate update.
 
 **Marcus Gutierrez (Person 2):** I worked on the exercise database and the logic behind generating workouts. I developed the database of 65 exercises and 22 recovery stretches. I created the filtering and calculation logic based on soreness, location, difficulty, and available time. I also developed the logic for generating up to three different workout options and tested all 54 combinations of user inputs.
 
