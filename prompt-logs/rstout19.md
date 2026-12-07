@@ -158,3 +158,14 @@ another thing to add to the same spot: I want you to generate a simple form demo
 **Response summary:** Asked whether to add draft wording only or create image assets, and requested exercise names before creating images. Riley chose draft wording only and left exercise choices TBD; no spec or image files were changed.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-07 07:38 MST
+
+**Prompt:**
+go through the project and outline everything left to do for Riley's part
+
+**Response summary:** Reviewed the current spec, Riley's workout flow and tests, project integration, README, and team decisions. Outlined implementation/contract mismatches, unfinished Recovery content and validation/documentation tasks, and items already closed by team decisions; did not change app code.
+
+**Files changed:** prompt-logs/rstout19.md
