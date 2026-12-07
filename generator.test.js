@@ -245,6 +245,41 @@ test("warm-up durations match the location and workout-time table", () => {
   });
 });
 
+test("warm-up activity suggestions match location and avoid sore target muscles", () => {
+  const home = buildWorkout({
+    soreMuscles: ["quads"],
+    location: "Home",
+    difficulty: "Beginner",
+    minutes: 30,
+  });
+  const gym = buildWorkout({
+    soreMuscles: ["calves"],
+    location: "Gym",
+    difficulty: "Beginner",
+    minutes: 30,
+  });
+  const outdoor = buildWorkout({
+    soreMuscles: ["shoulders"],
+    location: "Outdoor",
+    difficulty: "Beginner",
+    minutes: 30,
+  });
+  const noSoreness = buildWorkout({
+    soreMuscles: [],
+    location: "Home",
+    difficulty: "Beginner",
+    minutes: 30,
+  });
+
+  assert.deepEqual(home.warmUpActivities, ["Shoulder rolls"]);
+  assert.deepEqual(gym.warmUpActivities, []);
+  assert.deepEqual(outdoor.warmUpActivities, ["Relaxed walking"]);
+  assert.deepEqual(noSoreness.warmUpActivities, [
+    "Gentle marching",
+    "Shoulder rolls",
+  ]);
+});
+
 test("available-time filter only returns exercises that fit", () => {
   const filtered = filterExercisesByAvailableTime(10);
   assert.ok(filtered.length > 0);
@@ -515,6 +550,10 @@ test("option generator returns three different options within selected constrain
     assert.equal(typeof option.equipment, "string");
     assert.ok(option.equipment.length > 0);
     assert.ok(Array.isArray(option.exercises) && option.exercises.length > 0);
+    assert.deepEqual(option.warmUpActivities, [
+      "Gentle marching",
+      "Shoulder rolls",
+    ]);
   });
   assert.ok(options.every((option) => option.totalMinutes <= criteria.minutes));
   assert.ok(
@@ -522,6 +561,11 @@ test("option generator returns three different options within selected constrain
       (option) =>
         option.warmUpMinutes ===
         calculateWarmUpMinutes(criteria.location, criteria.minutes),
+    ),
+  );
+  assert.ok(
+    options.every((option) =>
+      Array.isArray(option.warmUpActivities),
     ),
   );
   options.forEach((option) => {
@@ -972,6 +1016,11 @@ test("G7: all 54 location, difficulty, and time combinations include warm-up", (
   const locations = ["Home", "Gym", "Outdoor"];
   const difficulties = ["Beginner", "Intermediate", "Advanced"];
   const times = [10, 15, 20, 30, 45, 60];
+  const warmUpActivitiesByLocation = {
+    Home: ["Gentle marching", "Shoulder rolls"],
+    Gym: ["Easy treadmill walking or stationary cycling"],
+    Outdoor: ["Relaxed walking", "Gentle arm swings"],
+  };
   let verified = 0;
 
   locations.forEach((location) => {
@@ -991,6 +1040,10 @@ test("G7: all 54 location, difficulty, and time combinations include warm-up", (
           assert.ok(option.totalMinutes <= minutes);
           assert.ok(getWorkoutExercises(option).length > 0);
           assert.equal(option.totalMinutes, calculateOptionTotalMinutes(option));
+          assert.deepEqual(
+            option.warmUpActivities,
+            warmUpActivitiesByLocation[location],
+          );
           assert.ok(
             getWorkoutExercises(option).every((exercise) =>
               exercise.locations.includes(location),

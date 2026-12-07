@@ -645,3 +645,56 @@ Do not force push, overwrite my teammates' changes, or modify their code. The ei
 **Files changed:** exercises.js; exercises.test.js; generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
 
 **Validation update (2026-12-07 08:05 MST):** Committed the Person 2 work as `af7c2a1` and rebased it onto the six fetched `origin/main` commits without conflicts. Pushed successfully. Verified `HEAD` and `origin/main` both resolve to `af7c2a1fed409d375ab90e88394f6e63bd059ddd`. Person 2 tests passed 51/51. The synchronized full suite has 65 passing and the 8 previously known Riley integration failures.
+
+---
+
+## 2026-12-07 08:10 MST
+
+**Prompt:**
+Let's finish my remaining Person 2 responsibilities.
+
+First, review the latest spec.md and README, if one now exists.
+
+Complete the remaining warm-up activity placeholders using simple, low-intensity activities:
+
+- Home: gentle marching and shoulder rolls.
+- Gym: easy treadmill walking or stationary cycling.
+- Outdoor: relaxed walking and gentle arm swings.
+Choose activities that avoid sore muscle groups, preserve the existing warm-up timing table, and keep the implementation simple. Only implement what is required for Person 2.
+
+Add my contribution paragraph to the README:
+
+Marcus Gutierrez (Person 2): I worked on the exercise database and the logic behind generating workouts. I developed the database of 65 exercises and 22 recovery stretches. I created the filtering and calculation logic based on soreness, location, difficulty, and available time. I also developed the logic for generating up to three different workout options and tested all 54 combinations of user inputs.
+
+If the README does not exist, check the team's ownership requirements before creating it. Do not overwrite anyone else's contributions.
+
+Run all my tests, log my prompt, and summarize any remaining Person 2 responsibilities. Do not modify teammate-owned code, commit, or push yet.
+
+**Response summary:** Reviewed the current spec and README. Replaced only the Marcus draft contribution with the requested paragraph. Completed the warm-up activity requirements in the spec and generator: the new `warmUpActivities` output contains location-appropriate suggestions and excludes any activity whose target muscles are sore; the existing warm-up time table remains unchanged. Added focused tests for location-based suggestions and soreness filtering. Person 2 tests pass 52/52, including the 54 input combinations. No teammate-owned files were changed; no commit or push was made.
+
+**Files changed:** README.md; generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
+
+**Validation update (2026-12-07 08:11 MST):** Updated the README's Marcus-owned test-count rows to 7/7 exercise-data tests and 45/45 generator tests, leaving Davis's and Riley's contributions unchanged. The combined Person 2 test run passed 52/52, including all 54 location/difficulty/time combinations. `git diff --check` passes.
+
+**Documentation update (2026-12-07 08:12 MST):** Marked the Recovery stretch decision D6 as completed, retaining Riley's ownership of displaying those recommendations. No active warm-up activity placeholders remain.
+
+---
+
+## 2026-12-07 08:15 MST
+
+**Prompt:**
+Perform the final commit and push of my completed Person 2 work.
+
+Check Git status and fetch the latest remote changes. Verify that my changes are limited to my intended contributions in README.md, spec.md, generator.js, generator.test.js, and gutie10.md.
+
+Run all Person 2 tests and the full group test suite. Confirm that all my requirements are satisfied and log this prompt.
+
+Commit my final changes, safely synchronize with origin/main, and push to GitHub. Stop if there are merge conflicts or unexpected failures. Do not force push or overwrite teammate contributions.
+
+Verify that my final changes are available on GitHub and that my local worktree is clean.
+
+Provide a final summary of my completed responsibilities and any remaining group integration issues.
+
+**Response summary:** Fetched origin/main; it had no new commits. Verified the five modified files are limited to Person 2's README contribution/test counts, warm-up output and tests, spec updates, and this log. Person 2 tests passed 52/52, including the 54 input combinations. The full suite passed 66 tests and reported the 8 previously known Riley integration failures only. `git diff --check` passes. Synchronization, commit, and push are pending.
+
+**Files changed:** README.md; spec.md; generator.js; generator.test.js; prompt-logs/gutie10.md

@@ -48,6 +48,34 @@
     Gym: { 10: 2, 15: 3, 20: 4, 30: 5, 45: 5, 60: 7 },
     Outdoor: { 10: 2, 15: 2, 20: 3, 30: 3, 45: 4, 60: 5 },
   };
+  const WARM_UP_ACTIVITIES = {
+    Home: [
+      {
+        name: "Gentle marching",
+        targetMuscles: ["quads", "hamstrings", "glutes", "calves"],
+      },
+      {
+        name: "Shoulder rolls",
+        targetMuscles: ["shoulders", "upper back"],
+      },
+    ],
+    Gym: [
+      {
+        name: "Easy treadmill walking or stationary cycling",
+        targetMuscles: ["quads", "hamstrings", "glutes", "calves"],
+      },
+    ],
+    Outdoor: [
+      {
+        name: "Relaxed walking",
+        targetMuscles: ["quads", "hamstrings", "glutes", "calves"],
+      },
+      {
+        name: "Gentle arm swings",
+        targetMuscles: ["chest", "shoulders", "upper back"],
+      },
+    ],
+  };
   const SECONDS_PER_REP = 3;
   const REST_BETWEEN_SETS_SECONDS = 60;
   const STRETCH_REMINDER = "Stretch gently and stop if you feel pain.";
@@ -257,6 +285,19 @@
     return WARM_UP_MINUTES[location][minutes];
   }
 
+  function getWarmUpActivities(location, soreMuscles) {
+    if (!LOCATIONS.has(location)) {
+      throw new TypeError("Location must be Home, Gym, or Outdoor.");
+    }
+    validateSoreMuscles(soreMuscles);
+    const soreMuscleSet = new Set(soreMuscles);
+    return WARM_UP_ACTIVITIES[location]
+      .filter((activity) =>
+        activity.targetMuscles.every((muscle) => !soreMuscleSet.has(muscle)),
+      )
+      .map((activity) => activity.name);
+  }
+
   function filterExercisesByAvailableTime(minutes, difficulty) {
     if (!AVAILABLE_TIMES.has(minutes)) {
       throw new TypeError("Available time must be 10, 15, 20, 30, 45, or 60 min.");
@@ -421,6 +462,10 @@
     }
     return {
       exercises: workout.exercises,
+      warmUpActivities: getWarmUpActivities(
+        criteria.location,
+        criteria.soreMuscles,
+      ),
       warmUpMinutes: calculateWarmUpMinutes(
         criteria.location,
         criteria.minutes,
@@ -515,6 +560,10 @@
 
       options.push({
         label: theme.label,
+        warmUpActivities: getWarmUpActivities(
+          criteria.location,
+          criteria.soreMuscles,
+        ),
         warmUpMinutes,
         totalMinutes:
           Math.ceil(totalActivitySeconds / 60) + warmUpMinutes,

@@ -69,8 +69,8 @@ The full plan is in [`spec.md`](spec.md) → Validation plan. Latest results:
 
 | Part | Tests | Result |
 | --- | --- | --- |
-| Exercise list | `exercises.test.js` | 3 / 3 pass |
-| Generator | `generator.test.js` | 25 / 25 pass |
+| Exercise list | `exercises.test.js` | 7 / 7 pass |
+| Generator | `generator.test.js` | 45 / 45 pass |
 | Workout flow | `workout.test.js` | 8 / 8 pass |
 | Input screens | `inputs.test.js` (I1–I16) | 14 / 14 pass |
 | Whole app in a browser | `tests/browser_check.py` (I1–I18 + full workout) | 36 / 36 pass |
@@ -79,7 +79,7 @@ The full plan is in [`spec.md`](spec.md) → Validation plan. Latest results:
 
 **Davis Knoll (knolldavis): input screens and page.** Set up the repository, team rules (`AGENTS.md`), and the spec skeleton; wrote the Users, Screens, Inputs, and Team workflow sections and the screen wireframe; ran the agent design review and recorded the team's decisions; wrote the input validation cases (I1–I18) and drafted the generator cases (G1–G12). Built `index.html` and `inputs.js`: the Start screen with the safety note, the clickable male and female body figures, the Rest Day screen, Workout details with defaults, the hand-off to the generator and workout flow, and the "No full workouts fit" screen. Wrote `inputs.test.js` and `tests/browser_check.py` and fixed the issue they found.
 
-**Marcus Gutierrez (gutie10): exercise list and workout generator.** _Draft from Marcus's commit history; Marcus, please rewrite this in your own words._ Wrote the Purpose and Calculations sections, including difficulty levels, multi-location exercises, primary and secondary muscles, exercise families, warm-up timing, and themed options. Built `exercises.js` (65 exercises across Home, Gym, and Outdoor at three difficulty levels) and `generator.js` (filters by sore muscles, location, difficulty, and time; estimates exercise time; builds three workouts as close to the selected time as possible), with 25 generator tests.
+**Marcus Gutierrez (Person 2):** I worked on the exercise database and the logic behind generating workouts. I developed the database of 65 exercises and 22 recovery stretches. I created the filtering and calculation logic based on soreness, location, difficulty, and available time. I also developed the logic for generating up to three different workout options and tested all 54 combinations of user inputs.
 
 **Riley Stout (rstout19): workout screens.** _Draft from Riley's commit history; Riley, please rewrite this in your own words._ Wrote the Outputs, Platform and structure, and Out of scope sections and the workout validation cases (R1–R13). Built `workout.js`: choosing a workout, stepping through exercises with Back and Next, Recovery, and Done, and connected it directly to the generator's output, with tests in `workout.test.js`.
 
