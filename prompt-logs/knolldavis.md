@@ -325,3 +325,14 @@ okay what do we need to do still on my end?
 **Response summary:** Pulled Marcus's and Riley's 08:15–08:27 updates; the integration is fixed. All team tests pass (exercises 7, generator 45, workout 9, inputs 14) and tests/browser_check.py passes 36/36 with everyone's latest code. Ran I13 (only 1–2 workouts fit) for the first time with new tests/i13_check.py: PASS. Updated README (new screenshots of the current workout screens, I13 result, Davis's contribution) and spec.md (I13 result, retest results, fallback screen wording). GitHub Pages is still not turned on. Listed Davis's remaining steps.
 
 **Files changed:** tests/i13_check.py (new), images/screenshots/04–07 (updated/new), README.md, spec.md, prompt-logs/knolldavis.md
+
+---
+
+## 2026-12-07 11:32 MST
+
+**Prompt:**
+okay i think we are good to go. Let's get it submitted. What do i need to do?
+
+**Response summary:** Final pre-submission check: everything is pushed and up to date with GitHub, GitHub Pages is on, and the live site (https://knolldavis.github.io/Workout_App_Soreness/) loads all four scripts. On the live site, a full run (Male, chest sore, Generate → 3 options → every activity → Recovery → Done → New workout back to Start) worked with no console errors. Gave Davis the Learning Suite submission steps for the Word file.
+
+**Files changed:** prompt-logs/knolldavis.md
