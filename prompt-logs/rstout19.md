@@ -191,3 +191,14 @@ let's actually just not include any images for the workout or stretch sections. 
 **Response summary:** Removed workout image rendering and the "Image not provided" placeholder, removed related CSS, clarified in the spec that workout and stretch screens show no images, added browser assertions for exercise, timed-stretch, and Recovery screens, and refreshed the exercise screenshot. Validation passed: 75 Node tests, 36 whole-app browser checks, and 20 Riley workout-flow browser checks.
 
 **Files changed:** index.html; spec.md; workout.js; tests/workout_flow_browser_check.py; images/screenshots/05-exercise.png; README.md; prompt-logs/rstout19.md
+
+---
+
+## 2026-12-07 09:54 MDT
+
+**Prompt:**
+open the updated app preview
+
+**Response summary:** Started the local app server and opened the current app in the integrated browser preview.
+
+**Files changed:** prompt-logs/rstout19.md
