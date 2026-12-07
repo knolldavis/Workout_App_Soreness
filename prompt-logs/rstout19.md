@@ -213,3 +213,14 @@ looks good
 **Response summary:** Acknowledged Riley's approval of the updated app preview.
 
 **Files changed:** prompt-logs/rstout19.md
+
+---
+
+## 2026-12-07 10:01 MDT
+
+**Prompt:**
+what is running in the background and is there anything i need to do?
+
+**Response summary:** Checked active shell sessions and confirmed only the local Python preview server remains running. It serves the app at `http://127.0.0.1:8765/index.html`; no action is needed while Riley wants the preview open.
+
+**Files changed:** prompt-logs/rstout19.md
