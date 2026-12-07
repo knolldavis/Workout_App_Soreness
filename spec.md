@@ -99,8 +99,8 @@ Specific warm-up activities are TBD. Choose light activities appropriate for the
 3. Apply intensity based on the user's selected difficulty, including to exercises from lower difficulty levels: use 2 sets for Beginner, 3 sets for Intermediate, and 4 sets for Advanced, keeping the exercise's listed reps per set. For timed exercises, multiply listed minutes by 1 for Beginner, 1.5 for Intermediate, or 2 for Advanced, then round up to a whole minute.
 4. Choose the recommended warm-up duration from the table based on the selected location and total workout duration. Reserve this time within the user's selected duration before calculating time for exercises or stretches. The available activity time is the selected duration minus the warm-up duration. Additional warm-up time may be needed depending on intensity; include any additional time in the selected duration and reduce activity time accordingly. Do not add a workout warm-up to recovery-only recommendations.
 5. Estimate rep-based exercise time using adjusted sets, 3 seconds per rep, and 60 seconds of rest between sets. Count both sides for per-side prescriptions. Use the adjusted duration for timed exercises. Exclude an exercise if its estimated time exceeds the available activity time after warm-up.
-6. Build each workout from eligible exercises, choosing no more than one exercise from each `exerciseFamily` within that workout. Choose combinations that get as close as possible to the available activity time without going over. Prioritize different themes based on available non-sore primary muscles, such as chest and triceps, back and biceps, lower body, core, or full body. If a specific theme does not have enough eligible exercises, use other eligible non-sore muscles or make a full-body option. When at least one eligible workout exercise is available, gentle stretches from the Recovery table may be added to use remaining activity time; they may target sore muscles because they are recovery activities, not workout exercises. Stretches alone do not create a workout option; if no workout exercise is eligible, follow D3 and recommend a recovery day. Minimize repeated exercises between options when possible; different options may use different variations from the same family. Do not require workouts to fill the available activity time when there are not enough suitable activities.
-7. Count warm-up duration, exercise duration, and prescribed stretch hold times toward each option's total time. Use a stretch's hold time once it is filled in; do not invent a duration for a TBD placeholder. Keep every option within the selected duration and never relax soreness, location, equipment, difficulty, or time restrictions for workout exercises.
+6. Build each workout from eligible exercises, choosing no more than one exercise from each `exerciseFamily` within a workout. Choose combinations that get as close as possible to the available activity time without going over. Prioritize different themes based on available non-sore primary muscles, such as chest and triceps, back and biceps, lower body, core, or full body. A themed option's label must be supported by at least one workout exercise whose `primaryMuscles` include a group named in that theme; a Full Body option uses exercises with at least three primary muscles. If a specific theme does not have enough eligible exercises, use other eligible non-sore muscles or make a full-body option. When at least one eligible workout exercise is available, gentle stretches from the Recovery table may be added to use remaining activity time; they may target sore muscles because they are recovery activities, not workout exercises. Stretches alone do not create a workout option; if no workout exercise is eligible, follow D3 and recommend a recovery day. Minimize repeated exercises between options when possible; different options may use different variations from the same family. Do not require workouts to fill the available activity time when there are not enough suitable activities.
+7. Count warm-up duration, exercise duration, and prescribed stretch hold times toward each option's total time. For a stretch held on both sides, count the hold time for each side. Sum the exercise seconds and all stretch seconds, then round the combined activity duration up to whole minutes. Keep every option within the selected duration and never relax soreness, location, equipment, difficulty, or time restrictions for workout exercises.
 8. Create up to three distinct workout options with different themes when possible. Each option includes a theme label, warm-up time (min), total time (min), required equipment, and exercises or timed stretches. Total time includes warm-up plus exercises and stretches. Each option may use at most one exercise from any family; different options may use different family variations. If there are too few unique eligible families, return fewer options or a shorter workout rather than repeating a family. If 1 or 2 valid options are available, return them and recommend gentle stretches for the selected sore muscles. If none are available, return no workout options and recommend a recovery day with gentle stretches instead of an error.
 
 ## Outputs
@@ -111,25 +111,44 @@ The workout flow receives up to three generated workout options and lets the use
 
 After an option is chosen, the app presents its exercises and any timed stretches in order, one at a time. Each item shows its name, sets and reps or duration (min), and equipment; exercises also show an image when available. Progress shows the user's position in the workout (for example, "Exercise 2 of 6"). The user can go back or continue; continuing from the final item opens Recovery.
 
-Recovery provides gentle stretches and light movements for the muscle groups the user marked sore. If no muscles were marked sore, it provides a general gentle cooldown. The stretch names and hold times are placeholders to be completed later:
+Recovery provides gentle stretches and light movements for the muscle groups the user marked sore. If no muscles were marked sore, it provides a general gentle cooldown. Stretch holds are gentle and equipment-free; stop if a stretch causes pain.
 
 | Muscle group | Stretch 1 | Hold time (sec) | Stretch 2 | Hold time (sec) |
 | --- | --- | --- | --- | --- |
-| chest | TBD | TBD | TBD | TBD |
-| shoulders | TBD | TBD | TBD | TBD |
-| biceps | TBD | TBD | TBD | TBD |
-| triceps | TBD | TBD | TBD | TBD |
-| upper back | TBD | TBD | TBD | TBD |
-| lower back | TBD | TBD | TBD | TBD |
-| core | TBD | TBD | TBD | TBD |
-| glutes | TBD | TBD | TBD | TBD |
-| quads | TBD | TBD | TBD | TBD |
-| hamstrings | TBD | TBD | TBD | TBD |
-| calves | TBD | TBD | TBD | TBD |
+| chest | Standing Chest Opener | 20 | Low-T Chest Stretch | 20 |
+| shoulders | Cross-Body Shoulder Stretch | 20 per side | Overhead Side-Reach Stretch | 15 per side |
+| biceps | Straight-Arm Biceps Stretch | 15 per side | Seated Biceps Stretch | 15 per side |
+| triceps | Overhead Triceps Stretch | 20 per side | Lying Overhead Triceps Stretch | 20 per side |
+| upper back | Standing Self-Hug Stretch | 20 | Kneeling Child's-Pose Reach | 20 |
+| lower back | Supine Knee-to-Chest Stretch | 20 per side | Supine Lower-Back Rotation | 15 per side |
+| core | Standing Side-Bend Stretch | 15 per side | Seated Trunk Rotation | 15 per side |
+| glutes | Supine Figure-Four Stretch | 20 per side | Seated Figure-Four Stretch | 20 per side |
+| quads | Side-Lying Quad Stretch | 20 per side | Standing Quad Stretch | 20 per side |
+| hamstrings | Supine Hamstring Stretch | 20 per side | Seated Single-Leg Hamstring Stretch | 20 per side |
+| calves | Straight-Knee Calf Stretch | 20 per side | Bent-Knee Calf Stretch | 20 per side |
 
 Finishing recovery opens the Done screen, which congratulates the user and gives simple nutrition, protein, and hydration reminders. **New workout** returns to the Start screen.
 
-**Generator output contract:** `generateWorkoutOptions(criteria)` returns an array of zero to three valid options. It does not throw merely because fewer than three options can be built; when no options are valid, it returns an empty array. Each option has `label` (its theme), `warmUpMinutes`, `totalMinutes`, `equipment`, and `exercises`. `warmUpMinutes` is based on the selected location and total duration using the table above, plus any needed extra warm-up time. `totalMinutes` includes warm-up, exercises, and timed stretches, and never exceeds the selected duration. An option may include eligible exercise records and timed stretch activities from the Recovery table. Every exercise data record has a required `exerciseFamily` string; variations in the same family share the same value (for example, standard, knee, and incline push-ups), while distinct movement families use different values. Exercise records also have `name`, `primaryMuscles`, `secondaryMuscles`, `equipment`, `locations` (a list containing every valid location), `difficulty`, `minutes`, `setsReps`, and `image`. An option must not contain two exercise records with the same `exerciseFamily`; different options may use different variations from the same family. `primaryMuscles` and `secondaryMuscles` are arrays of exact shared muscle names; primary muscles are the main targets, secondary muscles are supporting muscles and may be empty, the primary list is nonempty, and no muscle appears in both lists. `setsReps` and `minutes` show the prescription adjusted to the user's selected difficulty and are used for rep-based and timed exercises, respectively. Count a stretch's hold time in `totalMinutes` after its placeholder is filled in. Warm-up activity details are placeholders for now. `image` may be `null`, in which case the screen shows that no image was provided. The flow displays the option and activity values directly and receives `soreMuscles` separately for Recovery.
+**Generator output contract:** `generateWorkoutOptions(criteria)` returns an array of zero to three valid options. It does not throw merely because fewer than three options can be built; when no workout exercises are eligible, it returns an empty array, never a stretch-only option. Each option has `label` (its theme), `warmUpMinutes`, `totalMinutes`, `equipment`, and `exercises`. `warmUpMinutes` is based on the selected location and total duration using the table above, plus any needed extra warm-up time. `totalMinutes` includes warm-up, exercise durations, and timed stretches, and never exceeds the selected duration. An option's `exercises` array may contain regular exercise records and timed stretch activities. A regular exercise record has `name`, `exerciseFamily`, `primaryMuscles`, `secondaryMuscles`, `equipment`, `locations`, `difficulty`, `minutes`, `setsReps`, and `image`. Variations in the same family share the same `exerciseFamily`; each option contains at most one regular exercise record from each family. `primaryMuscles` and `secondaryMuscles` use exact shared muscle names, the primary list is nonempty, and no muscle appears in both lists. A timed stretch activity has `type: "stretch"`, `name`, `muscleGroup`, `holdSeconds`, `sides`, `totalSeconds`, `equipment`, and `locations`. `holdSeconds` is the hold for one side; `sides` is 1 or 2; `totalSeconds` equals `holdSeconds * sides`. Stretch activities are equipment-free and available at Home, Gym, and Outdoor. Stretches may be added only to an option that already contains at least one eligible workout exercise and only when their combined duration fits within the remaining time. Stretches may target sore muscles because they are recovery activities, not workout exercises. `stretchReminder` is included when an option contains stretches and says, "Stretch gently and stop if you feel pain." Sum the exercise seconds and all stretch `totalSeconds`, then round the combined activity duration up to whole minutes when calculating `totalMinutes`.
+
+`WorkoutGenerator.getRecoveryRecommendations(soreMuscles)` is a separate recovery-only helper for the workout flow. It returns `{ reminder, stretches }`, where `reminder` is "Stretch gently and stop if you feel pain." and `stretches` contains the two Recovery table stretches for each selected sore muscle, in table order. With an empty sore-muscle list, it returns a general cooldown using Standing Chest Opener, Standing Self-Hug Stretch, Supine Figure-Four Stretch, Supine Hamstring Stretch, and Straight-Knee Calf Stretch. It validates muscle names using the shared list and does not add a workout warm-up.
+
+Each recovery stretch returned by the helper has this shape:
+
+```js
+{
+  type: "stretch",
+  name: "Standing Quad Stretch",
+  muscleGroup: "quads",
+  holdSeconds: 20,
+  sides: 2,
+  totalSeconds: 40,
+  equipment: "None",
+  locations: ["Home", "Gym", "Outdoor"]
+}
+```
+
+`holdSeconds` is shown to the user as the hold for each side when `sides` is 2. Riley's workout flow can call `getRecoveryRecommendations(soreMuscles)` for the Recovery screen or when fewer than three options are available; the helper's reminder and stretch records are separate from the workout options.
 
 ## Platform and structure
 

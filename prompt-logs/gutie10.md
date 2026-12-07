@@ -185,6 +185,29 @@ Update generator.js so each workout gets as close to the selected workout time a
 
 ---
 
+## 2026-12-06 17:26 MST
+
+**Prompt:**
+I approve the draft G1–G12 requirements. Let's begin by updating the exercise database only.
+
+Update the existing 65 exercises in exercises.js to match the new data requirements in spec.md.
+
+- Separate primary and secondary muscles.
+- Allow exercises to have multiple locations based on equipment requirements.
+- Assign exercise families to group similar exercise variations.
+- Preserve existing exercise names, images, difficulty levels, and workout prescriptions unless a change is necessary to meet the spec.
+- Make sure bodyweight exercises can be available at the gym.
+- Keep the code simple and easy to understand.
+Update exercises.test.js to validate the new exercise database requirements.
+
+Do not change generator.js, workout.js, or my teammates' code yet. Run the exercise tests and report any compatibility issues with the existing generator. Log my prompt and summarize all changes. Do not commit or push yet.
+
+**Response summary:** Updated all 65 exercise records with `exerciseFamily`, `primaryMuscles`, `secondaryMuscles`, and `locations`, preserving the existing leading muscle as primary and the remaining muscles as secondary. Grouped related variations, added gym availability for bodyweight exercises, and updated the exercise tests for the new schema, location/equipment rules, and family groupings. Exercise tests passed (5/5). The existing generator is not compatible yet: it reads the removed `muscles` and `location` fields, so soreness filtering errors and location filtering returns no matches. No generator or teammate code was changed.
+
+**Files changed:** exercises.js; exercises.test.js; prompt-logs/gutie10.md
+
+---
+
 ## 2026-12-02 21:01 MST
 
 **Prompt:**
@@ -402,3 +425,221 @@ Add a simple function to generator.js that builds one workout using the filtered
 **Response summary:** Added buildWorkout to assemble one workout from combined-filter results, avoid repeated exercise names, and stay within the selected time limit. It reports an error if no exercises match. Updated Marcus's calculation rule and added tests for time limits, uniqueness, soreness filtering, and no-match behavior. Ran all tests; no three-option generation or teammate code was changed.
 
 **Files changed:** generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
+
+---
+
+## 2026-12-06 17:33 MST
+
+**Prompt:**
+Now update the exercise filtering in generator.js to work with the new exercise database.
+
+Implement G1–G4 from spec.md.
+
+- Completely exclude exercises that target a sore primary muscle.
+- Allow exercises that involve sore secondary muscles, but prioritize exercises that do not involve them.
+- Use the new locations array to filter exercises by the selected location.
+- Beginner users can only receive Beginner exercises.
+- Intermediate users can receive Beginner and Intermediate exercises.
+- Advanced users can receive exercises from all three difficulty levels.
+Also review the primary and secondary muscle assignments in the 65 exercises for accuracy. Some exercises may have more than one primary muscle. Correct any obvious mistakes.
+
+Keep the code simple and avoid unnecessary complexity. Update the relevant tests and run them. Preserve the existing input validation from G12.
+
+Do not implement intensity adjustments, warm-ups, themes, or new workout generation rules yet. Do not modify my teammates' code.
+
+Log my prompt, summarize the changes, and report any remaining failed tests and why they fail. Do not commit or push yet.
+
+**Response summary:** Updated generator filtering for G1–G4: sore primary matches are excluded, sore secondary matches remain but are ordered after non-matches, locations use `locations`, and difficulty filtering includes the selected level and lower levels. Reviewed and corrected primary/secondary assignments for compound lifts and movements. Preserved G12 input validation. Focused exercise and generator tests passed (32/32). The full suite has 7 failures in `workout.test.js`: Riley's unchanged flow validator still requires the removed `muscles` field and rejects the new exercise records. No teammate code was changed.
+
+**Files changed:** exercises.js; exercises.test.js; generator.js; generator.test.js; prompt-logs/gutie10.md
+
+---
+
+## 2026-12-06 17:43 MST
+
+**Prompt:**
+Now implement G5–G7 from spec.md in generator.js.
+
+- Adjust rep-based exercises to 2 sets for Beginner, 3 sets for Intermediate, and 4 sets for Advanced. Keep the original reps per set.
+- Adjust timed exercises using the difficulty multipliers of 1, 1.5, and 2. Round up to whole minutes.
+- Calculate exercise duration using 3 seconds per rep and 60 seconds of rest between sets. Account for both sides on per-side exercises.
+- Implement the exact warm-up timing table already agreed upon in spec.md.
+- Subtract warm-up time from the available exercise time.
+- Include warmUpMinutes in the generator output and include it in totalMinutes.
+- Never exceed the user's selected workout duration.
+- Do not permanently modify the original exercise prescriptions in the database.
+Keep the code simple and preserve G1–G4 and G12. Add or update tests for G5–G7, including the 54 location, difficulty, and time combinations where applicable. If any tests depend on the upcoming zero-to-three-options behavior, identify them for the next stage.
+
+Do not implement exercise family restrictions, themes, or the zero-to-three-options behavior yet. Do not modify my teammates' code.
+
+Run the tests, log my prompt, and summarize the results. Do not commit or push yet.
+
+**Response summary:** Implemented G5–G7 in the generator, including difficulty-adjusted prescriptions, duration estimates, warm-up deductions, and `warmUpMinutes` output. Verified all 54 location/difficulty/time combinations. Focused tests passed (38/38). The full suite has 7 failures in Riley's unchanged `workout.test.js`/`workout.js`, which still require the removed `muscles` field and reject the updated exercise record shape. No teammate code was changed. No tests currently depend on zero-to-three-options behavior; the insufficient-options test verifies the current three-option behavior and will need revisiting in that stage.
+
+**Files changed:** exercises.js; exercises.test.js; generator.js; generator.test.js; prompt-logs/gutie10.md
+
+---
+
+## 2026-12-06 17:52 MST
+
+**Prompt:**
+Now implement G8&#8211;G11 from spec.md in generator.js.
+
+- Limit each workout to one exercise per exerciseFamily.
+- Generate up to three noticeably different workout options using the themes agreed upon in spec.md.
+- Minimize exercise overlap between workout options when possible.
+- Allow full-body exercises and appropriate stretches to supplement themed workouts according to the spec.
+- Return only one or two options when three distinct workouts cannot be generated.
+- Return an empty options list without throwing an error when no eligible workout exercises are available.
+- Never relax soreness, location, difficulty, family, or time restrictions just to generate more options.
+- Stretches alone should never count as a workout option.
+- Follow the agreed recovery stretch requirements in spec.md. Identify any remaining stretch placeholders that need to be completed.
+Keep the implementation simple and avoid unnecessary algorithms or complexity. Preserve all previously implemented G1&#8211;G7 and G12 requirements.
+
+Update generator.test.js to cover G8&#8211;G11 and rerun all Person 2 tests, including the 54 input combinations. Check that the output matches the agreed generator contract in spec.md.
+
+Do not modify workout.js or any of my teammates' files. Log my prompt, summarize the changes, and report any remaining issues. Do not commit or push yet.
+
+**Response summary:** Implemented G8&#8211;G11 in `generator.js`: each workout uses at most one exercise per family; up to three options use distinct theme labels and avoid repeating exercise names where possible; sparse options are not padded; and no eligible exercises returns an empty list. Full-body exercises can supplement themed workouts. The Recovery table still has 22 stretch definitions and all corresponding hold times marked TBD, so no stretches or durations were invented. Person 2 tests passed (42/42), including all 54 location/difficulty/time combinations. The full suite has 8 failures: seven existing Riley flow failures because `workout.js`/`workout.test.js` still expect the removed `muscles` field, and one existing test that expects an exception when fewer than three options are available, contrary to G10&#8211;G11. No teammate code was changed.
+
+**Files changed:** generator.js; generator.test.js; prompt-logs/gutie10.md
+
+**Validation update (2026-12-06 17:55 MST):** Added a focused test for the Full Body theme fallback. Person 2 tests now pass 43/43, including the 54-combination matrix. The full suite remains 43 passed and 8 failed for the issues summarized above. `git diff --check` passes.
+
+---
+
+## 2026-12-06 17:57 MST
+
+**Prompt:**
+Show me the complete recovery stretch table from spec.md, including all 22 placeholders and their associated muscle groups.
+
+Recommend simple, equipment-free stretches and appropriate hold times for each placeholder. Keep them beginner-friendly and suitable for Home, Gym, and Outdoor locations.
+
+Explain how the recovery stretch recommendations will connect to the existing workout generator and identify which parts are my responsibility as Person 2.
+
+Do not modify any files yet. I want to review and approve the stretch list before implementing it.
+
+**Response summary:** Reproduced the 22 Recovery table placeholders and proposed beginner-friendly, equipment-free stretch names and hold times for review. Explained how structured stretch data could connect to generator supplements and the Recovery flow, and separated Person 2 generator/data responsibilities from Riley's workflow/UI responsibilities. No implementation files were changed; this entry was added to the required prompt log.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
+## 2026-12-06 18:08 MST
+
+**Prompt:**
+I approve all 22 proposed stretches and hold times, except replace the half-kneeling quad stretch with a standing quad stretch for 20 seconds per side.
+
+Implement the following:
+
+- Complete the recovery table in spec.md.
+- Store the stretches separately from the regular exercises.
+- Recommend stretches based on the selected sore muscles.
+- Allow stretches to supplement workouts when there is enough time remaining.
+- Calculate stretch duration using the total seconds, accounting for both sides, and round up the combined duration to minutes.
+- Never exceed the selected workout time.
+- Never generate a workout consisting only of stretches.
+- Provide a separate recovery recommendation function for Riley to use.
+- Include a reminder to stretch gently and stop if there is pain.
+Keep everything simple. Document the function and output format for Riley. Add the necessary tests and verify that all G1&#8211;G12 requirements still pass.
+
+Do not modify my teammates' code. Log my prompt and summarize the results. Do not commit or push yet.
+
+**Response summary:** Completed the recovery stretch table with 22 beginner-friendly, equipment-free recommendations, including the approved standing quad stretch. Added a separate recovery-stretch collection and `getRecoveryRecommendations(soreMuscles)` API; workout options can include recommended stretches when remaining time allows, total duration accounts for both sides and rounds up after combining activities, and workouts cannot consist only of stretches or exceed the selected duration. Documented the API/output contract and gentle-stretch reminder in spec.md. Person 2 tests passed 47/47, including all 54 location/difficulty/time combinations. The full suite has 8 Riley workflow integration failures: seven still expect the legacy exercise shape or do not accept stretch activity records, and one expects an exception when fewer than three options are available. No teammate-owned files were changed. `git diff --check` passes. No commit or push was made.
+
+**Files changed:** exercises.js; exercises.test.js; generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
+
+---
+
+## 2026-12-06 18:11 MST
+
+**Prompt:**
+Perform a final review of my entire Person 2 contribution against AGENTS.md, spec.md, and the original group project assignment PDF.
+
+Verify the following:
+
+- All Person 2 responsibilities are completed.
+- All G1&#8211;G12 requirements are implemented and properly tested.
+- All 65 exercises and 22 recovery stretches are valid.
+- All 54 input combinations work correctly.
+- Workout options are meaningfully different and follow all restrictions.
+- The generator output matches the agreed specification.
+- The code is simple, readable, and does not contain unnecessary complexity or unused functions.
+- My Purpose and Calculations sections are complete.
+- All my prompts and implementation changes are properly logged.
+- No teammate-owned code has been unintentionally modified.
+Also generate a few sample workout outputs so I can see how the generator actually performs.
+
+Identify any missing requirements, bugs, or potential grading issues. Separate my remaining responsibilities from my teammates' responsibilities.
+
+Run all tests and report the results. If you cannot access the original assignment PDF, tell me.
+
+Do not make implementation changes, commit, or push yet. Log this review prompt as required.
+
+**Response summary:** Reviewed AGENTS.md, spec.md, the original group project assignment PDF, Person 2 code/data/tests, and prompt-log entries. The assignment PDF was accessible. Verified the 65 exercise and 22 stretch records structurally, reran the complete suite (47 passed, 8 Riley workflow integration failures), and independently checked 54 no-soreness combinations plus 594 one-sore-muscle scenarios. Generated sample Home, Gym, Outdoor, and recovery outputs. No implementation files were changed. Findings: combined option timing rounds each rep exercise before adding stretches, producing a 16-minute sample where summing exact exercise/stretch seconds then rounding gives 15; G12 validation works but lacks direct `generateWorkoutOptions` negative-case coverage; one sample's Chest & Triceps theme label contains no chest/triceps-primary exercise; the README/contribution paragraph is absent; Purpose remains one sentence despite the design-review suggestion to expand it (recorded team decision was not to change it). Existing Riley flow tests still require alignment with the new exercise and stretch output contract. No teammate-owned code was modified. No commit or push was made.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
+## 2026-12-06 18:44 MST — Historical prompt restored; original timestamp unavailable
+
+**Prompt (verbatim from the supplied conversation history):**
+Check the current Git status and review any incoming changes from my teammates. Summarize where the group project currently stands, what has changed since my last session, and what I still need to complete as person number 2. Do not modify any files, commit, or push anything yet.
+
+**Response summary:** Restored this missing historical prompt from the conversation history. The original timestamp was not available, so this is marked with the restoration time rather than an invented historical time.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
+## 2026-12-06 18:44 MST — Historical prompt restored; original timestamp unavailable
+
+**Prompt (verbatim from the supplied conversation history):**
+Pull the latest changes from origin/main using a fast-forward-only pull. Review the updated spec.md and show me G1&#8211;G12 in full. Compare these requirements against my current exercise database and workout generator. Identify what I have already implemented and what still needs to be implemented specifically for Person 2. Keep my teammates' responsibilities separate from mine. Do not implement anything, manually edit files, commit, or push yet. Stop if there are any merge conflicts.
+
+**Response summary:** Restored this missing historical prompt from the conversation history. The original timestamp was not available, so this is marked with the restoration time rather than an invented historical time.
+
+**Files changed:** prompt-logs/gutie10.md
+
+---
+
+## 2026-12-06 18:44 MST
+
+**Prompt:**
+Address the Person 2 issues identified in the final review.
+
+1. Fix combined duration calculations by summing exact exercise and stretch seconds before rounding the combined activity duration up to whole minutes. Include warm-up time and never exceed the selected duration. Preserve the individual exercise duration requirements in the spec.
+2. Fix misleading workout theme labels. A themed workout should contain exercises that primarily target its advertised muscle groups. If there are not enough suitable exercises for a theme, use an accurate alternative theme or Full Body when appropriate.
+3. Improve workout time utilization. Try to get reasonably close to the user's selected duration when eligible exercises are available. Allow some overlap between different workout options if necessary, but keep the options meaningfully different. Never relax soreness, location, difficulty, or exercise family restrictions.
+4. Add direct generator-level tests for G2 secondary muscle preference and G12 invalid inputs. Add regression tests for the duration calculation and misleading theme issues.
+5. Restore the two missing historical prompt-log entries using their original wording if available. Do not invent historical prompts or timestamps. Ask me for the original prompts if needed.
+6. Identify the remaining warm-up activity placeholders and recommend simple activities without implementing them yet.
+Keep the code simple and readable. Preserve all previously agreed requirements and the team's Purpose section decision.
+
+Run all Person 2 tests, all 54 input combinations, and the full test suite. Show updated sample workouts for the same examples used in the final review so I can compare the improvements.
+
+Do not modify teammate-owned code, commit, or push yet. Log this prompt and summarize the results.
+
+**Response summary:** Updated generator timing to add exact exercise and stretch seconds before rounding, kept the warm-up within the selected limit, and retained individually rounded exercise-duration estimates. Themed labels now require a matching primary muscle; eligible exercises can supplement sparse themes, and distinct option signatures can overlap where needed to improve time use. Added direct G2 and G12 tests and regressions for combined timing, theme accuracy, and time use. Restored the two missing prompts from the supplied history without assigning them historical timestamps. Person 2 tests passed 51/51, including all 54 combinations. The full suite passed 51 tests and has 8 failures in Riley's unchanged workout-flow tests due to the legacy exercise shape, stretch activity records, and old three-options exception expectation. Updated the same Home, Gym, and recovery examples. Warm-up activities remain TBD; recommendations are provided in the response without implementation. `git diff --check` passes. No teammate-owned files were changed; no commit or push was made.
+
+**Files changed:** generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
+
+---
+
+## 2026-12-07 08:04 MST
+
+**Prompt:**
+I am ready to push my Person 2 work to GitHub so my teammates can access it.
+
+Check Git status, fetch the latest remote changes, and verify all my intended changes. Run my Person 2 tests and log this prompt.
+
+Commit my completed work and safely synchronize with origin/main. If there are any merge conflicts or unexpected test failures, stop and tell me.
+
+Push my changes to GitHub and verify that origin/main contains my updates.
+
+Do not force push, overwrite my teammates' changes, or modify their code. The eight previously identified integration test failures are known issues.
+
+**Response summary:** Checked the worktree and fetched origin/main, which had six incoming teammate commits. Their changed code and assets are separate from Person 2's files; spec.md has incoming changes in separate sections. Person 2 tests passed 51/51, including all 54 combinations. The full suite has 8 previously identified Riley integration failures and no new failures. The prompt is logged; commit and synchronization are in progress.
+
+**Files changed:** exercises.js; exercises.test.js; generator.js; generator.test.js; spec.md; prompt-logs/gutie10.md
