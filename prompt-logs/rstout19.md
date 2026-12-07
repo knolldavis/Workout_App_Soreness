@@ -180,3 +180,14 @@ go ahead and do those first 4 Must do steps
 **Response summary:** Integrated Riley's workout flow with Marcus's latest generator contract, including sore-muscle-aware warm-up suggestions and Recovery recommendations. Updated Riley's validation, reconciled the spec and README with the latest contract, and adjusted the whole-app no-options browser check. Riley approved combining the incoming Person 2 changes with the local Riley work. Validation passed: 75 Node tests, 36 whole-app browser checks, and 17 Riley workout-flow browser checks.
 
 **Files changed:** README.md; spec.md; workout.js; workout.test.js; tests/browser_check.py; tests/workout_flow_browser_check.py; prompt-logs/rstout19.md
+
+---
+
+## 2026-12-07 09:49 MDT
+
+**Prompt:**
+let's actually just not include any images for the workout or stretch sections. update the app to not have placeholders for those images anymore.
+
+**Response summary:** Removed workout image rendering and the "Image not provided" placeholder, removed related CSS, clarified in the spec that workout and stretch screens show no images, added browser assertions for exercise, timed-stretch, and Recovery screens, and refreshed the exercise screenshot. Validation passed: 75 Node tests, 36 whole-app browser checks, and 20 Riley workout-flow browser checks.
+
+**Files changed:** index.html; spec.md; workout.js; tests/workout_flow_browser_check.py; images/screenshots/05-exercise.png; README.md; prompt-logs/rstout19.md

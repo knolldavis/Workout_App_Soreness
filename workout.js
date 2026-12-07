@@ -353,26 +353,6 @@
         ),
       );
 
-      if (!isStretch && exercise.image) {
-        const image = createElement(document, "img");
-        image.src = exercise.image;
-        image.alt = `${exercise.name} image`;
-        section.append(image);
-      } else if (!isStretch) {
-        const imagePlaceholder = createElement(
-          document,
-          "div",
-          "Image not provided",
-          "workout-flow__image-placeholder",
-        );
-        imagePlaceholder.setAttribute("role", "img");
-        imagePlaceholder.setAttribute(
-          "aria-label",
-          `No image provided for ${exercise.name}`,
-        );
-        section.append(imagePlaceholder);
-      }
-
       section.append(createElement(document, "h2", exercise.name));
       if (isStretch) {
         const sideNote = exercise.sides === 2 ? " per side" : "";

@@ -76,7 +76,7 @@ The full plan is in [`spec.md`](spec.md) → Validation plan. Latest results:
 | Input screens | `inputs.test.js` (I1–I12, I15–I16) | 14 / 14 pass |
 | Whole app in a browser | `tests/browser_check.py` (full input-to-workout flow) | 36 / 36 pass |
 | Only 1–2 workouts fit (I13) | `tests/i13_check.py` | Pass |
-| Riley workout screens | `tests/workout_flow_browser_check.py` | 17 / 17 pass |
+| Riley workout screens | `tests/workout_flow_browser_check.py` | 20 / 20 pass |
 
 ## Team contributions
 

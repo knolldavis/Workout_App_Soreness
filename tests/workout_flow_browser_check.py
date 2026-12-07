@@ -32,7 +32,7 @@ exercise = {
     "difficulty": "Beginner",
     "minutes": None,
     "setsReps": "2 sets of 8 reps",
-    "image": None,
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E",
 }
 stretch = {
     "type": "stretch",
@@ -78,9 +78,10 @@ with sync_playwright() as playwright:
         exercise["name"],
         f"Primary muscles: {', '.join(exercise['primaryMuscles'])}",
         f"Secondary muscles: {', '.join(exercise['secondaryMuscles'])}",
-        "Image not provided" if exercise["image"] is None else exercise["image"],
         "Skip any exercise that causes pain.",
     ]))
+    check("exercise screen omits images and image placeholders",
+          page.locator(".workout-flow img, .workout-flow__image-placeholder, .workout-flow [role='img']").count() == 0)
 
     page.locator(".workout-flow__next").click()
     stretch_text = page.locator(".workout-flow").inner_text()
@@ -91,6 +92,8 @@ with sync_playwright() as playwright:
         f"Muscle group: {stretch['muscleGroup']}",
         f"Activity 2 of {len(option['exercises'])}",
     ]))
+    check("stretch screen omits images and image placeholders",
+          page.locator(".workout-flow img, .workout-flow__image-placeholder, .workout-flow [role='img']").count() == 0)
     page.locator(".workout-flow__back").click()
     check("Back returns to the previous activity", exercise["name"] in page.locator(".workout-flow").inner_text())
     page.locator(".workout-flow__next").click()
@@ -106,6 +109,8 @@ with sync_playwright() as playwright:
     ]
     check("Recovery shows the generator's selected-muscle stretch choices",
           all(value in recovery_text for value in expected_stretches))
+    check("Recovery screen omits images and image placeholders",
+          page.locator(".workout-flow img, .workout-flow__image-placeholder, .workout-flow [role='img']").count() == 0)
     page.locator(".workout-flow__finish").click()
     check("Done completes the selected workout", "You finished a 8 min workout." in page.locator(".workout-flow").inner_text())
 
