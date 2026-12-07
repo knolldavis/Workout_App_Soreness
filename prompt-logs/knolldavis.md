@@ -292,3 +292,14 @@ its time to finish my part of the assignment all the way to the end. Let me post
 **Response summary:** Re-read Part 2 (submission is now a Word file with the repo + GitHub Pages addresses). Found that Marcus and Riley haven't pushed since Dec 2 and that generator.js doesn't yet match Marcus's updated spec; flagged it to Davis. Building Davis's part one feature at a time against the team's code as it works today, committing after each working step: (1) index.html page skeleton with styles for all screens and script load order; (2) inputs.js logic with node tests; (3) Start, Sore muscles, Rest Day, and Workout details screens; (4) Generate → workout flow hand-off with a "No full workouts fit" screen when the generator can't build options; then running validation cases I1–I18, README with screenshots, spec updates, and the Word submission file.
 
 **Files changed:** index.html (new), prompt-logs/knolldavis.md (this commit); later steps listed in their own commits
+
+---
+
+## 2026-12-07 00:10 MST (continued, same prompt)
+
+**Prompt:**
+(Same prompt as the entry above, logged once; this entry records the rest of the work it produced.)
+
+**Response summary:** Built and validated Davis's part. Commits: index.html skeleton; input logic + inputs.test.js (14/14 pass); input screens wired to the generator and workout flow; tests/browser_check.py (first run 35/36, the favicon 404 failure was fixed, rerun 36/36). Wrote README.md (what/who, how to use with 6 screenshots, GitHub Pages address, how to run and test, file ownership, validation results, contributions, outside resources); Marcus's and Riley's contribution paragraphs are drafts from their commit history for them to rewrite. Updated spec.md (Davis's Screens and Team workflow to match the build, validation results for I1–I18, I13 blocked until the generator returns 0–3 options).
+
+**Files changed:** README.md (new), images/screenshots/*.png (new), spec.md, prompt-logs/knolldavis.md

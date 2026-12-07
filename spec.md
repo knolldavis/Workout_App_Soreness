@@ -32,7 +32,7 @@ The app is one page that shows one screen at a time. Each screen has a clear tit
 | # | Screen | What the user sees | What the user does | Next |
 | --- | --- | --- | --- | --- |
 | 1 | Start | App name, one-line description, gender choice (Male / Female), and the safety note "Stop if you feel sharp pain." | Picks a gender, clicks **Next** | 2 |
-| 2 | Sore muscles | A body figure (front and back views) with tappable muscle groups. Tapped groups turn red. A list under the figure names what's selected. | Taps sore muscles (or none), clicks **Next** | 3, or Rest Day if every muscle is selected |
+| 2 | Sore muscles | A male or female body figure (front and back views) with tappable muscle groups. Tapped groups turn orange. A list under the figure names what's selected. | Taps sore muscles (or none), clicks **Next** | 3, or Rest Day if every muscle is selected |
 | 2b | Rest Day | "Everything's sore": the app tells the user to rest, hydrate, and do some light stretching instead of working out | Clicks **Start over** | 1 |
 | 3 | Workout details | Time available (30 min already selected), location, difficulty (see Inputs) | Changes anything they want, clicks **Generate workout** | 4 |
 | 4 | Pick a workout | Up to 3 workout options with different muscle-group themes when possible. Each shows its theme, warm-up time, total time, number of exercises, and equipment. If 1 or 2 options are available, show them and recommend gentle stretches for the selected sore muscles. If none are available, recommend a recovery day with gentle stretches and show the note "No full workouts fit your choices. Try Gym or more time." instead of an error. | Selects an option if available | 5, or Recovery if none are available |
@@ -230,6 +230,12 @@ Each case is checked by clicking through the app in a browser. Hand-off cases ar
 | I17 | **Break it:** open the app in a phone-sized browser window (about 375 px wide). | All of Davis's screens fit the width without sideways scrolling; every button and muscle region can be tapped. | Inputs |
 | I18 | Look at the Start screen. | The safety note "Stop if you feel sharp pain." is visible. | Inputs |
 
+**Results — Davis's cases (run Dec 7, 2026):**
+
+- **Automated:** `node --test inputs.test.js` covers I1–I12, I15, I16 (14 tests, all pass). `tests/browser_check.py` clicks through the real page in a headless browser at phone size and covers I1–I12 and I14–I18 plus a full workout from Start to Done (36 checks).
+- **First run:** 35 of 36 passed. The "no console errors" check failed because the browser asked for a missing `favicon.ico` (404). **Fix:** added an empty icon to `index.html`. **Rerun:** 36 of 36 pass, and all team tests still pass (exercises 3, generator 25, workout 8, inputs 14).
+- **I13 is blocked until the generator is updated.** The current `generator.js` throws an error whenever it can't build exactly 3 workouts, so a 1–2 workout result never reaches the screen. Today the app shows the "No full workouts fit your choices. Try Gym or more time." screen (I14) in that case instead of crashing. I13 can run once `generateWorkoutOptions` returns 0–3 options as D3 describes.
+
 ### Marcus — Generator (exercise list and workout options)
 
 _Drafted by the agent from Calculations steps 1–8 and the existing `generator.test.js`, so the design could be submitted on time. Marcus to confirm or adjust expected values._ Each case is checked by calling `generateWorkoutOptions` with the listed inputs (automated in `generator.test.js`) and inspecting every returned option.
@@ -255,7 +261,7 @@ We split the work by feature, following the path a user takes through the app. E
 
 | Person | Feature | Spec sections | Code files | Stretch goal |
 | --- | --- | --- | --- | --- |
-| Davis Knoll (knolldavis) | Inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day screen | Users, Screens, Inputs | `inputs.js` | Help others |
+| Davis Knoll (knolldavis) | Page and inputs: gender, body figure for sore muscles, time/location/difficulty, Generate button, Rest Day and "No full workouts fit" screens | Users, Screens, Inputs, Team workflow | `index.html`, `inputs.js`, `inputs.test.js`, `tests/browser_check.py` | Help others |
 | Marcus Gutierrez (gutie10) | The brain: exercise list and the workout generator (avoid sore muscles, fit the time, make up to 3 themed options) | Purpose, Calculations | `exercises.js`, `generator.js` | Help others (macro calculator dropped, see D5) |
 | Riley Stout (rstout19) | Do the workout: pick an option, one exercise at a time, recovery stretches, finish screen | Outputs, Platform and structure, Out of scope | `workout.js` | Tracking across days |
 
